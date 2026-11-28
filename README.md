@@ -1,36 +1,45 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Wedding editorial & tools platform
 
-## Getting Started
+Bilingual (pt-PT / en) wedding magazine with free planning tools. Next.js 16 (App Router, Cache Components), TypeScript strict, Tailwind CSS 4, Supabase (PostgreSQL, Auth, Storage).
 
-First, run the development server:
+> The brand is a **temporary development brand** (`src/config/site.ts`). Rebrand there only.
+
+## Getting started
 
 ```bash
+npm ci
+cp .env.example .env.local   # fill in Supabase values (optional for local UI work)
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Without Supabase configured the site renders with honest empty states (no fake content).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Command | Purpose |
+| --- | --- |
+| `npm run dev` / `build` / `start` | Next.js |
+| `npm run lint` / `typecheck` | ESLint / TypeScript |
+| `npm test` | Vitest unit tests (tool maths, routing, SEO, contrast, rich text) |
+| `npm run test:e2e` | Playwright (desktop + mobile). Set `PW_CHROMIUM_PATH` to use a preinstalled Chromium. |
+| `DATABASE_URL=... scripts/verify-db.sh` | Applies migrations to a throwaway Postgres and checks RLS |
 
-## Learn More
+## Architecture
 
-To learn more about Next.js, take a look at the following resources:
+- `src/config/site.ts` – all brand, publisher, affiliate and integration settings.
+- `src/i18n/` – languages, localized slugs (`routes.ts`) and UI dictionaries.
+- `src/app/(root)` – language-neutral entry `/` (hreflang x-default, no auto-redirect).
+- `src/app/[lang]/[section]/[slug]` – one route tree dispatched by localized slug (categories, articles, tools, shop, authors, static pages).
+- `src/proxy.ts` – real 404s and 308 redirects (old slugs, manual redirects) decided before streaming.
+- `src/lib/tools/` – pure, tested calculation logic; `src/components/tools/` – client UIs (data stays in the browser).
+- `src/lib/content/` – cached Supabase reads (`'use cache'`, tag `content`); rich text stored as JSON and rendered from an allowlist (no raw HTML).
+- `supabase/migrations/` – schema + RLS (public reads only live content; only `admin_users` can write).
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Deployment
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Vercel (Pro, commercial use) + Supabase in an EU region. Apply migrations with the Supabase CLI. Create the single administrator in Supabase Auth (public sign-ups disabled), then insert its user id into `admin_users`.
 
-## Deploy on Vercel
+## Status
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Done: foundation, i18n routing/SEO, design system, public pages, Phase 1 tools, DB schema.
+Pending: admin CMS, AI assistant, affiliate library UI, AdSense/consent, Phase 2 tools. Legal pages are drafts requiring owner review.

@@ -42,7 +42,7 @@ export const siteConfig = {
     en: "Wedding magazine and free planning tools",
   } satisfies LocalizedText,
   editorialDescription: {
-    "pt-PT":
+    pt:
       "Guias práticos, custos transparentes, inspiração e ferramentas gratuitas para planear um casamento em Portugal e no estrangeiro.",
     en: "Practical guides, transparent costs, inspiration and free tools for planning a wedding in Portugal and beyond.",
   } satisfies LocalizedText,
@@ -90,7 +90,7 @@ export const siteConfig = {
         // Placeholder wording. The owner must replace it with the exact
         // mandatory statement required by the specific Amazon programme joined.
         disclosure: {
-          "pt-PT":
+          pt:
             "Enquanto Associado da Amazon, recebemos por compras qualificadas.",
           en: "As an Amazon Associate we earn from qualifying purchases.",
         },
@@ -113,7 +113,7 @@ export const siteConfig = {
         label: "Booking.com",
         ctaLabel: { pt: "Ver no Booking.com", en: "View on Booking.com" },
         disclosure: {
-          "pt-PT":
+          pt:
             "Podemos receber uma comissão se fizer uma reserva através deste link, sem custo adicional para si.",
           en: "We may earn a commission if you book through this link, at no extra cost to you.",
         },
