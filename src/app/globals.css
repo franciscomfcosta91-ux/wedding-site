@@ -1,26 +1,228 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/*
+ * Design tokens. Keep in sync with src/config/design-tokens.ts
+ * (a unit test checks that every colour value appears here).
+ */
+@theme {
+  --color-ivory: #faf8f3;
+  --color-white: #ffffff;
+  --color-sand: #e8dfd2;
+  --color-olive: #747d65;
+  --color-olive-text: #555e4a;
+  --color-charcoal: #292824;
+  --color-muted: #6d6b65;
+  --color-border: #e6e1d9;
+
+  --font-display: var(--font-display-family), "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-sans-family), Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --text-display-xl: clamp(2.6rem, 1.6rem + 4vw, 4.75rem);
+  --text-display-xl--line-height: 1.04;
+  --text-display-lg: clamp(2.1rem, 1.5rem + 2.4vw, 3.4rem);
+  --text-display-lg--line-height: 1.08;
+  --text-display-md: clamp(1.6rem, 1.3rem + 1.2vw, 2.2rem);
+  --text-display-md--line-height: 1.15;
+
+  --container-content: 42rem;
+  --container-page: 78rem;
+
+  --ease-editorial: cubic-bezier(0.2, 0.6, 0.2, 1);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  body {
+    background-color: var(--color-ivory);
+    color: var(--color-charcoal);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  a {
+    text-underline-offset: 0.2em;
+    text-decoration-thickness: 1px;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-olive-text);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  ::selection {
+    background: var(--color-sand);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  .eyebrow {
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--color-olive-text);
+  }
+
+  .link {
+    color: var(--color-olive-text);
+    text-decoration: underline;
+  }
+  .link:hover {
+    color: var(--color-charcoal);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0.625rem 1.25rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    border: 1px solid transparent;
+    transition: background-color 200ms var(--ease-editorial), color 200ms var(--ease-editorial),
+      border-color 200ms var(--ease-editorial);
+  }
+  .btn-primary {
+    background: var(--color-charcoal);
+    color: var(--color-ivory);
+  }
+  .btn-primary:hover {
+    background: var(--color-olive-text);
+  }
+  .btn-secondary {
+    border-color: var(--color-charcoal);
+    color: var(--color-charcoal);
+  }
+  .btn-secondary:hover {
+    background: var(--color-charcoal);
+    color: var(--color-ivory);
+  }
+
+  .field-label {
+    display: block;
+    font-size: 0.875rem;
+    font-weight: 500;
+    margin-bottom: 0.375rem;
+  }
+  .field-input {
+    width: 100%;
+    min-height: 2.75rem;
+    padding: 0.5rem 0.75rem;
+    background: var(--color-white);
+    border: 1px solid #b9b3a8;
+    color: var(--color-charcoal);
+    font-size: 1rem;
+  }
+  .field-input[aria-invalid="true"] {
+    border-color: #a3362a;
+  }
+  .field-error {
+    margin-top: 0.25rem;
+    font-size: 0.8125rem;
+    color: #a3362a;
+  }
+  .field-hint {
+    margin-top: 0.25rem;
+    font-size: 0.8125rem;
+    color: var(--color-muted);
+  }
+
+  /* Long-form editorial content rendered from the CMS. */
+  .prose-editorial {
+    font-size: 1.0625rem;
+    line-height: 1.75;
+  }
+  .prose-editorial > * + * {
+    margin-top: 1.25em;
+  }
+  .prose-editorial h2 {
+    font-size: var(--text-display-md);
+    line-height: 1.2;
+    margin-top: 2.2em;
+    scroll-margin-top: 6rem;
+  }
+  .prose-editorial h3 {
+    font-size: 1.5rem;
+    margin-top: 1.8em;
+    scroll-margin-top: 6rem;
+  }
+  .prose-editorial a {
+    color: var(--color-olive-text);
+    text-decoration: underline;
+  }
+  .prose-editorial ul {
+    list-style: disc;
+    padding-left: 1.4em;
+  }
+  .prose-editorial ol {
+    list-style: decimal;
+    padding-left: 1.4em;
+  }
+  .prose-editorial li + li {
+    margin-top: 0.4em;
+  }
+  .prose-editorial blockquote {
+    border-left: 2px solid var(--color-olive);
+    padding-left: 1.25rem;
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    line-height: 1.4;
+  }
+  .prose-editorial table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9375rem;
+  }
+  .prose-editorial th,
+  .prose-editorial td {
+    border-bottom: 1px solid var(--color-border);
+    padding: 0.6rem 0.5rem;
+    text-align: left;
+    vertical-align: top;
+  }
+  .prose-editorial th {
+    font-weight: 600;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #fff;
+  }
 }
