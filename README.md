@@ -4,6 +4,15 @@ Bilingual (pt-PT / en) wedding magazine with free planning tools. Next.js 16 (Ap
 
 > The brand is a **temporary development brand** (`src/config/site.ts`). Rebrand there only.
 
+## Documentation
+
+- `docs/STATUS.md` — project status, pending work, decisions (kept current)
+- `docs/ARCHITECTURE.md` — architecture overview
+- `docs/DEPLOYMENT.md` — step-by-step production setup
+- `docs/SECURITY.md` — security controls, findings, residual risks
+- `docs/BACKUP.md` — backups, recovery, portability
+- `docs/GUIA-ADMINISTRADOR.md` — guia do administrador (PT)
+
 ## Getting started
 
 ```bash
@@ -21,7 +30,8 @@ Without Supabase configured the site renders with honest empty states (no fake c
 | `npm run dev` / `build` / `start` | Next.js |
 | `npm run lint` / `typecheck` | ESLint / TypeScript |
 | `npm test` | Vitest unit tests (tool maths, routing, SEO, contrast, rich text) |
-| `npm run test:e2e` | Playwright (desktop + mobile). Set `PW_CHROMIUM_PATH` to use a preinstalled Chromium. |
+| `npm run test:e2e` | Playwright (desktop + mobile) incl. axe accessibility. Set `PW_CHROMIUM_PATH` to use a preinstalled Chromium. |
+| `npm run check` | Full security & quality gate with severity report (`-- --e2e` adds browser tests; set `DATABASE_URL` for RLS tests) |
 | `DATABASE_URL=... scripts/verify-db.sh` | Applies migrations to a throwaway Postgres and checks RLS |
 
 ## Architecture
