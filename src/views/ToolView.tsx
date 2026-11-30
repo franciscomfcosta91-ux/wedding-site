@@ -9,6 +9,23 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { ToolApp } from "@/components/tools/ToolApp";
 import { absoluteUrl } from "@/lib/seo/metadata";
 import { AdSlot } from "@/components/ads/AdSlot";
+import { getProductsForTool } from "@/lib/content/catalog";
+
+/** Contextual, clearly optional product suggestion. Never gates the free tool. */
+async function ToolProductRecommendation({ lang, toolKey }: { lang: Lang; toolKey: ToolKey }) {
+  const t = getDictionary(lang);
+  const products = await getProductsForTool(lang, toolKey, 1);
+  const p = products[0];
+  if (!p) return null;
+  return (
+    <aside className="no-print mt-16 border border-border bg-white p-6">
+      <p className="eyebrow">{t.shop.recommended}</p>
+      <Link className="mt-2 block font-display text-2xl hover:text-olive-text" href={href(lang, { kind: "product", slug: p.slug })}>{p.title}</Link>
+      <p className="mt-2 text-sm text-muted">{p.excerpt}</p>
+      <p className="mt-2 text-xs text-muted">{t.shop.recommendedNote}</p>
+    </aside>
+  );
+}
 import type { AdContext } from "@/components/ads/ThirdPartyScripts";
 
 export function ToolView({ lang, toolKey, ad = null }: { lang: Lang; toolKey: ToolKey; ad?: AdContext | null }) {
@@ -71,6 +88,8 @@ export function ToolView({ lang, toolKey, ad = null }: { lang: Lang; toolKey: To
       </div>
 
       <AdSlot placement="belowToolExplanation" ad={ad} lang={lang} />
+
+      <ToolProductRecommendation lang={lang} toolKey={toolKey} />
 
       <section className="no-print mt-16">
         <h2 className="eyebrow">{t.tools.relatedReading}</h2>

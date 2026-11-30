@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { siteConfig } from "@/config/site";
 import type { Lang } from "@/i18n/config";
-import { getDictionary } from "@/i18n";
+import { formatCurrency, getDictionary } from "@/i18n";
 import { href } from "@/i18n/routes";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { getProducts } from "@/lib/content/catalog";
@@ -25,7 +25,8 @@ export async function ShopHubView({ lang }: { lang: Lang }) {
               <Link href={href(lang, { kind: "product", slug: p.slug })} className="group block">
                 <h2 className="text-2xl group-hover:text-olive-text">{p.title}</h2>
                 <p className="mt-2 text-sm text-muted">{p.excerpt}</p>
-                {p.priceLabel && <p className="mt-2 text-sm font-medium">{p.priceLabel}</p>}
+                {p.suggestedPrice !== null && p.currency && <p className="mt-2 text-sm font-medium">{formatCurrency(lang, p.suggestedPrice, p.currency, p.suggestedPrice % 1 ? 2 : 0)}</p>}
+                {p.category && <p className="mt-1 text-xs text-muted">{t.shop.categories[p.category]}</p>}
               </Link>
             </li>
           ))}

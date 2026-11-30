@@ -1,6 +1,6 @@
 import { siteConfig } from "@/config/site";
 
-/** Accept only https URLs on the configured external checkout provider. */
+/** Accept only https URLs on a configured external checkout provider. */
 export function validateCheckoutUrl(url: string): string | undefined {
   try {
     const u = new URL(url);
@@ -12,4 +12,8 @@ export function validateCheckoutUrl(url: string): string | undefined {
   } catch {
     return undefined;
   }
+}
+
+export function checkoutProviderLabel(id: string): string {
+  return id === "gumroad" ? "Gumroad" : siteConfig.checkout.providerLabel;
 }

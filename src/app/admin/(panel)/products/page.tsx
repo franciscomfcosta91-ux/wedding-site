@@ -6,7 +6,7 @@ export const instant = false;
 
 export default async function ProductsPage() {
   const { supabase } = await requireAdmin();
-  const { data } = await supabase.from("products").select("id, title, lang, status, price_label, updated_at").order("updated_at", { ascending: false });
+  const { data } = await supabase.from("products").select("id, title, lang, status, suggested_price, currency, display_order, updated_at").order("display_order").order("updated_at", { ascending: false });
   return (
     <>
       <PageHeader
@@ -19,7 +19,7 @@ export default async function ProductsPage() {
         {(data ?? []).map((p) => (
           <li key={p.id} className="flex flex-wrap items-center justify-between gap-3 p-4 text-sm">
             <Link className="font-medium hover:underline" href={`/admin/products/${p.id}`}>{p.title}</Link>
-            <span className="flex items-center gap-3 text-muted"><span className="uppercase">{p.lang}</span> {p.price_label} <StatusBadge status={p.status} /> {formatDateTime(p.updated_at)}</span>
+            <span className="flex items-center gap-3 text-muted"><span className="uppercase">{p.lang}</span> {p.suggested_price != null ? `${p.suggested_price} ${p.currency}` : ""} <StatusBadge status={p.status} /> {formatDateTime(p.updated_at)}</span>
           </li>
         ))}
       </ul>

@@ -10,6 +10,7 @@ import { ArticleCard } from "@/components/article/ArticleCard";
 import { RichText } from "@/components/article/RichText";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { getRelatedArticles, type ArticleDetail } from "@/lib/content/articles";
+import { getProductsForArticle } from "@/lib/content/catalog";
 import { extractToc } from "@/lib/content/rich-text";
 import { absoluteUrl } from "@/lib/seo/metadata";
 import { AdSlot } from "@/components/ads/AdSlot";
@@ -19,7 +20,7 @@ export async function ArticleView({ lang, article, ad = null }: { lang: Lang; ar
   const t = getDictionary(lang);
   const url = href(lang, { kind: "article", category: article.category, slug: article.slug });
   const toc = extractToc(article.content);
-  const related = await getRelatedArticles(article);
+  const [related, products] = await Promise.all([getRelatedArticles(article), getProductsForArticle(article.id)]);
   const relatedTools = article.relatedToolKeys.filter((k): k is ToolKey => (toolKeys as readonly string[]).includes(k));
   const updated = article.contentUpdatedAt && article.contentUpdatedAt > article.publishedAt ? article.contentUpdatedAt : null;
 
@@ -153,6 +154,17 @@ export async function ArticleView({ lang, article, ad = null }: { lang: Lang; ar
                   </li>
                 ))}
               </ol>
+            </section>
+          )}
+
+          {products.length > 0 && (
+            <section className="mt-14">
+              <h2 className="text-2xl">{t.article.relatedProducts}</h2>
+              <ul className="mt-4 space-y-3">
+                {products.map((p) => (
+                  <li key={p.id}><Link className="link" href={href(lang, { kind: "product", slug: p.slug })}>{p.title}</Link> <span className="text-sm text-muted">— {p.excerpt}</span></li>
+                ))}
+              </ul>
             </section>
           )}
 
