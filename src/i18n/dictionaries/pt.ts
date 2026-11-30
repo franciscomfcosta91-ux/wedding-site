@@ -79,6 +79,8 @@ export const pt = {
     heroPrimary: "Ler as últimas",
     heroSecondary: "Ferramentas gratuitas",
     coverStory: "Em destaque",
+    alsoFeatured: "Também em destaque",
+    feature: "Reportagem",
     featured: "Em destaque",
     latest: "Últimas",
     editorsPicks: "Escolhas da redação",

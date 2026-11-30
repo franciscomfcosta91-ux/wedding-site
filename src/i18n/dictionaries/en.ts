@@ -77,6 +77,8 @@ export const en: Dictionary = {
     heroPrimary: "Read the latest",
     heroSecondary: "Free tools",
     coverStory: "Cover story",
+    alsoFeatured: "Also featured",
+    feature: "The feature",
     featured: "Featured",
     latest: "Latest",
     editorsPicks: "Editor's picks",

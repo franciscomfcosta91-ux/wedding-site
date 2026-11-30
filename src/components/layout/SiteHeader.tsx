@@ -30,8 +30,8 @@ export function SiteHeader({ lang, alternates }: { lang: Lang; alternates: Alter
   ];
 
   return (
-    <header className="no-print border-b border-ink/80 bg-ivory">
-      <div className="mx-auto grid max-w-page grid-cols-[1fr_auto_1fr] items-center gap-4 px-5 pb-3 pt-5 md:px-8 md:pt-7">
+    <header className="no-print border-b-[3px] border-double border-ink bg-ivory">
+      <div className="mx-auto grid max-w-page grid-cols-[1fr_auto_1fr] items-center gap-4 px-5 pb-3 pt-5 md:px-8 md:pb-6 md:pt-10">
         <div className="flex items-center">
           <Link href={href(lang, { kind: "page", key: "search" })} className="-ml-2 p-2 hover:text-sage-text" aria-label={t.nav.search}>
             <Search aria-hidden className="size-5" />
@@ -44,9 +44,9 @@ export function SiteHeader({ lang, alternates }: { lang: Lang; alternates: Alter
             width={siteConfig.logo.wordmark.width}
             height={siteConfig.logo.wordmark.height}
             priority
-            className="h-7 w-auto sm:h-9 md:h-11"
+            className="h-7 w-auto sm:h-10 md:h-12 lg:h-[3.75rem]"
           />
-          <span className="mt-2 hidden text-[0.6875rem] uppercase tracking-[0.28em] text-muted sm:block">{siteConfig.descriptor[lang]}</span>
+          <span className="mt-3 hidden font-display text-lg italic leading-none text-muted sm:block md:mt-4 md:text-xl">{siteConfig.tagline[lang]}</span>
         </Link>
         <div className="flex items-center justify-end gap-1">
           <LanguageSwitcher lang={lang} alternates={alternates} />
@@ -70,7 +70,7 @@ export function SiteHeader({ lang, alternates }: { lang: Lang; alternates: Alter
         </div>
       </div>
       <nav aria-label={t.a11y.mainNav} className="hidden border-t border-border lg:block">
-        <ul className="mx-auto flex max-w-page flex-wrap items-center justify-center gap-x-6 gap-y-1 px-8 py-3 text-[0.8125rem] uppercase tracking-[0.12em]">
+        <ul className="mx-auto flex max-w-page flex-wrap items-center justify-center gap-x-8 gap-y-1 px-8 py-3.5 text-[0.875rem] uppercase tracking-[0.14em]">
           {primary.map((i) => (
             <li key={i.href}><Link className="py-1 hover:text-sage-text" href={i.href} title={i.full}>{i.label}</Link></li>
           ))}

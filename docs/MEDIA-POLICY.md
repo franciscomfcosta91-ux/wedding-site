@@ -29,6 +29,12 @@ Written consent from the couple; photographer licence; avoid unnecessary persona
 
 ## Technical
 
-- Featured images ≥ 1200 px wide (Google Discover); 3:2 for articles, 4:3 cover on the homepage.
+- Featured images ≥ 1200 px wide (Google Discover), ideally 1920×1080 (16:9). The article page shows 16:9; the homepage cover shows 16:9 on desktop and 4:3 on mobile, cards 3:2 and small square thumbnails — keep the subject centred.
 - Pinterest assets 1000×1500 (2:3), brand mark included.
 - Files in `public/images/<section>/<article-key>/`; JPEG/WebP ≤ ~500 KB; the site serves AVIF/WebP responsive variants automatically.
+
+## Cover images versus explanatory images
+
+- Editorial photographs (or clearly labelled AI conceptual images, `kind: ai`) are the preferred featured image of an article.
+- Diagrams, schematics, colour palettes and explanatory illustrations belong inside the article. Use one as the featured image only until a suitable editorial photograph exists.
+- On the homepage, the large horizontal feature only takes articles whose featured image is a photograph or AI conceptual image (`kind` ≠ `illustration`). Illustrations still appear in small slots (side column, list thumbnails). The cover story always shows its own image (or the brand placeholder until one is supplied).
