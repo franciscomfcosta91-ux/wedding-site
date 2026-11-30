@@ -25,7 +25,7 @@ describe("content repository", () => {
     const visible = lib.articles.filter((a) => a.visible).map((a) => `${a.key}/${a.lang}`);
     expect(visible).toEqual(expect.arrayContaining(["wedding-cost/pt", "wedding-cost/en", "venue-questions/pt"]));
     expect(visible).not.toContain("future-post/pt");
-    expect(lib.redirects).toContainEqual({ from: "/pt/orcamento-e-custos/custo-antigo", to: "/pt/orcamento-e-custos/custo-casamento-teste" });
+    expect(lib.redirects).toContainEqual({ from: "/pt/planeamento/custo-antigo", to: "/pt/planeamento/custo-casamento-teste" });
   });
 
   it("shows drafts only in preview mode", () => {
@@ -34,8 +34,8 @@ describe("content repository", () => {
 
   it("reports schema, reference, duplicate-slug and publication errors", () => {
     const dir = tempLibrary({
-      "articles/a/pt.md": article("title: A\nslug: duplicado\ncategory: costs\nstatus: published\ndate: 2026-11-01\nexcerpt: x\nauthor: ninguem\nrelated: [nao-existe]", "[x](article:nada)\n\n<script>alert(1)</script>"),
-      "articles/b/pt.md": article("title: B\nslug: duplicado\ncategory: costs\nstatus: published\ndate: 2026-11-01\nexcerpt: x"),
+      "articles/a/pt.md": article("title: A\nslug: duplicado\ncategory: planning\nstatus: published\ndate: 2026-11-01\nexcerpt: x\nauthor: ninguem\nrelated: [nao-existe]", "[x](article:nada)\n\n<script>alert(1)</script>"),
+      "articles/b/pt.md": article("title: B\nslug: duplicado\ncategory: planning\nstatus: published\ndate: 2026-11-01\nexcerpt: x"),
       "articles/c/pt.md": article("title: C\nslug: Mau Slug\ncategory: nope\nstatus: published\ndate: ontem\nexcerpt: x"),
       "articles/d/fr.md": article("title: D"),
       "products/p/pt.md": article("title: P\nslug: p\nstatus: published\ndate: 2026-11-01\nexcerpt: x\ncategory: budget_spreadsheet"),
@@ -54,7 +54,7 @@ describe("content repository", () => {
 
   it("rejects broken hand-written internal links", () => {
     const dir = tempLibrary({
-      "articles/a/pt.md": article("title: A\nslug: a\ncategory: costs\nstatus: published\ndate: 2026-11-01\nexcerpt: x", "[ok](/pt/ferramentas/calculadora-orcamento-casamento) [mau](/pt/planeamento/nao-existe)"),
+      "articles/a/pt.md": article("title: A\nslug: a\ncategory: planning\nstatus: published\ndate: 2026-11-01\nexcerpt: x", "[ok](/pt/ferramentas/calculadora-orcamento-casamento) [mau](/pt/planeamento/nao-existe)"),
     });
     const errors = loadLibrary({ dir, now, preview: false }).errors.join("\n");
     expect(errors).toMatch(/broken internal link \/pt\/planeamento\/nao-existe/);
@@ -63,8 +63,8 @@ describe("content repository", () => {
 
   it("does not let a published article link to a draft", () => {
     const dir = tempLibrary({
-      "articles/pub/pt.md": article("title: P\nslug: p\ncategory: costs\nstatus: published\ndate: 2026-11-01\nexcerpt: x", "[rascunho](article:draft)"),
-      "articles/draft/pt.md": article("title: D\nslug: d\ncategory: costs\nstatus: draft\ndate: 2026-11-01\nexcerpt: x"),
+      "articles/pub/pt.md": article("title: P\nslug: p\ncategory: planning\nstatus: published\ndate: 2026-11-01\nexcerpt: x", "[rascunho](article:draft)"),
+      "articles/draft/pt.md": article("title: D\nslug: d\ncategory: planning\nstatus: draft\ndate: 2026-11-01\nexcerpt: x"),
     });
     expect(loadLibrary({ dir, now, preview: false }).errors.join("\n")).toMatch(/unpublished article "draft"/);
   });
