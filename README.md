@@ -16,6 +16,8 @@ International bilingual (pt-PT / en) digital magazine on weddings, bridal fashio
 - `docs/GUIA-PUBLICACAO.md` — guia de publicação (PT)
 - `docs/BACKLOG.md` — editorial backlog (250 topics, PT + EN titles)
 - `docs/EDITORIAL-WORKFLOW.md` — how to research, draft and publish with Claude
+- `docs/EDITORIAL-STYLE-GUIDE.md` — house voice and writing standards (PT-PT / international English)
+- `docs/PHOTOGRAPHY-ART-DIRECTION.md` — photography, art direction and image rights standards
 - `docs/EDITORIAL-CALENDAR.md` — rolling four-week plan
 - `docs/MEDIA-POLICY.md` — image rights and AI imagery rules
 - `docs/SOCIAL-DISTRIBUTION.md` — Pinterest/social templates and brand assets
