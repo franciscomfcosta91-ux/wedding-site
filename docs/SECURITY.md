@@ -18,7 +18,7 @@ The site is static: no login, no database, no server-side code at runtime, no se
 | Severity | Finding | Status |
 | --- | --- | --- |
 | Medium | CSP requires `script-src 'unsafe-inline'` for statically generated Next.js pages. | Accepted; mitigated by never rendering stored HTML. |
-| Medium | Draft articles and editorial strategy (Markdown, docs) are readable by anyone who can read the repository; excluding them from the build does not hide them on GitHub. | Repository set to **private** (see "Repository"). E2E tests verify that drafts never appear in pages, search index, sitemaps or llms.txt. |
+| Medium | Draft articles and editorial strategy (Markdown, docs) are readable by anyone who can read the repository; excluding them from the build does not hide them on GitHub. | Repository must be **private**: owner action, still public on 2026-11-30 (the development environment is not allowed to change repository settings). E2E tests verify that drafts never appear in pages, search index, sitemaps or llms.txt. |
 | Low | Anyone with write access to the repository can publish. | Merge gate below; 2FA on GitHub and Vercel accounts. |
 | Low | Third-party scripts (AdSense, CMP, GA4) run with the page's privileges when enabled. | Only Google hosts allowed by CSP; loaded only when configured. |
 | Info | Official Google (Discover, AI features, gen-AI content, AdSense CMP) and Vercel domain documentation could not be fetched from the development environment (network policy). | Not validated; verify before launch. |

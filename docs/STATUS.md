@@ -58,4 +58,4 @@ See the latest `npm run check -- --e2e` report in the session summary. Unit test
 
 ## Required owner actions
 
-Vercel project and DNS records (`docs/DEPLOYMENT.md`); legal operator information (`src/config/settings.ts` → `legal`); review of legal pages and tool assumptions; affiliate programme approvals and links; Gumroad files; licensed images; approval of drafts before publication.
+GitHub: make the repository private and protect `main` (required check `check`); see the steps in `docs/SECURITY.md` → Merge gate. Both were still pending on 2026-11-30. Vercel project and DNS records (`docs/DEPLOYMENT.md`); legal operator information (`src/config/settings.ts` → `legal`); review of legal pages and tool assumptions; affiliate programme approvals and links; Gumroad files; licensed images; approval of drafts before publication.
