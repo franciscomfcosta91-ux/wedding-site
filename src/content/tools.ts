@@ -27,7 +27,7 @@ export const tools: Record<ToolKey, ToolDefinition> = {
   budget: {
     key: "budget",
     phase: 1,
-    relatedCategories: ["costs", "planning"],
+    relatedCategories: ["planning"],
     copy: {
       pt: {
         title: "Calculadora de orçamento de casamento",
@@ -72,7 +72,7 @@ export const tools: Record<ToolKey, ToolDefinition> = {
   costPerGuest: {
     key: "costPerGuest",
     phase: 1,
-    relatedCategories: ["costs", "food"],
+    relatedCategories: ["planning"],
     copy: {
       pt: {
         title: "Calculadora de custo por convidado",
@@ -119,7 +119,7 @@ export const tools: Record<ToolKey, ToolDefinition> = {
   drinks: {
     key: "drinks",
     phase: 1,
-    relatedCategories: ["food", "costs"],
+    relatedCategories: ["planning"],
     copy: {
       pt: {
         title: "Calculadora de bebidas para casamento",
@@ -166,7 +166,7 @@ export const tools: Record<ToolKey, ToolDefinition> = {
   gift: {
     key: "gift",
     phase: 1,
-    relatedCategories: ["planning"],
+    relatedCategories: ["lifestyle", "planning"],
     copy: {
       pt: {
         title: "Calculadora do valor da prenda de casamento",
@@ -256,7 +256,7 @@ export const tools: Record<ToolKey, ToolDefinition> = {
   timeline: {
     key: "timeline",
     phase: 1,
-    relatedCategories: ["planning", "food"],
+    relatedCategories: ["planning", "realWeddings"],
     copy: {
       pt: {
         title: "Gerador de cronograma do dia do casamento",

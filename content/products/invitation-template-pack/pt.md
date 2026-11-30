@@ -1,5 +1,5 @@
 ---
-title: Pack de modelos de convite de casamento
+title: Pack de Modelos de Convite Ivory Gazette
 slug: modelos-convite-casamento
 status: draft
 date: '2026-12-01'

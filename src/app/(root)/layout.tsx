@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 import "../globals.css";
 import { displayFont, sansFont } from "../fonts";
 import { siteConfig } from "@/config/site";
+import { siteSettings } from "@/config/settings";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.siteUrl),
   icons: { icon: siteConfig.favicon },
-  verification: { google: siteConfig.verification.google },
+  verification: { google: siteSettings.verification.google || undefined },
 };
 
 /** Root layout for the language-neutral entry point "/". */

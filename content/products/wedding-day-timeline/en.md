@@ -1,5 +1,5 @@
 ---
-title: Wedding Day Timeline
+title: Ivory Gazette Wedding Day Timeline
 slug: wedding-day-timeline-template
 status: draft
 date: '2026-12-01'

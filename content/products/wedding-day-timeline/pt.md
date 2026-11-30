@@ -1,5 +1,5 @@
 ---
-title: Cronograma do dia do casamento
+title: Cronograma do Dia do Casamento Ivory Gazette
 slug: cronograma-dia-casamento
 status: draft
 date: '2026-12-01'

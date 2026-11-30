@@ -1,5 +1,5 @@
 ---
-title: Lista de convidados e plano de mesas
+title: Lista de Convidados e Plano de Mesas Ivory Gazette
 slug: lista-convidados-plano-mesas
 status: draft
 date: '2026-12-01'

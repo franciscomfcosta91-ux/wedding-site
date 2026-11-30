@@ -1,18 +1,34 @@
 /** Writes docs/BACKLOG.md from src/content/backlog.ts (run: npx tsx scripts/export-backlog.ts). */
 import { writeFileSync } from "node:fs";
-import { backlogRows } from "../src/content/backlog";
+import { backlogTopics, categoryDefaults } from "../src/content/backlog";
 
-const rows = backlogRows().sort((a, b) => a.priority - b.priority || a.cluster.localeCompare(b.cluster) || a.lang.localeCompare(b.lang));
+const topics = backlogTopics().sort((a, b) => Number(b.launch) - Number(a.launch) || a.priority - b.priority || a.category.localeCompare(b.category));
 const esc = (s: string) => s.replace(/\|/g, "\\|");
+const byCat = new Map<string, number>();
+for (const t of topics) byCat.set(t.category, (byCat.get(t.category) ?? 0) + 1);
+
 const lines = [
-  "# Editorial backlog",
+  "# Ivory Gazette — editorial backlog",
   "",
-  `${rows.length} proposed topic versions. Keyword suggestions are editorial hypotheses: **no search volumes, difficulty or competition data are included** — add real research data when available. Source of truth: \`src/content/backlog.ts\`.`,
+  `${topics.length} proposed topics (each with a PT and an EN title). These are **editorial hypotheses**: no search volumes, keyword difficulty or traffic data are included. Add real research data when available. Source of truth: \`src/content/backlog.ts\` (regenerate with \`npx tsx scripts/export-backlog.ts\`).`,
   "",
-  "| P | Lang | Market | Cluster | Title | Intent | Primary keyword | Secondary | Tools | Monetisation | Required sources |",
+  "## Allocation",
+  "",
+  "| Section | Topics | Share |",
+  "|---|---|---|",
+  ...[...byCat.entries()].map(([k, n]) => `| ${k} | ${n} | ${Math.round((n / topics.length) * 100)}% |`),
+  "",
+  "## Section defaults (sources, imagery, licensing)",
+  "",
+  ...Object.entries(categoryDefaults).flatMap(([k, d]) => [`**${k}** — Sources: ${d.sources} Imagery: ${d.imagery} Licensing: ${d.licensing}`, ""]),
+  "## Topics",
+  "",
+  "★ = initial launch collection. P = priority (1 highest). Type/intent as in the article schema.",
+  "",
+  "| ★ | P | Section | English title | Portuguese title | Type | Intent | Lifecycle | Market | Tools | Monetisation |",
   "|---|---|---|---|---|---|---|---|---|---|---|",
-  ...rows.map((r) => `| ${r.priority} | ${r.lang} | ${esc(r.market)} | ${r.cluster} | ${esc(r.title)} | ${r.search_intent} | ${esc(r.primary_keyword)} | ${esc(r.secondary_keywords.join(", "))} | ${r.related_tools.join(", ")} | ${r.monetization.join(", ")} | ${esc(r.required_sources)} |`),
+  ...topics.map((t) => `| ${t.launch ? "★" : ""} | ${t.priority} | ${t.category} | ${esc(t.titleEn)} | ${esc(t.titlePt)} | ${t.type} | ${t.intent} | ${t.lifecycle} | ${esc(t.market)} | ${t.tools.join(", ")} | ${t.monetisation.join(", ")} |`),
   "",
 ];
 writeFileSync("docs/BACKLOG.md", lines.join("\n"));
-console.log(`docs/BACKLOG.md: ${rows.length} rows`);
+console.log(`docs/BACKLOG.md: ${topics.length} topics`);

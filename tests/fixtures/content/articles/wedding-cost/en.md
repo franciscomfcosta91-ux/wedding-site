@@ -1,7 +1,9 @@
 ---
 title: Wedding cost (test)
 slug: wedding-cost-test
-category: costs
+category: planning
+homepage: lead
+editorsPick: true
 status: published
 date: 2026-11-01
 excerpt: Test article about wedding budgets and costs.

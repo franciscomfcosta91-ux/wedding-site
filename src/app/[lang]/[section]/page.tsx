@@ -20,26 +20,47 @@ import { CategoryView } from "@/views/CategoryView";
 import { StaticPageView } from "@/views/StaticPageView";
 import { ToolsHubView } from "@/views/ToolsHubView";
 import { ShopHubView } from "@/views/ShopHubView";
+import { LatestView } from "@/views/LatestView";
+import { activeCategories } from "@/lib/content/articles";
+import { visibleProducts } from "@/lib/content/catalog";
+import { siteConfig } from "@/config/site";
 import { SearchView } from "@/views/SearchView";
 
 /** Every page is generated at build time; any other URL is a real 404. */
 export const dynamicParams = false;
 
-export async function generateStaticParams({ params }: { params: { lang: string } }) {
-  return isLang(params.lang) ? allSectionSegments(params.lang).map((section) => ({ section })) : [];
+/** Sections only exist when they have something to show (no empty pages). */
+function isAvailable(lang: Lang, match: SectionMatch): boolean {
+  if (match.kind === "category") return activeCategories(lang).includes(match.key);
+  if (match.kind === "hub" && match.key === "latest") return activeCategories(lang).length > 0;
+  if (match.kind === "hub" && match.key === "shop") return visibleProducts(lang).some((p) => !p.draft);
+  if (match.kind === "hub" && match.key === "authors") return false;
+  return true;
 }
 
+export async function generateStaticParams({ params }: { params: { lang: string } }) {
+  if (!isLang(params.lang)) return [];
+  const lang = params.lang;
+  return allSectionSegments(lang)
+    .filter((section) => {
+      const match = resolveSection(lang, section);
+      return match ? isAvailable(lang, match) : false;
+    })
+    .map((section) => ({ section }));
+}
+
+/** hreflang only to equivalents that actually exist in the other language. */
 function alternatesFor(match: SectionMatch): Alternates {
   const map =
     match.kind === "category" ? categorySlugs[match.key] : match.kind === "page" ? pageSlugs[match.key] : hubSlugs[match.key];
-  return Object.fromEntries(langs.map((l) => [l, `/${l}/${map[l]}`])) as Alternates;
+  return Object.fromEntries(langs.filter((l) => isAvailable(l, match)).map((l) => [l, `/${l}/${map[l]}`])) as Alternates;
 }
 
 async function resolve(params: Promise<{ lang: string; section: string }>) {
   const { lang, section } = await params;
   if (!isLang(lang)) notFound();
   const match = resolveSection(lang, section);
-  if (!match || (match.kind === "hub" && match.key === "authors")) notFound();
+  if (!match || !isAvailable(lang, match)) notFound();
   return { lang, match };
 }
 
@@ -61,6 +82,9 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/[section]"
     });
   }
   if (match.kind === "hub") {
+    if (match.key === "latest") {
+      return buildMetadata({ lang, title: t.nav.latest, description: siteConfig.editorialDescription[lang], path, alternates });
+    }
     const title = match.key === "tools" ? t.tools.hubTitle : t.shop.title;
     const description = match.key === "tools" ? t.tools.hubIntro : t.shop.intro;
     return buildMetadata({ lang, title, description, path, alternates });
@@ -86,6 +110,7 @@ export default async function SectionPage({ params }: PageProps<"/[lang]/[sectio
   let ad: AdContext | null = null;
   if (match.kind === "category" && (await getCategoryPage(lang, match.key, 1)).total > 0) ad = { pageType: "category", path };
   if (match.kind === "hub" && match.key === "tools") ad = { pageType: "toolsHub", path };
+  if (match.kind === "hub" && match.key === "latest") ad = { pageType: "category", path };
   if (match.kind === "hub" && match.key === "shop" && (await getProducts(lang, 1)).length > 0) ad = { pageType: "shop", path };
   return (
     <PageShell lang={lang} alternates={alternatesFor(match)} ad={ad}>
@@ -107,6 +132,7 @@ function SectionBody({
     case "category":
       return <CategoryView lang={lang} category={match.key} page={1} ad={ad} />;
     case "hub":
+      if (match.key === "latest") return <LatestView lang={lang} ad={ad} />;
       return match.key === "tools" ? <ToolsHubView lang={lang} /> : <ShopHubView lang={lang} />;
     case "page":
       return match.key === "search" ? (

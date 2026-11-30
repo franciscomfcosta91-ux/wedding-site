@@ -133,11 +133,12 @@ export interface Author {
   role: string | null;
   bio: string | null;
   sameAs: string[];
+  isOrganization: boolean;
 }
 
 export async function getAuthor(lang: Lang, slug: string): Promise<Author | null> {
   const a = getLibrary().authors[slug];
-  return a ? { slug, name: a.name, role: a.role[lang] ?? null, bio: a.bio[lang] ?? null, sameAs: a.sameAs } : null;
+  return a ? { slug, name: typeof a.name === "string" ? a.name : a.name[lang], role: a.role[lang] ?? null, bio: a.bio[lang] ?? null, sameAs: a.sameAs, isOrganization: a.type === "organization" } : null;
 }
 
 export function authorSlugs(): string[] {

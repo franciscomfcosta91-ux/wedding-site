@@ -5,14 +5,22 @@
  * (a unit test checks that every colour value appears here).
  */
 @theme {
-  --color-ivory: #faf8f3;
+  /* Ivory Gazette palette */
+  --color-ivory: #faf8f4;
   --color-white: #ffffff;
-  --color-sand: #e8dfd2;
-  --color-olive: #747d65;
+  --color-linen: #e7dfd3;
+  --color-sage: #a5ad98;
+  --color-champagne: #b29a7e;
+  --color-ink: #282823;
+  --color-sage-text: #555e4a;
+  --color-champagne-text: #75603f;
+  --color-muted: #6a6862;
+  --color-border: #e3ddd3;
+  /* Legacy aliases used by existing components */
+  --color-charcoal: #282823;
+  --color-sand: #e7dfd3;
+  --color-olive: #a5ad98;
   --color-olive-text: #555e4a;
-  --color-charcoal: #292824;
-  --color-muted: #6d6b65;
-  --color-border: #e6e1d9;
 
   --font-display: var(--font-display-family), "Cormorant Garamond", Georgia, "Times New Roman", serif;
   --font-sans: var(--font-sans-family), Inter, system-ui, -apple-system, "Segoe UI", sans-serif;

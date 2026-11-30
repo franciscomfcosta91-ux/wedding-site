@@ -1,13 +1,22 @@
-# Authors. Use only real people and real experience — never invented credentials.
-# Example:
-# editor:
-#   name: Full Name
-#   role:
-#     pt: Fundador e editor
-#     en: Founder and editor
-#   bio:
-#     pt: Experiência real em espaços de casamento, catering e organização de eventos (descrever factos verificáveis).
-#     en: Real experience in wedding venues, catering and event organisation (describe verifiable facts).
-#   sameAs:
-#     - https://www.linkedin.com/in/...
-{}
+# Institutional authorship. Ivory Gazette articles are signed by the editorial
+# desk, never by a named individual. Do not add invented journalists,
+# photographers or contributors. Articles without `author` use "redacao".
+redacao:
+  type: organization
+  name:
+    pt: Redação Ivory Gazette
+    en: Ivory Gazette Editorial
+  role:
+    pt: Redação
+    en: Editorial desk
+  bio:
+    pt: >-
+      A Redação Ivory Gazette assina os conteúdos da revista: histórias, tendências, guias de planeamento e ferramentas
+      sobre casamentos, moda, celebrações e viagens. O trabalho editorial apoia-se em experiência profissional real no
+      setor dos casamentos e eventos em Portugal, em fontes verificáveis e numa política editorial pública. Distinguimos
+      factos confirmados de opinião e previsões, identificamos relações comerciais e corrigimos erros quando os encontramos.
+    en: >-
+      Ivory Gazette Editorial signs the magazine's content: stories, trends, planning guides and tools about weddings,
+      fashion, celebrations and travel. Our work draws on genuine professional experience in the wedding and events
+      industry in Portugal, verifiable sources and a public editorial policy. We separate confirmed facts from opinion
+      and forecasts, disclose commercial relationships and correct errors when we find them.

@@ -1,7 +1,9 @@
 ---
 title: Custo de casamento (teste)
 slug: custo-casamento-teste
-category: costs
+category: planning
+homepage: lead
+editorsPick: true
 status: published
 date: 2026-11-01
 updated: 2026-11-20

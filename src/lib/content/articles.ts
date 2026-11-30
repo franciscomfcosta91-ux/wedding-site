@@ -3,7 +3,8 @@ import type { Lang } from "@/i18n/config";
 import type { CategoryKey } from "@/i18n/routes";
 import { containsAffiliateContent } from "./rich-text";
 import { getLibrary, type ArticleItem } from "./repository";
-import type { ContentImage } from "./schema";
+import type { ArticleType, ContentImage } from "./schema";
+import { siteConfig } from "@/config/site";
 import { readingMinutes, type RichNode } from "./rich-text";
 
 export const ARTICLES_PER_PAGE = 12;
@@ -15,6 +16,7 @@ export interface MediaRef {
   alt: string;
   caption?: string;
   credit?: string;
+  kind?: "photo" | "illustration" | "ai";
 }
 
 export interface ArticleSummary {
@@ -28,6 +30,11 @@ export interface ArticleSummary {
   contentUpdatedAt: string | null;
   readingMinutes: number;
   image: MediaRef | null;
+  type: ArticleType;
+  homepage: "lead" | "secondary" | null;
+  editorsPick: boolean;
+  eventDate: string | null;
+  translationKey: string;
 }
 
 export interface Source {
@@ -48,7 +55,7 @@ export interface ArticleDetail extends ArticleSummary {
   translationGroupId: string;
   subtitle: string | null;
   content: RichNode;
-  author: { slug: string; name: string; role: string | null } | null;
+  author: { slug: string; name: string; role: string | null; isOrganization: boolean } | null;
   seoTitle: string | null;
   metaDescription: string | null;
   ogTitle: string | null;
@@ -69,7 +76,7 @@ export interface ArticleDetail extends ArticleSummary {
 
 export function toMediaRef(img: ContentImage | undefined): MediaRef | null {
   if (!img) return null;
-  return { url: img.src, width: img.width, height: img.height, alt: img.alt, caption: img.caption, credit: img.credit };
+  return { url: img.src, width: img.width, height: img.height, alt: img.alt, caption: img.caption, credit: img.credit, kind: img.kind };
 }
 
 function summary(a: ArticleItem): ArticleSummary {
@@ -84,18 +91,27 @@ function summary(a: ArticleItem): ArticleSummary {
     contentUpdatedAt: a.fm.updated ?? null,
     readingMinutes: readingMinutes(a.doc),
     image: toMediaRef(a.fm.image),
+    type: a.fm.type,
+    homepage: a.fm.homepage ?? null,
+    editorsPick: a.fm.editorsPick,
+    eventDate: a.fm.eventDate ?? null,
+    translationKey: a.key,
   };
 }
 
 function detail(a: ArticleItem): ArticleDetail {
   const lib = getLibrary();
-  const author = a.fm.author ? lib.authors[a.fm.author] : undefined;
+  // Institutional authorship by default.
+  const authorSlug = a.fm.author ?? siteConfig.institutionalAuthor.slug;
+  const author = lib.authors[authorSlug];
   return {
     ...summary(a),
     translationGroupId: a.key,
     subtitle: a.fm.subtitle ?? null,
     content: a.doc,
-    author: author && a.fm.author ? { slug: a.fm.author, name: author.name, role: author.role[a.lang] ?? null } : null,
+    author: author
+      ? { slug: authorSlug, name: typeof author.name === "string" ? author.name : author.name[a.lang], role: author.role[a.lang] ?? null, isOrganization: author.type === "organization" }
+      : { slug: authorSlug, name: siteConfig.institutionalAuthor.name[a.lang], role: null, isOrganization: true },
     seoTitle: a.fm.seo.title ?? null,
     metaDescription: a.fm.seo.description ?? null,
     ogTitle: a.fm.seo.ogTitle ?? null,
@@ -179,3 +195,21 @@ export async function getSitemapArticles(): Promise<
 export function articleParams(lang: Lang): Array<{ category: CategoryKey; slug: string }> {
   return visibleArticles(lang).map((a) => ({ category: a.fm.category, slug: a.fm.slug }));
 }
+
+/** Curated homepage selections (from front matter only — never popularity data). */
+export async function getHomepageSelection(lang: Lang): Promise<{ lead: ArticleSummary | null; secondary: ArticleSummary[]; editorsPicks: ArticleSummary[] }> {
+  const all = visibleArticles(lang).filter((a) => !a.draft || process.env.CONTENT_PREVIEW === "1");
+  const leadItem = all.find((a) => a.fm.homepage === "lead") ?? all.find((a) => a.fm.featured) ?? null;
+  const secondary = all.filter((a) => a.fm.homepage === "secondary" && a.key !== leadItem?.key).slice(0, 4);
+  const editorsPicks = all.filter((a) => a.fm.editorsPick).slice(0, 4);
+  return { lead: leadItem ? summary(leadItem) : null, secondary: secondary.map(summary), editorsPicks: editorsPicks.map(summary) };
+}
+
+/** Categories with at least one visible article in this language (only these are public). */
+export function activeCategories(lang: Lang): CategoryKey[] {
+  const used = new Set(visibleArticles(lang).map((a) => a.fm.category));
+  return (Object.keys(siteCategoriesOrder) as CategoryKey[]).filter((k) => used.has(k));
+}
+
+import { categoryKeys } from "@/i18n/routes";
+const siteCategoriesOrder = Object.fromEntries(categoryKeys.map((k, i) => [k, i])) as Record<CategoryKey, number>;

@@ -1,5 +1,5 @@
 ---
-title: Wedding Budget Planner
+title: Ivory Gazette Wedding Budget Planner
 slug: wedding-budget-planner
 status: draft
 date: '2026-12-01'

@@ -1,5 +1,5 @@
 ---
-title: Ultimate Wedding Checklist
+title: Ivory Gazette Ultimate Wedding Checklist
 slug: ultimate-wedding-checklist
 status: draft
 date: '2026-12-01'

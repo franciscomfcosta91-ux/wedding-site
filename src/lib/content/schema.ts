@@ -35,8 +35,13 @@ export const imageSchema = z.object({
   credit: z.string().optional(),
   /** e.g. "own photo", "Unsplash licence", "written permission from X". Required for every image. */
   license: z.string().trim().min(1, "Licence/permission is required for every image"),
-  /** true for AI-generated imagery: never presented as documentary photography. */
-  aiGenerated: z.boolean().default(false),
+  /** Where the image comes from (licensor page, press kit…), when applicable. */
+  source: z.url().optional(),
+  /**
+   * photo: real photograph · illustration: drawn/graphic · ai: AI-generated
+   * conceptual image (labelled on the page; never presented as a real event).
+   */
+  kind: z.enum(["photo", "illustration", "ai"]).default("photo"),
 });
 export type ContentImage = z.infer<typeof imageSchema>;
 
@@ -63,11 +68,36 @@ const seoSchema = z
   })
   .default({ noindex: false });
 
+export const articleTypes = [
+  "news",
+  "celebrity",
+  "feature",
+  "trend",
+  "style",
+  "inspiration",
+  "realWedding",
+  "guide",
+  "roundup",
+  "travel",
+  "opinion",
+  "reference",
+] as const;
+export type ArticleType = (typeof articleTypes)[number];
+
+/** Pinterest asset (2:3, ideally 1000×1500) with localized title/description. */
+const pinSchema = z.object({
+  title: z.string().min(1).max(100),
+  description: z.string().min(1).max(500),
+  image: imageSchema,
+});
+
 export const articleFrontMatter = z
   .object({
     title: z.string().min(1).max(200),
     slug,
     category: z.enum(categoryKeys),
+    /** Editorial format: drives labels, layout details and structured data. */
+    type: z.enum(articleTypes).default("feature"),
     status: z.enum(["draft", "published"]),
     date,
     /** Last MEANINGFUL update (not typo fixes). */
@@ -80,8 +110,21 @@ export const articleFrontMatter = z
     tags: z.array(z.string()).default([]),
     market: z.string().optional(),
     image: imageSchema.optional(),
+    /** Homepage placement: one "lead" cover story, several "secondary". */
+    homepage: z.enum(["lead", "secondary"]).optional(),
+    /** Manually curated "Editor's picks". */
+    editorsPick: z.boolean().default(false),
+    /** Legacy flag: featured in its category. */
     featured: z.boolean().default(false),
     ads: z.boolean().default(true),
+    /** For news/celebrity coverage: date of the event reported. */
+    eventDate: date.optional(),
+    /** Time-sensitive content: shows the event date and is reviewed sooner. */
+    timeSensitive: z.boolean().default(false),
+    /** INTERNAL notes on what was verified and how (never rendered). */
+    verificationNotes: z.string().optional(),
+    /** Pinterest assets prepared for this article (not rendered on the page). */
+    pins: z.array(pinSchema).max(5).default([]),
     seo: seoSchema,
     sources: z.array(sourceSchema).default([]),
     faqs: z.array(faqSchema).default([]),
@@ -136,7 +179,9 @@ export type ProductFrontMatter = z.infer<typeof productFrontMatter>;
 export const authorsFile = z.record(
   slug,
   z.object({
-    name: z.string().min(1),
+    /** Institutional authorship: the editorial desk, not individuals. */
+    type: z.enum(["organization", "person"]).default("organization"),
+    name: z.union([z.string().min(1), z.object({ pt: z.string().min(1), en: z.string().min(1) })]),
     role: z.object({ pt: z.string(), en: z.string() }).partial().default({}),
     /** Real experience only — never invented credentials. */
     bio: z.object({ pt: z.string(), en: z.string() }).partial().default({}),

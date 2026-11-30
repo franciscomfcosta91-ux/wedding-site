@@ -1,5 +1,5 @@
 ---
-title: Ultimate Wedding Planning Bundle
+title: Ivory Gazette Ultimate Wedding Planning Bundle
 slug: ultimate-wedding-planning-bundle
 status: draft
 date: '2026-12-01'

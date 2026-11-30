@@ -34,33 +34,60 @@ function env(name: string): string | undefined {
 }
 
 export const siteConfig = {
-  /** Temporary development brand. Replace before launch. */
-  brandName: "Atelier Nupcial DEV",
-  isTemporaryBrand: true,
+  brandName: "Ivory Gazette",
+  isTemporaryBrand: false,
+  /** Primary tagline. */
   tagline: {
-    pt: "Revista de casamentos e ferramentas de planeamento gratuitas",
-    en: "Wedding magazine and free planning tools",
+    pt: "Tudo o que merece ser celebrado.",
+    en: "Everything worth celebrating.",
   } satisfies LocalizedText,
+  /** Secondary brand descriptor (masthead, footer). */
+  descriptor: {
+    pt: "Casamentos. Moda. Cultura. Lifestyle.",
+    en: "Weddings. Style. Culture. Lifestyle.",
+  } satisfies LocalizedText,
+  /** Short description for metadata (≤ 160 chars). */
   editorialDescription: {
-    pt:
-      "Guias práticos, custos transparentes, inspiração e ferramentas gratuitas para planear um casamento em Portugal e no estrangeiro.",
-    en: "Practical guides, transparent costs, inspiration and free tools for planning a wedding in Portugal and beyond.",
+    pt: "Revista digital independente sobre casamentos, moda, tendências, celebridades, decoração, viagens e celebrações — com guias e ferramentas gratuitas.",
+    en: "An independent digital magazine on weddings, bridal fashion, celebrity celebrations, design, travel and modern romance — with guides and free tools.",
   } satisfies LocalizedText,
-  /** Canonical origin without trailing slash. */
+  /** Institutional description (About page, editorial profile). */
+  institutionalDescription: {
+    pt: "A Ivory Gazette é uma revista digital independente dedicada ao universo dos casamentos, moda, tendências, celebridades, decoração, viagens e celebrações. Entre histórias inspiradoras, tendências contemporâneas, guias de planeamento e ferramentas práticas, a Ivory Gazette reúne ideias e conhecimento sobre tudo o que merece ser celebrado.",
+    en: "Ivory Gazette is an independent digital magazine exploring the world of weddings, bridal fashion, celebrity celebrations, design, travel and modern romance. From inspiring celebrations and emerging trends to practical planning guides and useful tools, Ivory Gazette brings together the stories, ideas and knowledge behind everything worth celebrating.",
+  } satisfies LocalizedText,
+  /**
+   * Canonical origin without trailing slash, from NEXT_PUBLIC_SITE_URL.
+   * Preferred production domain (not yet confirmed): https://ivorygazette.com
+   */
   siteUrl: (env("NEXT_PUBLIC_SITE_URL") ?? "http://localhost:3000").replace(/\/$/, ""),
-  logo: { src: "/brand/logo.svg", width: 160, height: 40 },
+  logo: {
+    wordmark: { src: "/brand/wordmark.svg", width: 394, height: 52 },
+    wordmarkLight: { src: "/brand/wordmark-light.svg", width: 394, height: 52 },
+    stacked: { src: "/brand/wordmark-stacked.svg", width: 200, height: 76 },
+    monogram: { src: "/brand/monogram.svg", width: 512, height: 512 },
+    /** Default social sharing image (1200×630). */
+    ogImage: { src: "/brand/og-default.png", width: 1200, height: 630 },
+  },
   favicon: "/favicon.ico",
   contactEmail: env("NEXT_PUBLIC_CONTACT_EMAIL"),
+  /**
+   * Publisher shown in structured data: the publication itself (an
+   * Organization). The legal operator (company/person legally responsible)
+   * is configured separately in src/config/settings.ts → legal and is never
+   * invented.
+   */
   publisher: {
-    /** Legal entity details must be supplied by the owner. Never invent them. */
-    name: env("NEXT_PUBLIC_PUBLISHER_NAME"),
-    legalName: env("NEXT_PUBLIC_PUBLISHER_LEGAL_NAME"),
+    name: "Ivory Gazette",
     country: "PT",
   },
-  author: {
-    /** Real author information must be supplied by the owner. */
-    name: env("NEXT_PUBLIC_AUTHOR_NAME"),
-    slug: "editor",
+  /**
+   * Institutional authorship: articles are signed by the editorial desk, never
+   * by a named individual. Do not invent journalists or contributors.
+   */
+  institutionalAuthor: {
+    slug: "redacao",
+    name: { pt: "Redação Ivory Gazette", en: "Ivory Gazette Editorial" } satisfies LocalizedText,
   },
   social: {
     instagram: env("NEXT_PUBLIC_SOCIAL_INSTAGRAM"),
@@ -70,14 +97,6 @@ export const siteConfig = {
   },
   defaultCurrency: "EUR",
   supportedCurrencies: ["EUR", "GBP", "USD"] as const,
-  analytics: {
-    /** Plausible/GA etc. Not loaded unless configured and consented. */
-    gaMeasurementId: env("NEXT_PUBLIC_GA_MEASUREMENT_ID"),
-  },
-  verification: {
-    google: env("NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION"),
-    bing: env("NEXT_PUBLIC_BING_SITE_VERIFICATION"),
-  },
   adsense: {
     publisherId: env("NEXT_PUBLIC_ADSENSE_PUBLISHER_ID"),
   },

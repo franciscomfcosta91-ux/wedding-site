@@ -1,5 +1,5 @@
 ---
-title: Wedding Invitation Template Pack
+title: Ivory Gazette Wedding Invitation Template Pack
 slug: wedding-invitation-template-pack
 status: draft
 date: '2026-12-01'

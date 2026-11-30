@@ -1,5 +1,5 @@
 ---
-title: Checklist completa de casamento
+title: Checklist Completa de Casamento Ivory Gazette
 slug: checklist-completa-casamento
 status: draft
 date: '2026-12-01'

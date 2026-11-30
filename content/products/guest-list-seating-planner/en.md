@@ -1,5 +1,5 @@
 ---
-title: Guest List & Seating Planner
+title: Ivory Gazette Guest List & Seating Planner
 slug: guest-list-seating-planner
 status: draft
 date: '2026-12-01'

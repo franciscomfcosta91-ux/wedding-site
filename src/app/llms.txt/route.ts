@@ -1,9 +1,9 @@
 import { siteConfig } from "@/config/site";
 import { getDictionary } from "@/i18n";
 import { langs } from "@/i18n/config";
-import { categoryKeys, href } from "@/i18n/routes";
+import { href } from "@/i18n/routes";
 import { toolList } from "@/content/tools";
-import { getLatestArticles } from "@/lib/content/articles";
+import { activeCategories, getLatestArticles } from "@/lib/content/articles";
 import { getSiteSettings } from "@/config/settings";
 import { absoluteUrl } from "@/lib/seo/metadata";
 
@@ -16,11 +16,11 @@ export const dynamic = "force-static";
 export async function GET() {
   const s = await getSiteSettings();
   if (!s.crawlers.llmsTxt) return new Response("Not found", { status: 404 });
-  const out: string[] = [`# ${siteConfig.brandName}`, "", `> ${siteConfig.editorialDescription.en} / ${siteConfig.editorialDescription.pt}`, ""];
+  const out: string[] = [`# ${siteConfig.brandName}`, "", `> ${siteConfig.tagline.en} ${siteConfig.institutionalDescription.en}`, "", `> ${siteConfig.tagline.pt} ${siteConfig.institutionalDescription.pt}`, ""];
   for (const lang of langs) {
     const t = getDictionary(lang);
     out.push(`## ${lang === "pt" ? "Português (Portugal)" : "English"}`, "", `### ${lang === "pt" ? "Secções" : "Sections"}`);
-    for (const k of categoryKeys) out.push(`- [${t.nav[k]}](${absoluteUrl(href(lang, { kind: "category", key: k }))}): ${t.categoryDescriptions[k]}`);
+    for (const k of activeCategories(lang)) out.push(`- [${t.nav[k]}](${absoluteUrl(href(lang, { kind: "category", key: k }))}): ${t.categoryDescriptions[k]}`);
     out.push("", `### ${t.nav.tools}`);
     for (const tool of toolList()) out.push(`- [${tool.copy[lang].title}](${absoluteUrl(href(lang, { kind: "tool", key: tool.key }))}): ${tool.copy[lang].metaDescription}`);
     const articles = await getLatestArticles(lang, 30);

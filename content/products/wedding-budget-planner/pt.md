@@ -1,5 +1,5 @@
 ---
-title: Planeador de orçamento de casamento
+title: Planeador de Orçamento de Casamento Ivory Gazette
 slug: planeador-orcamento-casamento
 status: draft
 date: '2026-12-01'

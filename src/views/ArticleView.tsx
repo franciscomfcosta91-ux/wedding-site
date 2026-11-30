@@ -12,7 +12,7 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { getRelatedArticles, type ArticleDetail } from "@/lib/content/articles";
 import { getProductsForArticle } from "@/lib/content/catalog";
 import { extractToc } from "@/lib/content/rich-text";
-import { absoluteUrl } from "@/lib/seo/metadata";
+import { articleJsonLd } from "@/lib/seo/structured-data";
 import { AdSlot } from "@/components/ads/AdSlot";
 import type { AdContext } from "@/components/ads/ThirdPartyScripts";
 
@@ -26,23 +26,7 @@ export async function ArticleView({ lang, article, ad = null }: { lang: Lang; ar
 
   return (
     <article className="pb-10">
-      <JsonLd
-        data={{
-          "@context": "https://schema.org",
-          "@type": "Article",
-          headline: article.title,
-          description: article.metaDescription ?? article.excerpt,
-          inLanguage: lang === "pt" ? "pt-PT" : "en",
-          datePublished: article.publishedAt,
-          dateModified: updated ?? article.publishedAt,
-          mainEntityOfPage: absoluteUrl(url),
-          image: article.image ? [article.image.url] : undefined,
-          author: article.author
-            ? { "@type": "Person", name: article.author.name, url: absoluteUrl(href(lang, { kind: "author", slug: article.author.slug })) }
-            : undefined,
-          publisher: { "@type": "Organization", name: siteConfig.publisher.name ?? siteConfig.brandName, url: siteConfig.siteUrl },
-        }}
-      />
+      <JsonLd data={articleJsonLd(article, url)} />
       {article.faqs.length > 0 && (
         <JsonLd
           data={{
@@ -69,6 +53,7 @@ export async function ArticleView({ lang, article, ad = null }: { lang: Lang; ar
         />
         <p className="eyebrow mt-10">
           <Link href={href(lang, { kind: "category", key: article.category })}>{t.nav[article.category]}</Link>
+          {article.type !== "feature" && <span className="text-muted"> · {t.articleTypes[article.type]}</span>}
         </p>
         <h1 className="mt-4 text-display-xl">{article.title}</h1>
         {article.subtitle && <p className="mt-6 text-xl leading-relaxed text-muted">{article.subtitle}</p>}
@@ -81,6 +66,7 @@ export async function ArticleView({ lang, article, ad = null }: { lang: Lang; ar
           )}
           <span>{t.article.published} <time dateTime={article.publishedAt}>{formatDate(lang, article.publishedAt)}</time></span>
           {updated && <span>{t.article.updated} <time dateTime={updated}>{formatDate(lang, updated)}</time></span>}
+          {article.eventDate && <span>{t.article.eventDate}: <time dateTime={article.eventDate}>{formatDate(lang, article.eventDate)}</time></span>}
           <span>{interpolate(t.article.readingTime, { minutes: article.readingMinutes })}</span>
         </div>
       </header>
@@ -90,9 +76,10 @@ export async function ArticleView({ lang, article, ad = null }: { lang: Lang; ar
           <div className="relative aspect-[3/2] bg-sand">
             <Image src={article.image.url} alt={article.image.alt} fill priority sizes="(min-width: 1280px) 1200px, 100vw" className="object-cover" />
           </div>
-          {(article.image.caption || article.image.credit) && (
+          {(article.image.caption || article.image.credit || article.image.kind === "ai") && (
             <figcaption className="mt-2 px-5 text-sm text-muted md:px-0">
               {article.image.caption} {article.image.credit && <span className="text-xs">— {article.image.credit}</span>}
+              {article.image.kind === "ai" && <span className="mt-1 block text-xs">{t.article.aiImage}</span>}
             </figcaption>
           )}
         </figure>

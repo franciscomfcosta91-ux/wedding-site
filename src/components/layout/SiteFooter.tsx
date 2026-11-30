@@ -1,8 +1,11 @@
+import Image from "next/image";
 import Link from "next/link";
 import { siteConfig } from "@/config/site";
 import type { Lang } from "@/i18n/config";
 import { getDictionary } from "@/i18n";
-import { categoryKeys, href, type PageKey } from "@/i18n/routes";
+import { href, type PageKey } from "@/i18n/routes";
+import { activeCategories } from "@/lib/content/articles";
+import { visibleProducts } from "@/lib/content/catalog";
 import { PrivacySettingsButton } from "./PrivacySettingsButton";
 
 const aboutPages: PageKey[] = ["about", "contact", "editorialPolicy", "corrections", "howWeReview", "toolMethodology"];
@@ -24,8 +27,9 @@ export function SiteFooter({ lang }: { lang: Lang }) {
     <footer className="no-print mt-24 border-t border-border bg-white">
       <div className="mx-auto grid max-w-page gap-10 px-5 py-14 md:grid-cols-4 md:px-8">
         <div>
-          <p className="font-display text-2xl">{siteConfig.brandName}</p>
-          <p className="mt-3 text-sm leading-relaxed text-muted">{siteConfig.editorialDescription[lang]}</p>
+          <Image src={siteConfig.logo.wordmark.src} alt={siteConfig.brandName} width={siteConfig.logo.wordmark.width} height={siteConfig.logo.wordmark.height} className="h-7 w-auto" />
+          <p className="mt-3 text-[0.6875rem] uppercase tracking-[0.24em] text-muted">{siteConfig.descriptor[lang]}</p>
+          <p className="mt-4 text-sm leading-relaxed text-muted">{siteConfig.editorialDescription[lang]}</p>
           {social.length > 0 && (
             <ul className="mt-4 flex flex-wrap gap-4 text-sm">
               {social.map(([name, url]) => (
@@ -40,11 +44,16 @@ export function SiteFooter({ lang }: { lang: Lang }) {
           <div>
             <h2 className="eyebrow !font-sans">{t.footer.sections}</h2>
             <ul className="mt-4 space-y-2 text-sm">
-              {categoryKeys.map((k) => (
+              {activeCategories(lang).length > 0 && (
+                <li><Link className="hover:text-olive-text" href={href(lang, { kind: "hub", key: "latest" })}>{t.nav.latest}</Link></li>
+              )}
+              {activeCategories(lang).map((k) => (
                 <li key={k}><Link className="hover:text-olive-text" href={href(lang, { kind: "category", key: k })}>{t.nav[k]}</Link></li>
               ))}
               <li><Link className="hover:text-olive-text" href={href(lang, { kind: "hub", key: "tools" })}>{t.nav.tools}</Link></li>
-              <li><Link className="hover:text-olive-text" href={href(lang, { kind: "hub", key: "shop" })}>{t.nav.shop}</Link></li>
+              {visibleProducts(lang).some((p) => !p.draft) && (
+                <li><Link className="hover:text-olive-text" href={href(lang, { kind: "hub", key: "shop" })}>{t.nav.shop}</Link></li>
+              )}
             </ul>
           </div>
           <div>
@@ -69,7 +78,7 @@ export function SiteFooter({ lang }: { lang: Lang }) {
       <div className="border-t border-border">
         <div className="mx-auto max-w-page space-y-2 px-5 py-6 text-xs leading-relaxed text-muted md:px-8">
           <p>{t.footer.disclaimer}</p>
-          <p>© {year} {siteConfig.publisher.name ?? siteConfig.brandName}. {t.footer.rights}</p>
+          <p>© {year} {siteConfig.brandName}. {t.footer.rights}</p>
         </div>
       </div>
     </footer>

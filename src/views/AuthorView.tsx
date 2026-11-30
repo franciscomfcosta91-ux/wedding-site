@@ -13,7 +13,7 @@ export async function AuthorView({ lang, author }: { lang: Lang; author: Author 
   const latest = await getLatestArticles(lang, 6);
   return (
     <div className="mx-auto max-w-page px-5 py-14 md:px-8 md:py-20">
-      <JsonLd data={{ "@context": "https://schema.org", "@type": "Person", name: author.name, jobTitle: author.role ?? undefined, url: absoluteUrl(url), sameAs: author.sameAs.length ? author.sameAs : undefined }} />
+      <JsonLd data={{ "@context": "https://schema.org", "@type": author.isOrganization ? "Organization" : "Person", name: author.name, description: author.bio ?? undefined, url: absoluteUrl(url), sameAs: author.sameAs.length ? author.sameAs : undefined }} />
       <Breadcrumbs lang={lang} items={[{ label: siteConfig.brandName, href: href(lang, { kind: "home" }) }, { label: author.name, href: url }]} />
       <header className="mt-8 max-w-3xl">
         <h1 className="text-display-lg">{author.name}</h1>

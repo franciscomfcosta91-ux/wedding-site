@@ -9,26 +9,45 @@ import type { Lang } from "./config";
 
 type SlugMap = Record<Lang, string>;
 
+/** Editorial sections (order = navigation order). */
 export const categoryKeys = [
-  "planning",
-  "costs",
+  "celebrity",
+  "style",
+  "trends",
   "inspiration",
-  "fashion",
-  "food",
-  "venues",
-  "honeymoon",
+  "realWeddings",
+  "planning",
+  "lifestyle",
+  "travel",
 ] as const;
 export type CategoryKey = (typeof categoryKeys)[number];
 
 export const categorySlugs: Record<CategoryKey, SlugMap> = {
-  planning: { pt: "planeamento", en: "planning" },
-  costs: { pt: "orcamento-e-custos", en: "wedding-costs" },
+  celebrity: { pt: "celebridades-e-realeza", en: "celebrity-royal-weddings" },
+  style: { pt: "moda-e-beleza", en: "style-beauty" },
+  trends: { pt: "tendencias", en: "trends" },
   inspiration: { pt: "inspiracao-e-decoracao", en: "inspiration" },
-  fashion: { pt: "moda-e-beleza", en: "fashion-beauty" },
-  food: { pt: "gastronomia-e-animacao", en: "food-entertainment" },
-  venues: { pt: "espacos-e-destinos", en: "venues-destinations" },
-  honeymoon: { pt: "lua-de-mel", en: "honeymoon" },
+  realWeddings: { pt: "historias-reais", en: "real-weddings" },
+  planning: { pt: "planeamento", en: "planning" },
+  lifestyle: { pt: "amor-e-lifestyle", en: "love-lifestyle" },
+  travel: { pt: "viagens-e-lua-de-mel", en: "travel-honeymoon" },
 };
+
+/**
+ * Category URLs used before the Ivory Gazette restructuring (2026-12).
+ * Permanently redirected (including article paths) by next.config.ts.
+ */
+export const legacyCategoryRedirects: Array<{ from: string; to: string }> = [
+  { from: "/pt/orcamento-e-custos", to: "/pt/planeamento" },
+  { from: "/en/wedding-costs", to: "/en/planning" },
+  { from: "/pt/gastronomia-e-animacao", to: "/pt/planeamento" },
+  { from: "/en/food-entertainment", to: "/en/planning" },
+  { from: "/pt/espacos-e-destinos", to: "/pt/viagens-e-lua-de-mel" },
+  { from: "/en/venues-destinations", to: "/en/travel-honeymoon" },
+  { from: "/pt/lua-de-mel", to: "/pt/viagens-e-lua-de-mel" },
+  { from: "/en/honeymoon", to: "/en/travel-honeymoon" },
+  { from: "/en/fashion-beauty", to: "/en/style-beauty" },
+];
 
 export const pageKeys = [
   "about",
@@ -83,6 +102,7 @@ export const toolSlugs: Record<ToolKey, SlugMap> = {
 };
 
 export const hubSlugs = {
+  latest: { pt: "ultimas", en: "latest" },
   tools: { pt: "ferramentas", en: "tools" },
   shop: { pt: "loja", en: "shop" },
   authors: { pt: "autores", en: "authors" },

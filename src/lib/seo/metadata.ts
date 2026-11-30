@@ -53,7 +53,10 @@ export function buildMetadata(input: PageMetaInput): Metadata {
       canonical,
       languages: buildLanguageAlternates(input.alternates, input.isHome),
     },
-    robots: input.noindex ? { index: false, follow: true } : undefined,
+    // Large image previews allowed (Google Discover); noindex where required.
+    robots: input.noindex
+      ? { index: false, follow: true }
+      : { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
     openGraph: {
       type: input.type ?? "website",
       siteName: siteConfig.brandName,
@@ -61,11 +64,16 @@ export function buildMetadata(input: PageMetaInput): Metadata {
       title: input.ogTitle || input.title,
       description: input.ogDescription || input.description,
       url: absoluteUrl(input.path),
-      images: input.image ? [{ url: input.image.url, width: input.image.width, height: input.image.height, alt: input.image.alt }] : undefined,
+      // Default brand image when the page has no image of its own.
+      images: [
+        input.image
+          ? { url: input.image.url, width: input.image.width, height: input.image.height, alt: input.image.alt }
+          : { url: siteConfig.logo.ogImage.src, width: siteConfig.logo.ogImage.width, height: siteConfig.logo.ogImage.height, alt: siteConfig.brandName },
+      ],
       ...(input.type === "article"
         ? { publishedTime: input.publishedTime, modifiedTime: input.modifiedTime }
         : {}),
     },
-    twitter: { card: input.image ? "summary_large_image" : "summary" },
+    twitter: { card: "summary_large_image" },
   };
 }

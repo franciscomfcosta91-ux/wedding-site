@@ -2,8 +2,8 @@ import { describe, expect, it } from "vitest";
 import { decideRoute, type RoutingSnapshot } from "./route-check";
 
 const snapshot: RoutingSnapshot = {
-  articles: new Map([["pt/quanto-custa", "costs"], ["en/how-much", "costs"]]),
-  slugHistory: new Map([["pt/antigo", { slug: "quanto-custa", category: "costs" }]]),
+  articles: new Map([["pt/quanto-custa", "planning"], ["en/how-much", "planning"]]),
+  slugHistory: new Map([["pt/antigo", { slug: "quanto-custa", category: "planning" }]]),
   products: new Set(["en/planner"]),
   authors: new Set(["editor"]),
   redirects: new Map([["/pt/velho", { to: "/pt/planeamento", permanent: true }]]),
@@ -15,7 +15,7 @@ describe("decideRoute", () => {
     ["/pt", "next"],
     ["/en/tools", "next"],
     ["/en/tools/wedding-budget-calculator", "next"],
-    ["/pt/orcamento-e-custos/quanto-custa", "next"],
+    ["/pt/planeamento/quanto-custa", "next"],
     ["/pt/planeamento/pagina-2", "next"],
     ["/en/shop/planner", "next"],
     ["/pt/autores/editor", "next"],
@@ -33,12 +33,12 @@ describe("decideRoute", () => {
   });
 
   it("redirects old slugs and wrong categories permanently", () => {
-    expect(decideRoute("/pt/planeamento/antigo", snapshot)).toEqual({ type: "redirect", location: "/pt/orcamento-e-custos/quanto-custa", permanent: true });
-    expect(decideRoute("/pt/planeamento/quanto-custa", snapshot)).toEqual({ type: "redirect", location: "/pt/orcamento-e-custos/quanto-custa", permanent: true });
+    expect(decideRoute("/pt/planeamento/antigo", snapshot)).toEqual({ type: "redirect", location: "/pt/planeamento/quanto-custa", permanent: true });
+    expect(decideRoute("/pt/tendencias/quanto-custa", snapshot)).toEqual({ type: "redirect", location: "/pt/planeamento/quanto-custa", permanent: true });
     expect(decideRoute("/pt/velho", snapshot)).toEqual({ type: "redirect", location: "/pt/planeamento", permanent: true });
   });
 
   it("does not resolve the other language's slugs", () => {
-    expect(decideRoute("/en/wedding-costs/quanto-custa", snapshot).type).toBe("unknown");
+    expect(decideRoute("/en/planning/quanto-custa", snapshot).type).toBe("unknown");
   });
 });

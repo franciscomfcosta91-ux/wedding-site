@@ -2,7 +2,7 @@ import "server-only";
 import { langMeta, langs, type Lang } from "@/i18n/config";
 import { categoryKeys, href, pageKeys, toolKeys, type RouteTarget } from "@/i18n/routes";
 import { staticPages } from "@/content/pages";
-import { getSitemapArticles } from "@/lib/content/articles";
+import { activeCategories, getSitemapArticles } from "@/lib/content/articles";
 import { getSitemapProducts } from "@/lib/content/catalog";
 import { absoluteUrl } from "./metadata";
 
@@ -63,6 +63,7 @@ export async function sitemapEntries(file: SitemapFile): Promise<SitemapEntry[]>
       return [
         { loc: absoluteUrl("/") },
         ...bilingual({ kind: "home" }),
+        ...langs.filter((l) => activeCategories(l).length > 0).map((l) => ({ loc: absoluteUrl(href(l, { kind: "hub", key: "latest" })) })),
         ...pageKeys.filter((k) => k !== "search" && !staticPages[k].noindex).flatMap((key) => bilingual({ kind: "page", key })),
       ];
     case "tools":

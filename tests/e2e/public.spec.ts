@@ -8,10 +8,14 @@ test.describe("public site", () => {
     await expect(page.getByRole("link", { name: /English/ })).toHaveAttribute("href", "/en");
   });
 
-  test("homepage explains the value proposition and sets lang", async ({ page }) => {
+  test("homepage is a magazine front page with the cover story and brand", async ({ page }) => {
     await page.goto("/pt");
     await expect(page.locator("html")).toHaveAttribute("lang", "pt-PT");
-    await expect(page.getByRole("heading", { level: 1 })).toContainText("Planear um casamento");
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("Ivory Gazette");
+    await expect(page.getByText("Em destaque · Planeamento e Orçamento")).toBeVisible();
+    await expect(page.getByRole("link", { name: "Custo de casamento (teste)" }).first()).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Escolhas da redação" })).toHaveCount(0); // lead is not repeated
+    expect(await page.content()).toContain('"@type":"Organization"');
   });
 
   test("language switcher links to the equivalent page", async ({ page }) => {
@@ -134,12 +138,12 @@ test.describe("sitemaps and protected exports", () => {
 
 test.describe("editorial content (fixture library)", () => {
   test("article renders server-side with metadata, TOC, sources and disclosure", async ({ page, request }) => {
-    const html = await (await request.get("/pt/orcamento-e-custos/custo-casamento-teste")).text();
+    const html = await (await request.get("/pt/planeamento/custo-casamento-teste")).text();
     // Content is in the initial HTML (no JavaScript needed).
     expect(html).toContain("Introdução de teste que responde à pergunta principal.");
     expect(html).toContain('"@type":"Article"');
     expect(html).toContain('"@type":"FAQPage"');
-    await page.goto("/pt/orcamento-e-custos/custo-casamento-teste");
+    await page.goto("/pt/planeamento/custo-casamento-teste");
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Custo de casamento (teste)");
     await expect(page.getByRole("navigation", { name: "Índice do artigo" })).toBeVisible();
     await expect(page.getByText("Este artigo contém links de afiliados.")).toBeVisible();
@@ -147,22 +151,22 @@ test.describe("editorial content (fixture library)", () => {
   });
 
   test("affiliate links are marked sponsored and point to the official URL", async ({ page }) => {
-    await page.goto("/pt/orcamento-e-custos/custo-casamento-teste");
+    await page.goto("/pt/planeamento/custo-casamento-teste");
     const link = page.locator('a[href^="https://www.amazon.es/dp/TEST000000"]').first();
     await expect(link).toHaveAttribute("rel", /sponsored/);
     await expect(link).toHaveAttribute("target", "_blank");
   });
 
   test("language switcher goes to the translated article and hreflang is reciprocal", async ({ page }) => {
-    await page.goto("/pt/orcamento-e-custos/custo-casamento-teste");
-    await expect(page.locator('link[rel="alternate"][hreflang="en"]')).toHaveAttribute("href", /\/en\/wedding-costs\/wedding-cost-test$/);
+    await page.goto("/pt/planeamento/custo-casamento-teste");
+    await expect(page.locator('link[rel="alternate"][hreflang="en"]')).toHaveAttribute("href", /\/en\/planning\/wedding-cost-test$/);
     await page.getByRole("navigation", { name: "Mudar de idioma" }).getByRole("link").click();
-    await expect(page).toHaveURL(/\/en\/wedding-costs\/wedding-cost-test$/);
-    await expect(page.locator('link[rel="alternate"][hreflang="pt-PT"]')).toHaveAttribute("href", /\/pt\/orcamento-e-custos\/custo-casamento-teste$/);
+    await expect(page).toHaveURL(/\/en\/planning\/wedding-cost-test$/);
+    await expect(page.locator('link[rel="alternate"][hreflang="pt-PT"]')).toHaveAttribute("href", /\/pt\/planeamento\/custo-casamento-teste$/);
   });
 
   test("category lists published articles only", async ({ page }) => {
-    await page.goto("/pt/planeamento");
+    await page.goto("/pt/amor-e-lifestyle");
     await expect(page.getByRole("link", { name: /Perguntas ao espaço \(teste\)/ }).first()).toBeVisible();
     await expect(page.getByText("Artigo futuro (teste)")).toHaveCount(0);
   });
@@ -173,7 +177,7 @@ test.describe("editorial content (fixture library)", () => {
   });
 
   test("old slugs and configured redirects are permanent", async ({ request }) => {
-    for (const [from, to] of [["/pt/orcamento-e-custos/custo-antigo", "/pt/orcamento-e-custos/custo-casamento-teste"], ["/pt/antigo-guia", "/pt/orcamento-e-custos/custo-casamento-teste"]]) {
+    for (const [from, to] of [["/pt/planeamento/custo-antigo", "/pt/planeamento/custo-casamento-teste"], ["/pt/antigo-guia", "/pt/planeamento/custo-casamento-teste"]]) {
       const res = await request.get(from, { maxRedirects: 0 });
       expect([301, 308], from).toContain(res.status());
       expect(res.headers()["location"]).toBe(to);
@@ -190,7 +194,7 @@ test.describe("editorial content (fixture library)", () => {
 
   test("articles and products appear in the sitemaps; drafts and future posts do not", async ({ request }) => {
     const articles = await (await request.get("/sitemaps/articles.xml")).text();
-    expect(articles).toContain("/pt/orcamento-e-custos/custo-casamento-teste");
+    expect(articles).toContain("/pt/planeamento/custo-casamento-teste");
     expect(articles).toContain('hreflang="en"');
     expect(articles).not.toContain("artigo-futuro-teste");
     expect(await (await request.get("/sitemaps/products.xml")).text()).toContain("/pt/loja/planeador-teste");
@@ -207,5 +211,42 @@ test.describe("editorial content (fixture library)", () => {
     await page.getByRole("checkbox").first().check();
     await page.waitForLoadState("networkidle");
     expect(external).toEqual([]);
+  });
+});
+
+test.describe("Ivory Gazette editorial architecture", () => {
+  test("navigation shows only sections with published content", async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto("/en");
+    const nav = page.getByRole("navigation", { name: "Main navigation" }).last();
+    await expect(nav.getByRole("link", { name: "Latest" })).toBeVisible();
+    await expect(nav.getByRole("link", { name: "Celebrity" })).toBeVisible();
+    await expect(nav.getByRole("link", { name: "Trends" })).toHaveCount(0); // only a draft exists
+  });
+
+  test("empty sections are real 404s; old category URLs redirect permanently", async ({ request }) => {
+    expect((await request.get("/pt/tendencias")).status()).toBe(404);
+    for (const [from, to] of [["/pt/orcamento-e-custos", "/pt/planeamento"], ["/pt/orcamento-e-custos/custo-casamento-teste", "/pt/planeamento/custo-casamento-teste"], ["/en/honeymoon", "/en/travel-honeymoon"]]) {
+      const res = await request.get(from, { maxRedirects: 0 });
+      expect([301, 308], from).toContain(res.status());
+      expect(res.headers()["location"]).toBe(to);
+    }
+  });
+
+  test("news uses NewsArticle, shows the event date and institutional authorship; internal notes never render", async ({ request }) => {
+    const html = await (await request.get("/en/celebrity-royal-weddings/royal-engagement-test")).text();
+    expect(html).toContain('"@type":"NewsArticle"');
+    expect(html).toContain("Event date");
+    expect(html).toContain("Ivory Gazette Editorial");
+    expect(html).toContain('"@type":"Organization","name":"Ivory Gazette Editorial"');
+    expect(html).not.toContain("INTERNAL-NOTE-MUST-NOT-RENDER");
+    expect(html).toContain('max-image-preview:large');
+  });
+
+  test("drafts never reach public output (pages, search index, sitemaps, llms.txt)", async ({ request }) => {
+    expect((await request.get("/pt/tendencias/rascunho-secreto-teste")).status()).toBe(404);
+    for (const path of ["/search-index.json", "/sitemaps/articles.xml", "/sitemaps/categories.xml", "/sitemaps/pages.xml", "/llms.txt", "/pt", "/pt/ultimas"]) {
+      expect(await (await request.get(path)).text(), path).not.toContain("SEGREDO-RASCUNHO");
+    }
   });
 });

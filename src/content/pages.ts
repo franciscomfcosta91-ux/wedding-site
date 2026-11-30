@@ -30,20 +30,24 @@ const OWNER = {
 
 export const staticPages: Record<Exclude<PageKey, "search">, StaticPage> = {
   about: {
-    requiresOwnerReview: true,
+    requiresOwnerReview: false,
     copy: {
       pt: {
-        description: "Quem somos e porque criámos esta revista de casamentos com ferramentas gratuitas.",
+        description: "A Ivory Gazette é uma revista digital independente sobre casamentos, moda, tendências, celebridades, decoração, viagens e celebrações.",
         sections: [
-          { paragraphs: ["Somos uma revista digital de casamentos que junta inspiração editorial, informação prática sobre custos e ferramentas gratuitas de planeamento."] },
-          { heading: "O que nos distingue", paragraphs: ["Escrevemos com base em conhecimento prático do funcionamento de espaços, catering e organização de eventos. Quando apresentamos números, explicamos de onde vêm ou indicamos claramente que são estimativas.", `Apresentação do editor e experiência profissional: ${OWNER.pt}`] },
+          { paragraphs: ["A Ivory Gazette é uma revista digital independente dedicada ao universo dos casamentos, moda, tendências, celebridades, decoração, viagens e celebrações.", "Entre histórias inspiradoras, tendências contemporâneas, guias de planeamento e ferramentas práticas, a Ivory Gazette reúne ideias e conhecimento sobre tudo o que merece ser celebrado."] },
+          { heading: "O que publicamos", paragraphs: ["Casamentos de celebridades e da realeza contados com contexto e factos confirmados; moda nupcial, estilo do noivo e dos convidados; tendências e inspiração para decoração; histórias reais partilhadas com autorização; guias de planeamento e orçamento; viagens e lua de mel; e ferramentas gratuitas que funcionam no seu navegador."] },
+          { heading: "Quem escreve", paragraphs: ["Os conteúdos são assinados pela Redação Ivory Gazette. O trabalho editorial apoia-se em experiência profissional real no setor dos casamentos e eventos em Portugal, sem identificar clientes, eventos privados ou negócios concretos. Não apresentamos uma equipa que não existe nem credenciais que não possam ser verificadas."] },
+          { heading: "Como nos financiamos", paragraphs: ["Publicidade identificada, links de afiliados (por exemplo, Amazon e Booking.com) sempre assinalados e a venda de recursos digitais através de uma plataforma externa. As relações comerciais nunca determinam o que recomendamos."] },
         ],
       },
       en: {
-        description: "Who we are and why we built this wedding magazine with free planning tools.",
+        description: "Ivory Gazette is an independent digital magazine exploring weddings, bridal fashion, celebrity celebrations, design, travel and modern romance.",
         sections: [
-          { paragraphs: ["We are a digital wedding magazine combining editorial inspiration, practical cost information and free planning tools."] },
-          { heading: "What makes us different", paragraphs: ["We write from practical knowledge of how venues, catering and event organisation work. When we show figures, we explain where they come from or clearly label them as estimates.", `Editor introduction and professional background: ${OWNER.en}`] },
+          { paragraphs: ["Ivory Gazette is an independent digital magazine exploring the world of weddings, bridal fashion, celebrity celebrations, design, travel and modern romance.", "From inspiring celebrations and emerging trends to practical planning guides and useful tools, Ivory Gazette brings together the stories, ideas and knowledge behind everything worth celebrating."] },
+          { heading: "What we publish", paragraphs: ["Celebrity and royal weddings told with context and confirmed facts; bridal, groom and guest fashion; trends and decor inspiration; real weddings shared with permission; planning and budget guides; travel and honeymoons; and free tools that run in your browser."] },
+          { heading: "Who writes", paragraphs: ["Content is signed by Ivory Gazette Editorial. Our editorial work draws on genuine professional experience in the wedding and events industry in Portugal, without identifying clients, private events or specific businesses. We do not present a team that does not exist or credentials that cannot be verified."] },
+          { heading: "How we are funded", paragraphs: ["Labelled advertising, clearly disclosed affiliate links (for example Amazon and Booking.com) and digital resources sold through an external platform. Commercial relationships never decide what we recommend."] },
         ],
       },
     },
@@ -65,21 +69,29 @@ export const staticPages: Record<Exclude<PageKey, "search">, StaticPage> = {
     requiresOwnerReview: true,
     copy: {
       pt: {
-        description: "Como planeamos, escrevemos, verificamos e atualizamos os nossos artigos.",
+        description: "Como a Ivory Gazette pesquisa, verifica, escreve, ilustra e corrige os seus conteúdos.",
         sections: [
-          { heading: "Rigor", paragraphs: ["Citamos as fontes que usamos. Não inventamos estatísticas, testemunhos ou experiências. Quando um valor é uma estimativa ou um exemplo, dizemo-lo."] },
-          { heading: "Atualizações", paragraphs: ["Cada artigo indica a data de publicação e a data da última atualização relevante. Revemos periodicamente os artigos sobre custos e legislação."] },
-          { heading: "Uso de inteligência artificial", paragraphs: ["Podemos usar ferramentas de IA como apoio à redação e tradução. Todo o conteúdo é revisto e aprovado por uma pessoa antes de ser publicado, e a responsabilidade editorial é sempre nossa."] },
-          { heading: "Correções", paragraphs: ["Se encontrar um erro, contacte-nos. Corrigimos e, quando relevante, indicamos a correção no artigo."] },
+          { heading: "Autoria institucional", paragraphs: ["Os artigos são assinados pela Redação Ivory Gazette, a identidade editorial da revista. A autoria institucional não substitui a identificação legal do responsável pelo site, que consta das páginas legais."] },
+          { heading: "Pesquisa e verificação", paragraphs: ["Usamos fontes primárias sempre que possível: comunicados e declarações oficiais, entrevistas autorizadas, anúncios de designers, informação oficial de espaços e entidades públicas. Citamos as fontes relevantes no fim de cada artigo.", "Em casamentos de celebridades e da realeza distinguimos o que está confirmado do que é especulação, e não publicamos rumores como notícia nem detalhes privados invasivos."] },
+          { heading: "Notícia, análise e opinião", paragraphs: ["Indicamos o tipo de cada artigo (notícia, reportagem, guia, tendência, opinião…). Previsões e opiniões são apresentadas como tal. Em artigos sobre tendências separamos o que já é observável do que é uma previsão editorial."] },
+          { heading: "Preços, leis e informação prática", paragraphs: ["Indicamos o mercado e o período a que os preços se referem e distinguimos preços verificados, intervalos estimados e exemplos ilustrativos. Informação legal ou administrativa identifica a jurisdição, as fontes oficiais e a data de revisão, e não constitui aconselhamento jurídico."] },
+          { heading: "Imagens", paragraphs: ["Usamos fotografias próprias, licenciadas ou expressamente autorizadas, sempre com crédito. Imagens geradas por IA são usadas apenas como ilustração conceptual, identificadas como tal, e nunca para representar pessoas reais, casamentos reais ou produtos reais."] },
+          { heading: "Ferramentas de IA", paragraphs: ["Podemos usar ferramentas de IA como apoio à pesquisa, redação e tradução. Todo o conteúdo é revisto e aprovado antes de ser publicado, e a responsabilidade editorial é sempre nossa. Não publicamos conteúdo gerado automaticamente sem revisão."] },
+          { heading: "Relações comerciais", paragraphs: ["Links de afiliados e publicidade são identificados. Se recomendarmos um negócio com o qual exista uma relação comercial ou pessoal, isso é divulgado junto da recomendação. Não aceitamos pagamento em troca de opiniões favoráveis."] },
+          { heading: "Correções", paragraphs: ["Corrigimos erros confirmados e assinalamos atualizações relevantes. Veja a política de correções."] },
         ],
       },
       en: {
-        description: "How we plan, write, check and update our articles.",
+        description: "How Ivory Gazette researches, verifies, writes, illustrates and corrects its content.",
         sections: [
-          { heading: "Accuracy", paragraphs: ["We cite the sources we use. We never invent statistics, testimonials or experiences. When a figure is an estimate or an example, we say so."] },
-          { heading: "Updates", paragraphs: ["Every article shows its publication date and the date of its last meaningful update. We periodically review articles about costs and legislation."] },
-          { heading: "Use of artificial intelligence", paragraphs: ["We may use AI tools to assist with drafting and translation. All content is reviewed and approved by a person before publication, and editorial responsibility always remains ours."] },
-          { heading: "Corrections", paragraphs: ["If you spot an error, please contact us. We correct it and, where relevant, note the correction in the article."] },
+          { heading: "Institutional authorship", paragraphs: ["Articles are signed by Ivory Gazette Editorial, the magazine's editorial identity. Institutional authorship does not replace the legal identification of the site's operator, which appears on the legal pages."] },
+          { heading: "Research and verification", paragraphs: ["We use primary sources whenever possible: official announcements and statements, authorised interviews, designer announcements, official venue information and public bodies. Relevant sources are listed at the end of each article.", "In celebrity and royal wedding coverage we separate what is confirmed from speculation, and we do not publish rumours as news or invasive private details."] },
+          { heading: "News, analysis and opinion", paragraphs: ["Each article shows its type (news, feature, guide, trend report, opinion…). Forecasts and opinions are presented as such. Trend articles separate what is already observable from editorial predictions."] },
+          { heading: "Prices, laws and practical information", paragraphs: ["We state the market and period prices refer to, and distinguish verified prices, estimated ranges and illustrative examples. Legal or administrative information names the jurisdiction, official sources and review date, and is not legal advice."] },
+          { heading: "Images", paragraphs: ["We use our own, licensed or expressly authorised photographs, always credited. AI-generated images are used only as conceptual illustrations, labelled as such, and never to depict real people, real weddings or real products."] },
+          { heading: "AI tools", paragraphs: ["We may use AI tools to assist with research, drafting and translation. All content is reviewed and approved before publication, and editorial responsibility remains ours. We do not publish automatically generated content without review."] },
+          { heading: "Commercial relationships", paragraphs: ["Affiliate links and advertising are labelled. If we recommend a business with which there is a commercial or personal relationship, we disclose it next to the recommendation. We do not accept payment for favourable coverage."] },
+          { heading: "Corrections", paragraphs: ["We correct confirmed errors and flag meaningful updates. See our corrections policy."] },
         ],
       },
     },

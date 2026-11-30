@@ -1,6 +1,7 @@
 import type { NextConfig } from "next";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
+import { legacyCategoryRedirects } from "./src/i18n/routes";
 
 /**
  * Content Security Policy. Allows only this site and the Google
@@ -69,7 +70,14 @@ const nextConfig: NextConfig = {
     // Generated and validated by scripts/prepare-content.ts (npm prebuild).
     const file = join(process.cwd(), ".generated", `${process.env.NEXT_DIST_DIR || ".next"}-redirects.json`.replace(/^\./, ""));
     const list: Array<{ from: string; to: string }> = existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : [];
-    return list.map((r) => ({ source: r.from, destination: r.to, permanent: true }));
+    return [
+      ...list.map((r) => ({ source: r.from, destination: r.to, permanent: true })),
+      // Old category URLs (section pages and the articles inside them).
+      ...legacyCategoryRedirects.flatMap((r) => [
+        { source: r.from, destination: r.to, permanent: true },
+        { source: `${r.from}/:slug`, destination: `${r.to}/:slug`, permanent: true },
+      ]),
+    ];
   },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];

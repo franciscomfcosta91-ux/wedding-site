@@ -1,5 +1,5 @@
 ---
-title: Pack completo de planeamento de casamento
+title: Pack Completo de Planeamento de Casamento Ivory Gazette
 slug: pack-completo-planeamento-casamento
 status: draft
 date: '2026-12-01'
