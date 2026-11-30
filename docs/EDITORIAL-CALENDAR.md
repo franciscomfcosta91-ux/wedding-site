@@ -6,9 +6,9 @@ Strategic weekly rhythm (not a mandatory daily schedule): Mon fashion & style ·
 
 | Week | Topic | Section | Status | Needs from owner |
 |---|---|---|---|---|
-| 1 | Wedding Dress Styles: A Complete Guide | Style | to draft | Licensed/illustrative images |
-| 1 | Questions to Ask Your Wedding Venue | Planning | to draft | Review with operational experience |
-| 1 | What to Wear to a Wedding as a Guest | Style | to draft | Affiliate links (optional) |
+| 1 | Wedding Dress Styles: A Complete Guide | Style | draft (`wedding-dress-styles`), owner review | Licensed/illustrative images |
+| 1 | Questions to Ask Your Wedding Venue | Planning | draft (`questions-to-ask-wedding-venue`), owner review | Review with operational experience |
+| 1 | What to Wear to a Wedding as a Guest | Style | draft (`wedding-guest-what-to-wear`, dossier 01), owner review; provisional date 2026-12-10 | Hero 1920×1080 + pin 1000×1500 with licence; official Amazon links (optional) |
 | 1 | Elegant Wedding Colour Palettes | Inspiration | to draft | AI conceptual palettes OK (labelled) |
 | 2 | How to Create a Wedding Day Timeline | Planning | to draft | — |
 | 2 | Wedding Etiquette Every Guest Should Know | Lifestyle | to draft | — |
@@ -23,4 +23,4 @@ Strategic weekly rhythm (not a mandatory daily schedule): Mon fashion & style ·
 | 4 | Getting Married in Portugal: A Complete Guide | Travel | to draft | Official IRN requirements check |
 | 4 | Romantic Destinations in Europe | Travel | to draft | Booking.com links |
 
-Update this table at the end of each editorial session.
+Update this table at the end of each editorial session. Draft status also lives in `src/content/backlog.ts` → `EDITORIAL_STATUS` (checked by a unit test against `content/articles`).

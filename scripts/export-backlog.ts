@@ -1,6 +1,6 @@
 /** Writes docs/BACKLOG.md from src/content/backlog.ts (run: npx tsx scripts/export-backlog.ts). */
 import { writeFileSync } from "node:fs";
-import { backlogTopics, categoryDefaults } from "../src/content/backlog";
+import { backlogTopics, categoryDefaults, EDITORIAL_STATUS } from "../src/content/backlog";
 
 const topics = backlogTopics().sort((a, b) => Number(b.launch) - Number(a.launch) || a.priority - b.priority || a.category.localeCompare(b.category));
 const esc = (s: string) => s.replace(/\|/g, "\\|");
@@ -23,11 +23,19 @@ const lines = [
   ...Object.entries(categoryDefaults).flatMap(([k, d]) => [`**${k}** — Sources: ${d.sources} Imagery: ${d.imagery} Licensing: ${d.licensing}`, ""]),
   "## Topics",
   "",
-  "★ = initial launch collection. P = priority (1 highest). Type/intent as in the article schema.",
+  "★ = initial launch collection. P = priority (1 highest). Status: planned · draft · published (folder in `content/articles/`). Type/intent as in the article schema.",
   "",
-  "| ★ | P | Section | English title | Portuguese title | Type | Intent | Lifecycle | Market | Tools | Monetisation |",
-  "|---|---|---|---|---|---|---|---|---|---|---|",
-  ...topics.map((t) => `| ${t.launch ? "★" : ""} | ${t.priority} | ${t.category} | ${esc(t.titleEn)} | ${esc(t.titlePt)} | ${t.type} | ${t.intent} | ${t.lifecycle} | ${esc(t.market)} | ${t.tools.join(", ")} | ${t.monetisation.join(", ")} |`),
+  "### In progress",
+  "",
+  "| Status | Folder | English title | Note |",
+  "|---|---|---|---|",
+  ...Object.entries(EDITORIAL_STATUS).map(([en, s]) => `| ${s.status} | \`${s.key}\` | ${esc(en)} | ${esc(s.note ?? "")} |`),
+  "",
+  "### All topics",
+  "",
+  "| ★ | Status | P | Section | English title | Portuguese title | Type | Intent | Lifecycle | Market | Tools | Monetisation |",
+  "|---|---|---|---|---|---|---|---|---|---|---|---|",
+  ...topics.map((t) => `| ${t.launch ? "★" : ""} | ${t.status} | ${t.priority} | ${t.category} | ${esc(t.titleEn)} | ${esc(t.titlePt)} | ${t.type} | ${t.intent} | ${t.lifecycle} | ${esc(t.market)} | ${t.tools.join(", ")} | ${t.monetisation.join(", ")} |`),
   "",
 ];
 writeFileSync("docs/BACKLOG.md", lines.join("\n"));

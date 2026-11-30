@@ -33,3 +33,20 @@ describe("Ivory Gazette editorial backlog", () => {
     expect(JSON.stringify(topics)).not.toMatch(/search volume|difficulty|cpc|monthly searches/i);
   });
 });
+
+describe("backlog editorial status", () => {
+  it("matches the articles in content/articles", async () => {
+    const { existsSync, readFileSync } = await import("node:fs");
+    const { join } = await import("node:path");
+    const { EDITORIAL_STATUS } = await import("./backlog");
+    const titles = new Set(backlogTopics().map((t) => t.titleEn));
+    for (const [en, s] of Object.entries(EDITORIAL_STATUS)) {
+      expect(titles.has(en), en).toBe(true);
+      for (const lang of ["pt", "en"]) {
+        const file = join(process.cwd(), "content/articles", s.key, `${lang}.md`);
+        expect(existsSync(file), file).toBe(true);
+        expect(readFileSync(file, "utf8"), file).toMatch(new RegExp(`^status: ${s.status}$`, "m"));
+      }
+    }
+  });
+});

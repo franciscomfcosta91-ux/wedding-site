@@ -381,6 +381,9 @@ export const topicsByCategory: Record<CategoryKey, Row[]> = {
 
 export interface BacklogTopic {
   id: string;
+  /** planned = not yet in content/articles; draft/published = see EDITORIAL_STATUS. */
+  status: "planned" | "draft" | "published";
+  contentKey: string | null;
   category: CategoryKey;
   titleEn: string;
   titlePt: string;
@@ -396,6 +399,16 @@ export interface BacklogTopic {
   imagery: string;
   licensing: string;
 }
+
+/**
+ * Topics that already exist in content/articles (English title → folder key).
+ * Not automatic: update this map when a draft is added or published.
+ */
+export const EDITORIAL_STATUS: Record<string, { key: string; status: "draft" | "published"; note?: string }> = {
+  "Wedding Dress Styles: A Complete Guide": { key: "wedding-dress-styles", status: "draft", note: "Images pending" },
+  "Questions to Ask Your Wedding Venue": { key: "questions-to-ask-wedding-venue", status: "draft", note: "Owner review pending" },
+  "What to Wear to a Wedding as a Guest": { key: "wedding-guest-what-to-wear", status: "draft", note: "Dossier 01; provisional date 2026-12-10; images and affiliate links pending" },
+};
 
 function slugify(s: string): string {
   return s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 80);
@@ -413,6 +426,8 @@ export function backlogTopics(): BacklogTopic[] {
       priority,
       lifecycle,
       launch: LAUNCH.has(en),
+      status: EDITORIAL_STATUS[en]?.status ?? ("planned" as const),
+      contentKey: EDITORIAL_STATUS[en]?.key ?? null,
       tools,
       monetisation: money,
       market: market ?? (category === "planning" ? "Portugal (PT version); state the market in EN" : "International"),
