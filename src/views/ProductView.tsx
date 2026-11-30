@@ -5,17 +5,12 @@ import type { Lang } from "@/i18n/config";
 import { getDictionary, interpolate } from "@/i18n";
 import { href } from "@/i18n/routes";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
+import { validateCheckoutUrl } from "@/lib/checkout";
 import { RichText } from "@/components/article/RichText";
 import type { Product } from "@/lib/content/catalog";
 
 function checkoutUrl(url: string | null): string | undefined {
-  if (!url) return undefined;
-  try {
-    const u = new URL(url);
-    return u.protocol === "https:" ? u.toString() : undefined;
-  } catch {
-    return undefined;
-  }
+  return url ? validateCheckoutUrl(url) : undefined;
 }
 
 export function ProductView({ lang, product }: { lang: Lang; product: Product }) {

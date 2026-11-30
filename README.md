@@ -39,7 +39,18 @@ Without Supabase configured the site renders with honest empty states (no fake c
 
 Vercel (Pro, commercial use) + Supabase in an EU region. Apply migrations with the Supabase CLI. Create the single administrator in Supabase Auth (public sign-ups disabled), then insert its user id into `admin_users`.
 
+## Administrator setup (one-time, controlled)
+
+1. Supabase → Authentication → Providers → Email: **disable "Allow new users to sign up"**. Enable TOTP MFA.
+2. Authentication → Users → *Add user* (email + strong password).
+3. SQL editor: `insert into admin_users (user_id) values ('<user uuid>');`
+4. Sign in at `/admin/login`. On first login you are asked to enrol an authenticator app (TOTP); every later login requires the code.
+
+Security model: Proxy only refreshes the session; every admin page and server action calls `requireAdmin()` (validated user + `admin_users` + aal2). The database enforces the same rule: `is_admin()` requires an MFA (aal2) session, so a password alone cannot read drafts or write anything.
+
+Scheduled publishing: Vercel Cron calls `/api/cron/publish` every 15 minutes (`vercel.json`), authenticated with `CRON_SECRET`, using `SUPABASE_SERVICE_ROLE_KEY` server-side only.
+
 ## Status
 
-Done: foundation, i18n routing/SEO, design system, public pages, Phase 1 tools, DB schema.
-Pending: admin CMS, AI assistant, affiliate library UI, AdSense/consent, Phase 2 tools. Legal pages are drafts requiring owner review.
+Done: foundation, i18n routing/SEO, design system, public pages, Phase 1 tools, DB schema, admin CMS (MFA login, dashboard, articles with TipTap editor/autosave/revisions/scheduling/translations, media library, affiliate library, digital products, scheduled publishing).
+Pending: AI assistant, AdSense/consent, Phase 2 tools. Legal pages are drafts requiring owner review.

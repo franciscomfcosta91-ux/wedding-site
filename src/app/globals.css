@@ -226,3 +226,48 @@
     background: #fff;
   }
 }
+
+/* Admin rich-text editor */
+.editor-surface .editor-callout {
+  border-left: 2px solid var(--color-olive);
+  background: var(--color-ivory);
+  padding: 1rem 1.25rem;
+}
+.editor-surface .editor-atom {
+  border: 1px dashed var(--color-olive-text);
+  background: var(--color-ivory);
+  padding: 0.75rem 1rem;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+.editor-surface .ProseMirror-selectednode {
+  outline: 2px solid var(--color-olive-text);
+}
+.editor-surface .editor-faq {
+  border: 1px solid var(--color-border);
+  padding: 0.75rem 1rem;
+}
+.editor-surface .editor-faq-item::before {
+  content: "P: " attr(data-question);
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+.editor-surface .editor-source {
+  color: var(--color-olive-text);
+}
+.editor-surface p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  color: var(--color-muted);
+  float: left;
+  height: 0;
+  pointer-events: none;
+}
+.editor-surface table td,
+.editor-surface table th {
+  border: 1px solid var(--color-border);
+  min-width: 4rem;
+}
+.editor-surface .selectedCell {
+  background: var(--color-sand);
+}

@@ -125,6 +125,8 @@ export const siteConfig = {
     /** External checkout provider for digital products (e.g. Gumroad). */
     providerLabel: env("NEXT_PUBLIC_CHECKOUT_PROVIDER_LABEL") ?? "Gumroad",
     allowedHosts: ["gumroad.com", "www.gumroad.com"],
+    /** Gumroad product pages live on <creator>.gumroad.com. */
+    allowedHostSuffixes: [".gumroad.com"],
   },
 } as const;
 

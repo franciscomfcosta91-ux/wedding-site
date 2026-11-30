@@ -66,11 +66,10 @@ export function useLocalState<T>(key: string, version: number, schema: z.ZodType
 
   useEffect(() => {
     const stored = readLocal(key, version, schemaRef.current);
-    /* eslint-disable react-hooks/set-state-in-effect -- hydrate from storage once, after mount, to avoid SSR mismatch */
+    // Hydrate from storage once, after mount, to avoid an SSR mismatch.
     if (stored !== undefined) setValue(stored);
     setAvailable(storageAvailable());
     setLoaded(true);
-    /* eslint-enable react-hooks/set-state-in-effect */
   }, [key, version]);
 
   useEffect(() => {

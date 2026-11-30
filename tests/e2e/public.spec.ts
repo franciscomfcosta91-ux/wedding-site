@@ -81,3 +81,23 @@ test.describe("tools", () => {
     await expect(page.getByText(/after your desired time/)).toBeVisible();
   });
 });
+
+test.describe("admin access", () => {
+  test("admin pages require login and are not indexable", async ({ page, request }) => {
+    const res = await request.get("/admin", { maxRedirects: 0 });
+    expect([302, 307]).toContain(res.status());
+    expect(res.headers()["location"]).toContain("/admin/login");
+    await page.goto("/admin/articles");
+    await expect(page).toHaveURL(/\/admin\/login/);
+    await expect(page.getByRole("heading", { name: "Administração" })).toBeVisible();
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
+  });
+
+  test("cron endpoint rejects unauthenticated calls", async ({ request }) => {
+    expect((await request.get("/api/cron/publish")).status()).toBe(401);
+  });
+
+  test("robots.txt disallows the admin area", async ({ request }) => {
+    expect(await (await request.get("/robots.txt")).text()).toContain("Disallow: /admin");
+  });
+});

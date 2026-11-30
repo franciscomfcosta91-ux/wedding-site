@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { decideRoute } from "@/lib/routing/route-check";
 import { getRoutingSnapshot } from "@/lib/routing/snapshot";
+import { handleAdminRequest } from "@/lib/auth/proxy-session";
 
 /**
  * Decide 404s and permanent redirects before rendering starts. With Cache
@@ -9,6 +10,7 @@ import { getRoutingSnapshot } from "@/lib/routing/snapshot";
  */
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
+  if (pathname === "/admin" || pathname.startsWith("/admin/")) return handleAdminRequest(request);
 
   let decision = decideRoute(pathname, await getRoutingSnapshot());
   if (decision.type === "unknown") {
@@ -35,7 +37,7 @@ export async function proxy(request: NextRequest) {
 
 export const config = {
   matcher: [
-    // Public pages only: skip Next internals, API routes, admin, metadata files and static assets.
-    "/((?!_next/|api/|admin|favicon\\.ico|robots\\.txt|sitemap\\.xml|brand/|.*\\.[a-z0-9]+$).*)",
+    // Pages only: skip Next internals, API routes, metadata files and static assets.
+    "/((?!_next/|api/|favicon\\.ico|robots\\.txt|sitemap\\.xml|brand/|.*\\.[a-z0-9]+$).*)",
   ],
 };

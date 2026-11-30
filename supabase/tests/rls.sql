@@ -41,6 +41,13 @@ do $$ begin
 end $$;
 
 set request.jwt.claim.sub = '00000000-0000-0000-0000-000000000001';
+set request.jwt.claims = '{"aal":"aal1"}';
+do $$ begin
+  assert not is_admin(), 'admin without MFA must not be treated as admin';
+  assert is_admin_member(), 'admin membership not recognised';
+  assert (select count(*) from articles) = 1, 'aal1 admin must only see live articles';
+end $$;
+set request.jwt.claims = '{"aal":"aal2"}';
 do $$ begin
   assert is_admin(), 'admin not recognised';
   assert (select count(*) from articles) = 3, 'admin must see all articles';
