@@ -22,8 +22,9 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps chromium
       # Full security and quality gate (fails on any Critical/High finding).
-      # Make this a required status check on main and enable Vercel's
-      # "wait for checks" so a failing commit is never deployed.
+      # Result shows on every commit and pull request; never merge a red run.
+      # Vercel's build command (npm run build:vercel) repeats the critical
+      # checks, so a failing commit is never deployed (works on GitHub Free).
       - run: npm run check -- --e2e
         env:
           CI: "true"

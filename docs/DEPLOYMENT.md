@@ -22,16 +22,20 @@ While `NEXT_PUBLIC_SITE_INDEXABLE` is not `true`:
 
 - every page has `<meta name="robots" content="noindex, follow">`;
 - every response (pages, images, `sitemap.xml`, `llms.txt`…) has the header `X-Robots-Tag: noindex, nofollow`;
-- `robots.txt` is `User-agent: * / Disallow: /` and advertises no sitemap.
+- `robots.txt` **allows** crawling (`User-agent: * / Allow: /`) and advertises no sitemap.
 
-`npm run check` checks that the generated homepage matches the mode. **Launch** (later, after content and legal pages are approved): set `NEXT_PUBLIC_SITE_INDEXABLE=true` in Vercel → Production, then redeploy.
+Crawling stays allowed on purpose. Google's documentation on blocking indexing (developers.google.com/search/docs/crawling-indexing/block-indexing, as cited by the owner; not fetched from the development environment) explains that a page blocked by robots.txt cannot be crawled, so its `noindex` is never read, and the URL may still be indexed if other pages link to it. `Disallow: /` is therefore **not** a guarantee of non-indexing, and this project does not use it in evaluation mode.
+
+`npm run check` verifies that the generated homepage carries `noindex` and that `robots.txt` does not block everything.
+
+**noindex is not privacy.** Anyone with the URL can still open the site. For an environment that must stay private (drafts in preview, reviews by third parties), use **Vercel Deployment Protection** (Project → Settings → Deployment Protection → Vercel Authentication or Password Protection). It is configured in Vercel and needs no code in the application. Which deployments and domains each option covers (preview URLs, `*.vercel.app` production URLs, custom domains) depends on the Vercel plan, so check the options shown in that settings page. **Launch** (later, after content and legal pages are approved): set `NEXT_PUBLIC_SITE_INDEXABLE=true` in Vercel → Production, then redeploy.
 
 Drafts are never published in either mode. `CONTENT_PREVIEW` must never be set in Vercel.
 
 ## 2. Repository
 
 - Repository `franciscomfcosta91-ux/wedding-site`, **private** (drafts and strategy are in the repository; excluding them from the build does not hide them on GitHub).
-- `main` is protected. Changes go through a pull request, and the **CI / check** job (`npm run check -- --e2e`) must pass before merging. See `docs/SECURITY.md` → "Merge gate".
+- GitHub Free: no feature exclusive to paid plans is required. Every push and pull request runs the **CI / check** job (`npm run check -- --e2e`), and the Vercel build command repeats the critical checks. See `docs/SECURITY.md` → "Merge gate".
 
 ## 3. Import into Vercel
 
@@ -52,7 +56,8 @@ Plan: Vercel's Hobby plan is meant for non-commercial use. Move to **Pro** befor
 ## 4. Check the first deployment (vercel.app URL)
 
 - `/` shows the language selector; `/pt` and `/en` show the magazine. There are no published articles yet, so the homepage is mostly tools.
-- `/robots.txt` contains `Disallow: /`.
+- `/robots.txt` contains `Allow: /` and no `Sitemap:` line.
+- The page source has `<meta name="robots" content="noindex, follow">`.
 - In the browser's Network tab, any page response has `x-robots-tag: noindex, nofollow`.
 - `/pt/contacto` and `/en/contact` show `hello@ivorygazette.com`.
 
@@ -94,7 +99,7 @@ HSTS: the site sends `Strict-Transport-Security` with `includeSubDomains`. Every
 
 ## 7. Automatic deployments
 
-- Merging into `main` deploys to production. Pull requests get Preview deployments; keep **Deployment Protection** on for previews.
+- Merging into `main` deploys to production. Pull requests get Preview deployments; keep **Deployment Protection** on for previews (drafts can be shown there with `CONTENT_PREVIEW=1` in the Preview scope only).
 - With the build command from step 3, a commit whose tests fail produces a failed deployment, and the previous production deployment stays live.
 
 ## 8. Before public launch (later)

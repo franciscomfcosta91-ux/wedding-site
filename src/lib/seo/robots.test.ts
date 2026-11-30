@@ -5,9 +5,9 @@ import { buildRobots } from "./robots";
 const s = parseSettings({});
 
 describe("buildRobots", () => {
-  it("blocks every crawler and hides the sitemap before launch", () => {
+  it("allows crawling (so noindex can be read) and hides the sitemap before launch", () => {
     const r = buildRobots(s, { indexable: false, siteUrl: "https://ivorygazette.com" });
-    expect(r.rules).toEqual([{ userAgent: "*", disallow: "/" }]);
+    expect(r.rules).toEqual([{ userAgent: "*", allow: "/" }]);
     expect(r.sitemap).toBeUndefined();
   });
 

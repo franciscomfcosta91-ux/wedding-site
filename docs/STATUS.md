@@ -21,7 +21,7 @@ A public, static, bilingual (pt-PT / en) digital magazine — **Ivory Gazette**,
 | Content | 6 draft products rebranded; 2 bilingual draft articles (`wedding-dress-styles`, `questions-to-ask-wedding-venue`); 250-topic backlog with launch collection of 30 |
 | Editorial docs | `EDITORIAL-WORKFLOW.md` (process + reusable requests), `MEDIA-POLICY.md`, `EDITORIAL-CALENDAR.md` (4 weeks), `SOCIAL-DISTRIBUTION.md`, `BACKLOG.md` |
 | Domain & contact | `https://ivorygazette.com` via `NEXT_PUBLIC_SITE_URL`; institutional contact `hello@ivorygazette.com` (default of `siteConfig.contactEmail`) |
-| Evaluation mode | `NEXT_PUBLIC_SITE_INDEXABLE` (off by default): noindex meta on every page, `X-Robots-Tag: noindex, nofollow` on every response, robots.txt `Disallow: /`; verified by `npm run check` |
+| Evaluation mode | `NEXT_PUBLIC_SITE_INDEXABLE` (off by default): noindex meta on every page and `X-Robots-Tag: noindex, nofollow` on every response; robots.txt allows crawling so these can be read (no `Disallow: /`); verified by `npm run check`. Real privacy = Vercel Deployment Protection |
 | Integration | Bilingual article template (`content/templates/article/`, validated by a unit test) and `docs/ARTICLE-INTEGRATION.md` for externally researched dossiers |
 | Images | `docs/IMAGE-MANIFEST.md` + `docs/image-manifest.csv` (70 images for the 30 launch articles); featured images shown at 16:9; content check warns below 1200 px or off 16:9 |
 | Deployment | `docs/DEPLOYMENT.md`: Vercel import, env vars, DNS without touching MX/SPF/DKIM/DMARC, www → apex, HTTPS checks; build command `npm run build:vercel` runs the tests before building |
@@ -54,8 +54,8 @@ See the latest `npm run check -- --e2e` report in the session summary. Unit test
 
 - No web access from this environment. Research comes from external dossiers. The official Google pages (Discover, AI features, AI optimisation, gen-AI content, AdSense CMP 13554116/7670013) and Vercel's custom-domain page could not be fetched on 2026-11-30, so they were **not** validated.
 - A future `date` publishes at the next deployment after that date.
-- Branch protection on a private repository is only enforced on paid GitHub plans (see `docs/SECURITY.md` → Merge gate).
+- GitHub Free: no branch protection on the private repository; the merge gate is CI + the Vercel build command + working practice (`docs/SECURITY.md` → Merge gate).
 
 ## Required owner actions
 
-GitHub: make the repository private and protect `main` (required check `check`); see the steps in `docs/SECURITY.md` → Merge gate. Both were still pending on 2026-11-30. Vercel project and DNS records (`docs/DEPLOYMENT.md`); legal operator information (`src/config/settings.ts` → `legal`); review of legal pages and tool assumptions; affiliate programme approvals and links; Gumroad files; licensed images; approval of drafts before publication.
+GitHub: make the repository private (owner, GitHub Free). Vercel project and DNS records (`docs/DEPLOYMENT.md`); legal operator information (`src/config/settings.ts` → `legal`); review of legal pages and tool assumptions; affiliate programme approvals and links; Gumroad files; licensed images; approval of drafts before publication.

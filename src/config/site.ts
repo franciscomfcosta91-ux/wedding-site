@@ -72,8 +72,9 @@ export const siteConfig = {
   favicon: "/favicon.ico",
   /**
    * Search-engine indexing switch. Until the public launch the site is an
-   * evaluation environment: every page is noindex, every response carries
-   * `X-Robots-Tag: noindex` and robots.txt disallows crawling. Set
+   * evaluation environment: every page is noindex and every response carries
+   * `X-Robots-Tag: noindex` (crawling stays allowed so crawlers can read
+   * these directives). Set
    * NEXT_PUBLIC_SITE_INDEXABLE=true in Vercel (Production) only at launch.
    */
   indexable: env("NEXT_PUBLIC_SITE_INDEXABLE") === "true",

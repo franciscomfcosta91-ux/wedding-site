@@ -100,9 +100,14 @@ if (built) {
   const indexable = process.env.NEXT_PUBLIC_SITE_INDEXABLE?.trim() === "true";
   const home = existsSync(".next/server/app/pt.html") ? readFileSync(".next/server/app/pt.html", "utf8") : "";
   const hasNoindex = /<meta name="robots" content="noindex/.test(home);
+  // Before launch crawlers must be able to fetch pages, or they never see noindex.
+  const robotsFile = ".next/server/app/robots.txt.body";
+  const robotsTxt = existsSync(robotsFile) ? readFileSync(robotsFile, "utf8") : "";
+  const blocksAll = /User-Agent: \*\nDisallow: \/\n/i.test(robotsTxt);
   if (!home) add("high", "indexing", "Página inicial pré-gerada não encontrada (.next/server/app/pt.html)");
   else if (indexable === hasNoindex) add("critical", "indexing", indexable ? "Site marcado como indexável mas a página inicial tem noindex" : "Modo de avaliação sem noindex na página inicial");
-  else add(indexable ? "info" : "low", "indexing", indexable ? "Site indexável (lançamento público)" : "Modo de avaliação: noindex em todas as páginas, X-Robots-Tag e robots.txt Disallow: / (definir NEXT_PUBLIC_SITE_INDEXABLE=true no lançamento)");
+  else if (!indexable && blocksAll) add("high", "indexing", "Modo de avaliação com robots.txt Disallow: / — impede os crawlers de lerem o noindex");
+  else add(indexable ? "info" : "low", "indexing", indexable ? "Site indexável (lançamento público)" : "Modo de avaliação: noindex em todas as páginas e X-Robots-Tag (crawling permitido para que sejam lidos; privacidade real = Vercel Deployment Protection). Definir NEXT_PUBLIC_SITE_INDEXABLE=true no lançamento");
 }
 
 // 7. Broken internal links across every generated page of the real build
