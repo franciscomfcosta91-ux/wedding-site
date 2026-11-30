@@ -53,6 +53,11 @@ export async function ArticleView({ lang, article, ad = null }: { lang: Lang; ar
         />
       )}
 
+      {article.isDraft && (
+        <p role="note" className="bg-charcoal px-5 py-2 text-center text-sm text-ivory">
+          {lang === "pt" ? "Rascunho — pré-visualização local, não publicado" : "Draft — local preview, not published"}
+        </p>
+      )}
       <header className="mx-auto max-w-4xl px-5 pt-12 md:pt-16">
         <Breadcrumbs
           lang={lang}

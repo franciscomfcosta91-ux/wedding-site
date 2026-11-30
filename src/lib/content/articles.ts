@@ -1,11 +1,11 @@
 import "server-only";
-import { cacheLife, cacheTag } from "next/cache";
 import type { Lang } from "@/i18n/config";
 import type { CategoryKey } from "@/i18n/routes";
-import { createPublicClient, mediaPublicUrl } from "@/lib/supabase/public";
-import type { RichNode } from "./rich-text";
+import { containsAffiliateContent } from "./rich-text";
+import { getLibrary, type ArticleItem } from "./repository";
+import type { ContentImage } from "./schema";
+import { readingMinutes, type RichNode } from "./rich-text";
 
-export const CONTENT_TAG = "content";
 export const ARTICLES_PER_PAGE = 12;
 
 export interface MediaRef {
@@ -62,246 +62,120 @@ export interface ArticleDetail extends ArticleSummary {
   relatedToolKeys: string[];
   lastReviewedAt: string | null;
   adsDisabled: boolean;
+  isDraft: boolean;
+  tags: string[];
+  market: string | null;
 }
 
-type MediaRow = {
-  storage_path: string;
-  width: number;
-  height: number;
-  alt_pt: string;
-  alt_en: string;
-  caption_pt: string | null;
-  caption_en: string | null;
-  credit: string | null;
-};
+export function toMediaRef(img: ContentImage | undefined): MediaRef | null {
+  if (!img) return null;
+  return { url: img.src, width: img.width, height: img.height, alt: img.alt, caption: img.caption, credit: img.credit };
+}
 
-const SUMMARY_COLUMNS =
-  "id, lang, slug, category, title, excerpt, published_at, content_updated_at, reading_minutes, image:media!articles_featured_image_id_fkey(storage_path, width, height, alt_pt, alt_en, caption_pt, caption_en, credit)";
-
-function toMedia(row: MediaRow | null | undefined, lang: Lang): MediaRef | null {
-  if (!row) return null;
-  const url = mediaPublicUrl(row.storage_path);
-  if (!url) return null;
+function summary(a: ArticleItem): ArticleSummary {
   return {
-    url,
-    width: row.width,
-    height: row.height,
-    alt: lang === "pt" ? row.alt_pt : row.alt_en,
-    caption: (lang === "pt" ? row.caption_pt : row.caption_en) ?? undefined,
-    credit: row.credit ?? undefined,
+    id: `${a.key}:${a.lang}`,
+    lang: a.lang,
+    slug: a.fm.slug,
+    category: a.fm.category,
+    title: a.fm.title,
+    excerpt: a.fm.excerpt,
+    publishedAt: a.fm.date,
+    contentUpdatedAt: a.fm.updated ?? null,
+    readingMinutes: readingMinutes(a.doc),
+    image: toMediaRef(a.fm.image),
   };
 }
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-function toSummary(row: any): ArticleSummary {
+function detail(a: ArticleItem): ArticleDetail {
+  const lib = getLibrary();
+  const author = a.fm.author ? lib.authors[a.fm.author] : undefined;
   return {
-    id: row.id,
-    lang: row.lang,
-    slug: row.slug,
-    category: row.category,
-    title: row.title,
-    excerpt: row.excerpt,
-    publishedAt: row.published_at,
-    contentUpdatedAt: row.content_updated_at,
-    readingMinutes: row.reading_minutes,
-    image: toMedia(row.image, row.lang),
+    ...summary(a),
+    translationGroupId: a.key,
+    subtitle: a.fm.subtitle ?? null,
+    content: a.doc,
+    author: author && a.fm.author ? { slug: a.fm.author, name: author.name, role: author.role[a.lang] ?? null } : null,
+    seoTitle: a.fm.seo.title ?? null,
+    metaDescription: a.fm.seo.description ?? null,
+    ogTitle: a.fm.seo.ogTitle ?? null,
+    ogDescription: a.fm.seo.ogDescription ?? null,
+    ogImage: toMediaRef(a.fm.seo.ogImage),
+    canonicalUrl: a.fm.seo.canonical ?? null,
+    // Drafts (only visible in preview mode) are never indexable.
+    noindex: a.fm.seo.noindex || a.draft,
+    hasAffiliateLinks: containsAffiliateContent(a.doc),
+    sources: a.fm.sources,
+    faqs: a.fm.faqs,
+    relatedToolKeys: a.fm.tools,
+    lastReviewedAt: a.fm.reviewed ?? null,
+    adsDisabled: !a.fm.ads,
+    isDraft: a.draft,
+    tags: a.fm.tags,
+    market: a.fm.market ?? null,
   };
+}
+
+/** Visible articles, newest first. */
+export function visibleArticles(lang?: Lang): ArticleItem[] {
+  return getLibrary()
+    .articles.filter((a) => a.visible && (!lang || a.lang === lang))
+    .sort((x, y) => (x.fm.date < y.fm.date ? 1 : x.fm.date > y.fm.date ? -1 : x.key.localeCompare(y.key)));
 }
 
 export async function getLatestArticles(lang: Lang, limit = 6, category?: CategoryKey): Promise<ArticleSummary[]> {
-  "use cache";
-  cacheTag(CONTENT_TAG);
-  cacheLife("hours");
-  const db = createPublicClient();
-  if (!db) return [];
-  let query = db.from("articles").select(SUMMARY_COLUMNS).eq("lang", lang); // RLS returns live articles only
-  if (category) query = query.eq("category", category);
-  const { data, error } = await query.order("published_at", { ascending: false }).limit(limit);
-  if (error) throw new Error(`getLatestArticles: ${error.message}`);
-  return (data ?? []).map(toSummary);
+  return visibleArticles(lang).filter((a) => !category || a.fm.category === category).slice(0, limit).map(summary);
 }
 
 export async function getFeaturedArticle(lang: Lang, category?: CategoryKey): Promise<ArticleSummary | null> {
-  "use cache";
-  cacheTag(CONTENT_TAG);
-  cacheLife("hours");
-  const db = createPublicClient();
-  if (!db) return null;
-  let query = db.from("articles").select(SUMMARY_COLUMNS).eq("lang", lang).eq("is_featured", true);
-  if (category) query = query.eq("category", category);
-  const { data, error } = await query.order("published_at", { ascending: false }).limit(1);
-  if (error) throw new Error(`getFeaturedArticle: ${error.message}`);
-  return data?.[0] ? toSummary(data[0]) : null;
+  const a = visibleArticles(lang).find((x) => x.fm.featured && (!category || x.fm.category === category));
+  return a ? summary(a) : null;
 }
 
-export async function getCategoryPage(
-  lang: Lang,
-  category: CategoryKey,
-  page: number,
-): Promise<{ articles: ArticleSummary[]; total: number }> {
-  "use cache";
-  cacheTag(CONTENT_TAG);
-  cacheLife("hours");
-  const db = createPublicClient();
-  if (!db) return { articles: [], total: 0 };
+export async function getCategoryPage(lang: Lang, category: CategoryKey, page: number): Promise<{ articles: ArticleSummary[]; total: number }> {
+  const all = visibleArticles(lang).filter((a) => a.fm.category === category);
   const from = (page - 1) * ARTICLES_PER_PAGE;
-  const { data, error, count } = await db
-    .from("articles")
-    .select(SUMMARY_COLUMNS, { count: "exact" })
-    .eq("lang", lang)
-    .eq("category", category)
-    .order("published_at", { ascending: false })
-    .range(from, from + ARTICLES_PER_PAGE - 1);
-  if (error) throw new Error(`getCategoryPage: ${error.message}`);
-  return { articles: (data ?? []).map(toSummary), total: count ?? 0 };
+  return { articles: all.slice(from, from + ARTICLES_PER_PAGE).map(summary), total: all.length };
 }
 
 export async function getArticle(lang: Lang, slug: string): Promise<ArticleDetail | null> {
-  "use cache";
-  cacheTag(CONTENT_TAG);
-  cacheLife("hours");
-  const db = createPublicClient();
-  if (!db) return null;
-  const { data: row, error } = await db
-    .from("articles")
-    .select(
-      `${SUMMARY_COLUMNS}, translation_group_id, subtitle, content, seo_title, meta_description, og_title, og_description, canonical_url, noindex, has_affiliate_links, sources, faqs, related_tool_keys, last_reviewed_at, ads_disabled,
-       og_image:media!articles_og_image_id_fkey(storage_path, width, height, alt_pt, alt_en, caption_pt, caption_en, credit),
-       author:authors(slug, name, role_pt, role_en)`,
-    )
-    .eq("lang", lang)
-    .eq("slug", slug)
-    .maybeSingle();
-  if (error) throw new Error(`getArticle: ${error.message}`);
-  if (!row) return null;
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const r = row as any;
-  return {
-    ...toSummary(r),
-    translationGroupId: r.translation_group_id,
-    subtitle: r.subtitle,
-    content: r.content,
-    author: r.author
-      ? { slug: r.author.slug, name: r.author.name, role: lang === "pt" ? r.author.role_pt : r.author.role_en }
-      : null,
-    seoTitle: r.seo_title,
-    metaDescription: r.meta_description,
-    ogTitle: r.og_title,
-    ogDescription: r.og_description,
-    ogImage: toMedia(r.og_image, lang),
-    canonicalUrl: r.canonical_url,
-    noindex: r.noindex,
-    hasAffiliateLinks: r.has_affiliate_links,
-    sources: Array.isArray(r.sources) ? r.sources : [],
-    faqs: Array.isArray(r.faqs) ? r.faqs : [],
-    relatedToolKeys: r.related_tool_keys ?? [],
-    lastReviewedAt: r.last_reviewed_at,
-    adsDisabled: r.ads_disabled,
-  };
+  const a = visibleArticles(lang).find((x) => x.fm.slug === slug);
+  return a ? detail(a) : null;
 }
 
-/** Published translations of an article (RLS hides unpublished ones). */
-export async function getArticleTranslations(
-  translationGroupId: string,
-): Promise<Array<{ lang: Lang; slug: string; category: CategoryKey }>> {
-  "use cache";
-  cacheTag(CONTENT_TAG);
-  cacheLife("hours");
-  const db = createPublicClient();
-  if (!db) return [];
-  const { data, error } = await db
-    .from("articles")
-    .select("lang, slug, category")
-    .eq("translation_group_id", translationGroupId);
-  if (error) throw new Error(`getArticleTranslations: ${error.message}`);
-  return data ?? [];
+/** Visible translations of an article (same folder). */
+export async function getArticleTranslations(key: string): Promise<Array<{ lang: Lang; slug: string; category: CategoryKey }>> {
+  return visibleArticles()
+    .filter((a) => a.key === key)
+    .map((a) => ({ lang: a.lang, slug: a.fm.slug, category: a.fm.category }));
 }
 
 export async function getRelatedArticles(article: ArticleDetail, limit = 3): Promise<ArticleSummary[]> {
-  "use cache";
-  cacheTag(CONTENT_TAG);
-  cacheLife("hours");
-  const db = createPublicClient();
-  if (!db) return [];
-  const { data: manual } = await db
-    .from("related_articles")
-    .select(`position, related:articles!related_articles_related_id_fkey(${SUMMARY_COLUMNS})`)
-    .eq("article_id", article.id)
-    .order("position")
-    .limit(limit);
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const picked = (manual ?? []).map((m: any) => m.related).filter(Boolean).map(toSummary);
-  if (picked.length >= limit) return picked;
-  const latest = await getLatestArticles(article.lang, limit + picked.length + 1, article.category);
-  const seen = new Set([article.id, ...picked.map((p) => p.id)]);
-  return [...picked, ...latest.filter((a) => !seen.has(a.id))].slice(0, limit);
-}
-
-/** Resolve an old slug to the article's current location (for 301 redirects). */
-export async function getSlugRedirect(
-  lang: Lang,
-  slug: string,
-): Promise<{ slug: string; category: CategoryKey } | null> {
-  "use cache";
-  cacheTag(CONTENT_TAG);
-  cacheLife("hours");
-  const db = createPublicClient();
-  if (!db) return null;
-  const { data } = await db
-    .from("article_slug_history")
-    .select("article:articles(slug, category)")
-    .eq("lang", lang)
-    .eq("slug", slug)
-    .maybeSingle();
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const article = (data as any)?.article;
-  return article ? { slug: article.slug, category: article.category } : null;
+  const own = visibleArticles(article.lang).find((a) => a.key === article.translationGroupId);
+  const picked = (own?.fm.related ?? [])
+    .map((k) => visibleArticles(article.lang).find((a) => a.key === k))
+    .filter((a): a is ArticleItem => Boolean(a));
+  const seen = new Set([article.translationGroupId, ...picked.map((p) => p.key)]);
+  const fill = visibleArticles(article.lang).filter((a) => a.fm.category === article.category && !seen.has(a.key));
+  return [...picked, ...fill].slice(0, limit).map(summary);
 }
 
 export async function getSitemapArticles(): Promise<
   Array<{ lang: Lang; slug: string; category: CategoryKey; translationGroupId: string; lastModified: string; noindex: boolean }>
 > {
-  "use cache";
-  cacheTag(CONTENT_TAG);
-  cacheLife("hours");
-  const db = createPublicClient();
-  if (!db) return [];
-  const { data, error } = await db
-    .from("articles")
-    .select("lang, slug, category, translation_group_id, published_at, content_updated_at, noindex")
-    .order("published_at", { ascending: false })
-    .limit(10000);
-  if (error) throw new Error(`getSitemapArticles: ${error.message}`);
-  return (data ?? []).map((r) => ({
-    lang: r.lang,
-    slug: r.slug,
-    category: r.category,
-    translationGroupId: r.translation_group_id,
-    // Meaningful update date, not every minor edit.
-    lastModified: r.content_updated_at && r.content_updated_at > r.published_at ? r.content_updated_at : r.published_at,
-    noindex: r.noindex,
-  }));
+  return visibleArticles()
+    .filter((a) => !a.draft)
+    .map((a) => ({
+      lang: a.lang,
+      slug: a.fm.slug,
+      category: a.fm.category,
+      translationGroupId: a.key,
+      lastModified: a.fm.updated && a.fm.updated > a.fm.date ? a.fm.updated : a.fm.date,
+      noindex: a.fm.seo.noindex,
+    }));
 }
 
-export async function searchArticles(lang: Lang, query: string): Promise<ArticleSummary[]> {
-  const db = createPublicClient();
-  if (!db) return [];
-  const terms = query
-    .normalize("NFD")
-    .replace(/[̀-ͯ]/g, "")
-    .toLowerCase()
-    .replace(/[^a-z0-9\s-]/g, " ")
-    .split(/\s+/)
-    .filter((t) => t.length > 1)
-    .slice(0, 8);
-  if (terms.length === 0) return [];
-  const { data, error } = await db
-    .from("articles")
-    .select(SUMMARY_COLUMNS)
-    .eq("lang", lang)
-    .textSearch("search_text", terms.map((t) => `${t}:*`).join(" & "), { config: "simple" })
-    .order("published_at", { ascending: false })
-    .limit(30);
-  if (error) throw new Error(`searchArticles: ${error.message}`);
-  return (data ?? []).map(toSummary);
+/** All visible article params for static generation. */
+export function articleParams(lang: Lang): Array<{ category: CategoryKey; slug: string }> {
+  return visibleArticles(lang).map((a) => ({ category: a.fm.category, slug: a.fm.slug }));
 }

@@ -4,7 +4,7 @@ import { getDictionary } from "@/i18n";
 import { href, type PageKey } from "@/i18n/routes";
 import { staticPages } from "@/content/pages";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
-import { getSiteSettings } from "@/lib/settings/get";
+import { getSiteSettings } from "@/config/settings";
 
 const IDENTITY_PAGES = new Set(["about", "contact", "privacy", "terms", "digitalProductsInfo", "cookies"]);
 

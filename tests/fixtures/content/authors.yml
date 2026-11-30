@@ -1,0 +1,4 @@
+test-author:
+  name: Test Author
+  role: { pt: Autor de teste, en: Test author }
+  bio: { pt: Biografia de teste., en: Test biography. }

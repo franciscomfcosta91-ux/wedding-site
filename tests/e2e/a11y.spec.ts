@@ -13,7 +13,8 @@ const pages = [
   "/pt/ferramentas/cronograma-dia-do-casamento",
   "/pt/politica-de-privacidade",
   "/en/search",
-  "/admin/login",
+  "/pt/orcamento-e-custos/custo-casamento-teste",
+  "/pt/loja/planeador-teste",
 ];
 
 for (const path of pages) {

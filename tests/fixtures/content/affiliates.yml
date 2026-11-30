@@ -1,0 +1,6 @@
+test-guestbook:
+  provider: amazon
+  url: https://www.amazon.es/dp/TEST000000?tag=test-21
+  name: { pt: Livro de honra de teste, en: Test guest book }
+  note: { pt: Nota de teste., en: Test note. }
+  active: true

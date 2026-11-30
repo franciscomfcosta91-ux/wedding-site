@@ -21,7 +21,7 @@ test.describe("public site", () => {
   });
 
   test("unknown URLs return a real 404", async ({ request }) => {
-    for (const path of ["/pt/planning", "/pt/ferramentas/nao-existe", "/pt/planeamento/nao-existe", "/xx"]) {
+    for (const path of ["/pt/planning", "/pt/ferramentas/nao-existe", "/pt/planeamento/nao-existe", "/xx", "/pt/planeamento/artigo-futuro-teste", "/admin", "/admin/login", "/api/cron/publish"]) {
       const res = await request.get(path);
       expect(res.status(), path).toBe(404);
     }
@@ -82,25 +82,6 @@ test.describe("tools", () => {
   });
 });
 
-test.describe("admin access", () => {
-  test("admin pages require login and are not indexable", async ({ page, request }) => {
-    const res = await request.get("/admin", { maxRedirects: 0 });
-    expect([302, 307]).toContain(res.status());
-    expect(res.headers()["location"]).toContain("/admin/login");
-    await page.goto("/admin/articles");
-    await expect(page).toHaveURL(/\/admin\/login/);
-    await expect(page.getByRole("heading", { name: "Administração" })).toBeVisible();
-    await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
-  });
-
-  test("cron endpoint rejects unauthenticated calls", async ({ request }) => {
-    expect((await request.get("/api/cron/publish")).status()).toBe(401);
-  });
-
-  test("robots.txt disallows the admin area", async ({ request }) => {
-    expect(await (await request.get("/robots.txt")).text()).toContain("Disallow: /admin");
-  });
-});
 
 test.describe("monetisation and crawler files", () => {
   test("no ad or analytics scripts load without configuration", async ({ page }) => {
@@ -149,10 +130,82 @@ test.describe("sitemaps and protected exports", () => {
     expect((await request.get("/sitemaps/unknown.xml")).status()).toBe(404);
   });
 
-  test("content export and admin APIs are not available anonymously", async ({ request }) => {
-    for (const path of ["/admin/export-download?format=json", "/admin/settings", "/admin/finance"]) {
-      const res = await request.get(path, { maxRedirects: 0 });
-      expect([302, 307], path).toContain(res.status());
+});
+
+test.describe("editorial content (fixture library)", () => {
+  test("article renders server-side with metadata, TOC, sources and disclosure", async ({ page, request }) => {
+    const html = await (await request.get("/pt/orcamento-e-custos/custo-casamento-teste")).text();
+    // Content is in the initial HTML (no JavaScript needed).
+    expect(html).toContain("Introdução de teste que responde à pergunta principal.");
+    expect(html).toContain('"@type":"Article"');
+    expect(html).toContain('"@type":"FAQPage"');
+    await page.goto("/pt/orcamento-e-custos/custo-casamento-teste");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Custo de casamento (teste)");
+    await expect(page.getByRole("navigation", { name: "Índice do artigo" })).toBeVisible();
+    await expect(page.getByText("Este artigo contém links de afiliados.")).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Fontes" })).toBeVisible();
+  });
+
+  test("affiliate links are marked sponsored and point to the official URL", async ({ page }) => {
+    await page.goto("/pt/orcamento-e-custos/custo-casamento-teste");
+    const link = page.locator('a[href^="https://www.amazon.es/dp/TEST000000"]').first();
+    await expect(link).toHaveAttribute("rel", /sponsored/);
+    await expect(link).toHaveAttribute("target", "_blank");
+  });
+
+  test("language switcher goes to the translated article and hreflang is reciprocal", async ({ page }) => {
+    await page.goto("/pt/orcamento-e-custos/custo-casamento-teste");
+    await expect(page.locator('link[rel="alternate"][hreflang="en"]')).toHaveAttribute("href", /\/en\/wedding-costs\/wedding-cost-test$/);
+    await page.getByRole("navigation", { name: "Mudar de idioma" }).getByRole("link").click();
+    await expect(page).toHaveURL(/\/en\/wedding-costs\/wedding-cost-test$/);
+    await expect(page.locator('link[rel="alternate"][hreflang="pt-PT"]')).toHaveAttribute("href", /\/pt\/orcamento-e-custos\/custo-casamento-teste$/);
+  });
+
+  test("category lists published articles only", async ({ page }) => {
+    await page.goto("/pt/planeamento");
+    await expect(page.getByRole("link", { name: /Perguntas ao espaço \(teste\)/ }).first()).toBeVisible();
+    await expect(page.getByText("Artigo futuro (teste)")).toHaveCount(0);
+  });
+
+  test("search finds published content in the browser", async ({ page }) => {
+    await page.goto("/pt/pesquisa?q=custo");
+    await expect(page.getByRole("link", { name: "Custo de casamento (teste)" })).toBeVisible();
+  });
+
+  test("old slugs and configured redirects are permanent", async ({ request }) => {
+    for (const [from, to] of [["/pt/orcamento-e-custos/custo-antigo", "/pt/orcamento-e-custos/custo-casamento-teste"], ["/pt/antigo-guia", "/pt/orcamento-e-custos/custo-casamento-teste"]]) {
+      const res = await request.get(from, { maxRedirects: 0 });
+      expect([301, 308], from).toContain(res.status());
+      expect(res.headers()["location"]).toBe(to);
     }
+  });
+
+  test("published product opens the external checkout", async ({ page }) => {
+    await page.goto("/pt/loja/planeador-teste");
+    const buy = page.getByRole("link", { name: /Comprar em Gumroad/ }).first();
+    await expect(buy).toHaveAttribute("href", "https://test.gumroad.com/l/planner");
+    await expect(buy).toHaveAttribute("target", "_blank");
+    expect(await page.content()).toContain('"@type":"Offer"');
+  });
+
+  test("articles and products appear in the sitemaps; drafts and future posts do not", async ({ request }) => {
+    const articles = await (await request.get("/sitemaps/articles.xml")).text();
+    expect(articles).toContain("/pt/orcamento-e-custos/custo-casamento-teste");
+    expect(articles).toContain('hreflang="en"');
+    expect(articles).not.toContain("artigo-futuro-teste");
+    expect(await (await request.get("/sitemaps/products.xml")).text()).toContain("/pt/loja/planeador-teste");
+  });
+
+  test("tool data never leaves the browser", async ({ page }) => {
+    const external: string[] = [];
+    page.on("request", (r) => {
+      if (!r.url().startsWith("http://localhost")) external.push(r.url());
+    });
+    await page.goto("/en/tools/personalised-wedding-checklist");
+    await page.getByLabel("Wedding date").fill("2027-05-01");
+    await page.getByRole("button", { name: "Generate checklist" }).click();
+    await page.getByRole("checkbox").first().check();
+    await page.waitForLoadState("networkidle");
+    expect(external).toEqual([]);
   });
 });

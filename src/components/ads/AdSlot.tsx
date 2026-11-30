@@ -1,4 +1,4 @@
-import { getSiteSettings } from "@/lib/settings/get";
+import { getSiteSettings } from "@/config/settings";
 import { adsAllowedOn, type AdPlacement } from "@/lib/settings/schema";
 import type { Lang } from "@/i18n/config";
 import type { AdContext } from "./ThirdPartyScripts";

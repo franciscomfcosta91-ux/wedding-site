@@ -1,64 +1,38 @@
 import type { Metadata } from "next";
-import { notFound, permanentRedirect } from "next/navigation";
+import { notFound } from "next/navigation";
 import { isLang, langs, type Lang } from "@/i18n/config";
 import { getDictionary, interpolate } from "@/i18n";
-import {
-  href,
-  resolveSection,
-  resolveTool,
-  toolKeys,
-  toolSlugs,
-  type CategoryKey,
-  type ToolKey,
-} from "@/i18n/routes";
+import { categoryKeys, categorySlugs, href, hubSlugs, resolveSection, resolveTool, toolKeys, toolSlugs, type CategoryKey, type ToolKey } from "@/i18n/routes";
 import { tools } from "@/content/tools";
 import { PageShell } from "@/components/layout/PageShell";
 import { buildMetadata, type Alternates } from "@/lib/seo/metadata";
-import {
-  ARTICLES_PER_PAGE,
-  getArticle,
-  getArticleTranslations,
-  getCategoryPage,
-  getSitemapArticles,
-  getSlugRedirect,
-  type ArticleDetail,
-} from "@/lib/content/articles";
-import { getAuthor, getProduct, getProductTranslations, type Author, type Product } from "@/lib/content/catalog";
+import { ARTICLES_PER_PAGE, articleParams, getArticle, getArticleTranslations, getCategoryPage, type ArticleDetail } from "@/lib/content/articles";
+import { authorSlugs, getAuthor, getProduct, getProductTranslations, visibleProducts, type Author, type Product } from "@/lib/content/catalog";
+import type { AdContext } from "@/components/ads/ThirdPartyScripts";
 import { ArticleView } from "@/views/ArticleView";
 import { CategoryView, categoryPagePath } from "@/views/CategoryView";
 import { ToolView } from "@/views/ToolView";
 import { ProductView } from "@/views/ProductView";
 import { AuthorView } from "@/views/AuthorView";
-import type { AdContext } from "@/components/ads/ThirdPartyScripts";
 
-/**
- * Prerender every tool and every published article known at build time.
- * Cache Components requires at least one entry per parent segment, so
- * sections without known children get a placeholder that resolves to 404;
- * articles published later are rendered on first request and then cached.
- */
-const PLACEHOLDER = [{ slug: "__placeholder__" }];
+/** Every page is generated at build time; any other URL is a real 404. */
+export const dynamicParams = false;
 
-/**
- * Articles published after the build are rendered on first request. Blocking
- * (instead of streaming) keeps full HTML and correct 404/301 status codes for
- * crawlers; the result is then cached like any prerendered page.
- */
-export const instant = false;
-
-export async function generateStaticParams({ params }: { params: { lang: string; section: string } }) {
-  const { lang, section } = params;
-  if (!isLang(lang)) return PLACEHOLDER;
-  const match = resolveSection(lang, section);
-  if (match?.kind === "hub" && match.key === "tools") {
-    return toolKeys.map((k) => ({ slug: toolSlugs[k][lang] }));
+export async function generateStaticParams({ params }: { params: { lang: string } }) {
+  const lang = params.lang as Lang;
+  const out: Array<{ section: string; slug: string }> = [];
+  for (const k of toolKeys) out.push({ section: hubSlugs.tools[lang], slug: toolSlugs[k][lang] });
+  for (const a of articleParams(lang)) out.push({ section: categorySlugs[a.category][lang], slug: a.slug });
+  for (const key of categoryKeys) {
+    const { total } = await getCategoryPage(lang, key, 1);
+    for (let page = 2; page <= Math.ceil(total / ARTICLES_PER_PAGE); page++) {
+      out.push({ section: categorySlugs[key][lang], slug: `${lang === "pt" ? "pagina" : "page"}-${page}` });
+    }
   }
-  if (match?.kind === "category") {
-    const articles = await getSitemapArticles();
-    const slugs = articles.filter((a) => a.lang === lang && a.category === match.key).map((a) => ({ slug: a.slug }));
-    return slugs.length > 0 ? slugs : PLACEHOLDER;
-  }
-  return PLACEHOLDER;
+  for (const p of visibleProducts(lang)) out.push({ section: hubSlugs.shop[lang], slug: p.fm.slug });
+  for (const a of authorSlugs()) out.push({ section: hubSlugs.authors[lang], slug: a });
+  // [section] has no layout, so only `lang` is provided here: return both segments.
+  return out;
 }
 
 const PAGE_PATTERN = /^(?:pagina|page)-(\d{1,4})$/;
@@ -86,9 +60,7 @@ async function resolve(params: Promise<{ lang: string; section: string; slug: st
       const product = await getProduct(lang, slug);
       if (!product) notFound();
       const translations = await getProductTranslations(product.translationGroupId);
-      const alternates = Object.fromEntries(
-        translations.map((tr) => [tr.lang, href(tr.lang, { kind: "product", slug: tr.slug })]),
-      ) as Alternates;
+      const alternates = Object.fromEntries(translations.map((tr) => [tr.lang, href(tr.lang, { kind: "product", slug: tr.slug })])) as Alternates;
       return { kind: "product", lang, product, alternates };
     }
     const author = await getAuthor(lang, slug);
@@ -96,26 +68,11 @@ async function resolve(params: Promise<{ lang: string; section: string; slug: st
     return { kind: "author", lang, author };
   }
 
-  // Category section: paginated listing or an article.
   const pageMatch = PAGE_PATTERN.exec(slug);
-  if (pageMatch) {
-    const page = Number(pageMatch[1]);
-    const expectedPrefix = lang === "pt" ? "pagina" : "page";
-    if (page < 2 || !slug.startsWith(expectedPrefix)) notFound();
-    const { total } = await getCategoryPage(lang, match.key, page);
-    if (page > Math.ceil(total / ARTICLES_PER_PAGE)) notFound();
-    return { kind: "categoryPage", lang, category: match.key, page };
-  }
+  if (pageMatch) return { kind: "categoryPage", lang, category: match.key, page: Number(pageMatch[1]) };
 
   const article = await getArticle(lang, slug);
-  if (!article) {
-    const moved = await getSlugRedirect(lang, slug);
-    if (moved) permanentRedirect(href(lang, { kind: "article", category: moved.category, slug: moved.slug }));
-    notFound();
-  }
-  if (article.category !== match.key) {
-    permanentRedirect(href(lang, { kind: "article", category: article.category, slug: article.slug }));
-  }
+  if (!article || article.category !== match.key) notFound();
   const translations = await getArticleTranslations(article.translationGroupId);
   const alternates = Object.fromEntries(
     translations.map((tr) => [tr.lang, href(tr.lang, { kind: "article", category: tr.category, slug: tr.slug })]),
@@ -153,7 +110,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/[section]/
         title: a.seoTitle || a.title,
         description: a.metaDescription || a.excerpt,
         path: alternates[r.lang]!,
-        alternates,
+        alternates: a.isDraft ? {} : alternates,
         noindex: a.noindex,
         canonicalOverride: a.canonicalUrl,
         image: a.ogImage ?? a.image,
@@ -180,6 +137,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/[section]/
         description: r.product.metaDescription || r.product.excerpt,
         path: alternates[r.lang]!,
         alternates,
+        noindex: r.product.noindex,
         image: r.product.cover,
       });
     case "author":
@@ -204,7 +162,7 @@ function adContext(r: Resolved): AdContext | null {
     case "categoryPage":
       return { pageType: "category", path };
     case "product":
-      return { pageType: "product", path };
+      return r.product.noindex ? null : { pageType: "product", path };
     default:
       return null;
   }

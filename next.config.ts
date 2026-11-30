@@ -1,11 +1,9 @@
 import type { NextConfig } from "next";
-
-const supabaseHost = process.env.NEXT_PUBLIC_SUPABASE_URL
-  ? new URL(process.env.NEXT_PUBLIC_SUPABASE_URL).hostname
-  : undefined;
+import { existsSync, readFileSync } from "node:fs";
+import { join } from "node:path";
 
 /**
- * Content Security Policy. Allows only this site, Supabase and the Google
+ * Content Security Policy. Allows only this site and the Google
  * advertising/analytics/consent hosts that are loaded when configured.
  * 'unsafe-inline' for scripts is required by statically prerendered Next.js
  * pages (no per-request nonce); this is a documented residual risk mitigated
@@ -22,14 +20,13 @@ const google = [
   "https://*.googletagservices.com",
   "https://*.adtrafficquality.google",
 ];
-const supabase = supabaseHost ? [`https://${supabaseHost}`, `wss://${supabaseHost}`] : [];
 const csp = [
   "default-src 'self'",
   `script-src 'self' 'unsafe-inline' ${google.join(" ")}`,
   "style-src 'self' 'unsafe-inline'",
-  `img-src 'self' data: blob: ${supabase.filter((h) => h.startsWith("https")).join(" ")} https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com https://*.gstatic.com https://*.google-analytics.com`,
+  `img-src 'self' data: blob: https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com https://*.gstatic.com https://*.google-analytics.com`,
   "font-src 'self'",
-  `connect-src 'self' ${supabase.join(" ")} ${google.join(" ")}`,
+  `connect-src 'self' ${google.join(" ")}`,
   `frame-src https://*.doubleclick.net https://*.googlesyndication.com https://*.google.com https://fundingchoicesmessages.google.com`,
   "frame-ancestors 'self'",
   "base-uri 'self'",
@@ -48,18 +45,16 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
-  cacheComponents: true,
-  partialPrefetching: true,
+  // Separate output folder for the E2E fixture build (see playwright.config.ts).
+  distDir: process.env.NEXT_DIST_DIR || ".next",
   poweredByHeader: false,
   experimental: {
     // Needed because the app has two root layouts ("/" and "/[lang]").
     globalNotFound: true,
   },
   images: {
+    // Local images in public/images, optimised and served in modern formats.
     formats: ["image/avif", "image/webp"],
-    remotePatterns: supabaseHost
-      ? [{ protocol: "https", hostname: supabaseHost, pathname: "/storage/v1/object/public/**" }]
-      : [],
   },
   turbopack: {
     rules: {
@@ -68,6 +63,13 @@ const nextConfig: NextConfig = {
         as: "*.css",
       },
     },
+  },
+  /** Permanent redirects from content/redirects.yml and articles' `redirectFrom`. */
+  async redirects() {
+    // Generated and validated by scripts/prepare-content.ts (npm prebuild).
+    const file = join(process.cwd(), ".generated", `${process.env.NEXT_DIST_DIR || ".next"}-redirects.json`.replace(/^\./, ""));
+    const list: Array<{ from: string; to: string }> = existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : [];
+    return list.map((r) => ({ source: r.from, destination: r.to, permanent: true }));
   },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];

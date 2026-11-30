@@ -1,15 +1,15 @@
 import "server-only";
-import { cacheLife, cacheTag } from "next/cache";
 import type { Lang } from "@/i18n/config";
-import { createPublicClient, mediaPublicUrl } from "@/lib/supabase/public";
-import { CONTENT_TAG, type MediaRef } from "./articles";
 import type { RichNode } from "./rich-text";
-
+import { toMediaRef, type MediaRef } from "./articles";
+import { getLibrary, type ProductItem } from "./repository";
 import type { ProductCategory } from "./product-categories";
+
 export { productCategories, type ProductCategory } from "./product-categories";
 
 export interface Product {
   id: string;
+  key: string;
   lang: Lang;
   slug: string;
   translationGroupId: string;
@@ -32,143 +32,99 @@ export interface Product {
   relatedToolKeys: string[];
   seoTitle: string | null;
   metaDescription: string | null;
+  noindex: boolean;
   cover: MediaRef | null;
   previews: MediaRef[];
   publishedAt: string | null;
   updatedAt: string;
+  isDraft: boolean;
 }
 
-type MediaRow = { storage_path: string; width: number; height: number; alt_pt: string; alt_en: string };
-
-function media(m: MediaRow | null | undefined, lang: Lang): MediaRef | null {
-  const url = m && mediaPublicUrl(m.storage_path);
-  return m && url ? { url, width: m.width, height: m.height, alt: lang === "pt" ? m.alt_pt : m.alt_en } : null;
-}
-
-const strings = (v: unknown): string[] => (Array.isArray(v) ? v.filter((x): x is string => typeof x === "string") : []);
-
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-function toProduct(r: any): Product {
+function toProduct(p: ProductItem): Product {
+  const fm = p.fm;
   return {
-    id: r.id,
-    lang: r.lang,
-    slug: r.slug,
-    translationGroupId: r.translation_group_id,
-    title: r.title,
-    excerpt: r.excerpt,
-    description: r.description,
-    category: r.category,
-    suggestedPrice: r.suggested_price === null || r.suggested_price === undefined ? null : Number(r.suggested_price),
-    currency: r.currency,
-    checkoutUrl: r.checkout_url,
-    checkoutProvider: r.checkout_provider ?? "gumroad",
-    fileFormat: r.file_format,
-    features: strings(r.features),
-    includedFiles: strings(r.included_files),
-    benefits: strings(r.benefits),
-    compatibility: r.compatibility,
-    instructions: r.instructions,
-    faqs: Array.isArray(r.faqs) ? r.faqs : [],
-    supportedLanguages: r.supported_languages ?? [],
-    relatedToolKeys: r.related_tool_keys ?? [],
-    seoTitle: r.seo_title,
-    metaDescription: r.meta_description,
-    cover: media(r.cover, r.lang),
-    previews: ((r.previews ?? []) as Array<{ position: number; media: MediaRow }>)
-      .sort((a, b) => a.position - b.position)
-      .map((p) => media(p.media, r.lang))
-      .filter((m): m is MediaRef => m !== null),
-    publishedAt: r.published_at,
-    updatedAt: r.updated_at,
+    id: `${p.key}:${p.lang}`,
+    key: p.key,
+    lang: p.lang,
+    slug: fm.slug,
+    translationGroupId: p.key,
+    title: fm.title,
+    excerpt: fm.excerpt,
+    description: p.doc,
+    category: fm.category,
+    suggestedPrice: fm.price ?? null,
+    currency: fm.currency ?? null,
+    checkoutUrl: fm.checkoutUrl ?? null,
+    checkoutProvider: fm.checkoutProvider,
+    fileFormat: fm.format ?? null,
+    features: fm.features,
+    includedFiles: fm.includedFiles,
+    benefits: fm.benefits,
+    compatibility: fm.compatibility ?? null,
+    instructions: fm.instructions ?? null,
+    faqs: fm.faqs,
+    supportedLanguages: fm.languages,
+    relatedToolKeys: fm.tools,
+    seoTitle: fm.seo.title ?? null,
+    metaDescription: fm.seo.description ?? null,
+    noindex: fm.seo.noindex || p.draft,
+    cover: toMediaRef(fm.cover),
+    previews: fm.previews.map((i) => toMediaRef(i)!),
+    publishedAt: fm.date,
+    updatedAt: fm.date,
+    isDraft: p.draft,
   };
 }
 
-const MEDIA_COLS = "storage_path, width, height, alt_pt, alt_en";
-const PRODUCT_COLUMNS = `id, lang, slug, translation_group_id, title, excerpt, description, category, suggested_price, currency, checkout_url, checkout_provider, file_format, features, included_files, benefits, compatibility, instructions, faqs, supported_languages, related_tool_keys, seo_title, meta_description, published_at, updated_at,
-  cover:media!products_cover_image_id_fkey(${MEDIA_COLS}),
-  previews:product_media(position, media:media(${MEDIA_COLS}))`;
+export function visibleProducts(lang?: Lang): ProductItem[] {
+  return getLibrary()
+    .products.filter((p) => p.visible && (!lang || p.lang === lang))
+    .sort((a, b) => Number(b.fm.featured) - Number(a.fm.featured) || a.fm.order - b.fm.order || a.key.localeCompare(b.key));
+}
 
 export async function getProducts(lang: Lang, limit = 24): Promise<Product[]> {
-  "use cache";
-  cacheTag(CONTENT_TAG);
-  cacheLife("hours");
-  const db = createPublicClient();
-  if (!db) return [];
-  const { data, error } = await db
-    .from("products")
-    .select(PRODUCT_COLUMNS)
-    .eq("lang", lang)
-    .order("is_featured", { ascending: false })
-    .order("display_order", { ascending: true })
-    .order("published_at", { ascending: false })
-    .limit(limit);
-  if (error) throw new Error(`getProducts: ${error.message}`);
-  return (data ?? []).map(toProduct);
+  return visibleProducts(lang).slice(0, limit).map(toProduct);
 }
 
 export async function getProduct(lang: Lang, slug: string): Promise<Product | null> {
-  "use cache";
-  cacheTag(CONTENT_TAG);
-  cacheLife("hours");
-  const db = createPublicClient();
-  if (!db) return null;
-  const { data, error } = await db.from("products").select(PRODUCT_COLUMNS).eq("lang", lang).eq("slug", slug).maybeSingle();
-  if (error) throw new Error(`getProduct: ${error.message}`);
-  return data ? toProduct(data) : null;
+  const p = visibleProducts(lang).find((x) => x.fm.slug === slug);
+  return p ? toProduct(p) : null;
 }
 
-/** Published products recommended for a tool (contextual, never gating the tool). */
+/** Contextual product suggestion for a tool (never gates the tool). */
 export async function getProductsForTool(lang: Lang, toolKey: string, limit = 2): Promise<Product[]> {
-  "use cache";
-  cacheTag(CONTENT_TAG);
-  cacheLife("hours");
-  const db = createPublicClient();
-  if (!db) return [];
-  const { data } = await db.from("products").select(PRODUCT_COLUMNS).eq("lang", lang).contains("related_tool_keys", [toolKey]).order("display_order").limit(limit);
-  return (data ?? []).map(toProduct);
+  return visibleProducts(lang).filter((p) => (p.fm.tools as string[]).includes(toolKey)).slice(0, limit).map(toProduct);
 }
 
-/** Published products linked to an article. */
+/** Products linked from an article's front matter or listing the article. */
 export async function getProductsForArticle(articleId: string, limit = 2): Promise<Product[]> {
-  "use cache";
-  cacheTag(CONTENT_TAG);
-  cacheLife("hours");
-  const db = createPublicClient();
-  if (!db) return [];
-  const { data } = await db.from("product_related_articles").select(`product:products(${PRODUCT_COLUMNS})`).eq("article_id", articleId).limit(limit);
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  return (data ?? []).map((r: any) => r.product).filter(Boolean).map(toProduct);
+  const [key, lang] = articleId.split(":") as [string, Lang];
+  const article = getLibrary().articles.find((a) => a.key === key && a.lang === lang);
+  const keys = new Set(article?.fm.products ?? []);
+  return visibleProducts(lang)
+    .filter((p) => keys.has(p.key) || p.fm.articles.includes(key))
+    .slice(0, limit)
+    .map(toProduct);
 }
 
 export async function getRelatedProducts(productId: string, limit = 3): Promise<Product[]> {
-  "use cache";
-  cacheTag(CONTENT_TAG);
-  cacheLife("hours");
-  const db = createPublicClient();
-  if (!db) return [];
-  const { data } = await db.from("product_related_products").select(`product:products!product_related_products_related_id_fkey(${PRODUCT_COLUMNS})`).eq("product_id", productId).limit(limit);
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  return (data ?? []).map((r: any) => r.product).filter(Boolean).map(toProduct);
+  const [key, lang] = productId.split(":") as [string, Lang];
+  const own = visibleProducts(lang).find((p) => p.key === key);
+  return (own?.fm.relatedProducts ?? [])
+    .map((k) => visibleProducts(lang).find((p) => p.key === k))
+    .filter((p): p is ProductItem => Boolean(p))
+    .slice(0, limit)
+    .map(toProduct);
 }
 
-export async function getProductTranslations(groupId: string): Promise<Array<{ lang: Lang; slug: string }>> {
-  "use cache";
-  cacheTag(CONTENT_TAG);
-  cacheLife("hours");
-  const db = createPublicClient();
-  if (!db) return [];
-  const { data } = await db.from("products").select("lang, slug").eq("translation_group_id", groupId);
-  return data ?? [];
+export async function getProductTranslations(key: string): Promise<Array<{ lang: Lang; slug: string }>> {
+  return visibleProducts().filter((p) => p.key === key).map((p) => ({ lang: p.lang, slug: p.fm.slug }));
 }
 
 export async function getSitemapProducts(): Promise<Array<{ lang: Lang; slug: string; translationGroupId: string; lastModified: string }>> {
-  "use cache";
-  cacheTag(CONTENT_TAG);
-  cacheLife("hours");
-  const db = createPublicClient();
-  if (!db) return [];
-  const { data } = await db.from("products").select("lang, slug, translation_group_id, updated_at").not("checkout_url", "is", null).limit(5000);
-  return (data ?? []).map((p) => ({ lang: p.lang, slug: p.slug, translationGroupId: p.translation_group_id, lastModified: p.updated_at }));
+  return visibleProducts()
+    .filter((p) => !p.draft && !p.fm.seo.noindex)
+    .map((p) => ({ lang: p.lang, slug: p.fm.slug, translationGroupId: p.key, lastModified: p.fm.date }));
 }
 
 export interface Author {
@@ -180,18 +136,10 @@ export interface Author {
 }
 
 export async function getAuthor(lang: Lang, slug: string): Promise<Author | null> {
-  "use cache";
-  cacheTag(CONTENT_TAG);
-  cacheLife("hours");
-  const db = createPublicClient();
-  if (!db) return null;
-  const { data } = await db.from("authors").select("slug, name, role_pt, role_en, bio_pt, bio_en, same_as").eq("slug", slug).maybeSingle();
-  if (!data) return null;
-  return {
-    slug: data.slug,
-    name: data.name,
-    role: lang === "pt" ? data.role_pt : data.role_en,
-    bio: lang === "pt" ? data.bio_pt : data.bio_en,
-    sameAs: data.same_as ?? [],
-  };
+  const a = getLibrary().authors[slug];
+  return a ? { slug, name: a.name, role: a.role[lang] ?? null, bio: a.bio[lang] ?? null, sameAs: a.sameAs } : null;
+}
+
+export function authorSlugs(): string[] {
+  return Object.keys(getLibrary().authors);
 }

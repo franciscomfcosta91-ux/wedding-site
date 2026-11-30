@@ -1,5 +1,5 @@
 import Script from "next/script";
-import { getSiteSettings } from "@/lib/settings/get";
+import { getSiteSettings } from "@/config/settings";
 import { adsAllowedOn, type AdPageType } from "@/lib/settings/schema";
 import type { Lang } from "@/i18n/config";
 

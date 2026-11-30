@@ -22,6 +22,9 @@ import { ToolsHubView } from "@/views/ToolsHubView";
 import { ShopHubView } from "@/views/ShopHubView";
 import { SearchView } from "@/views/SearchView";
 
+/** Every page is generated at build time; any other URL is a real 404. */
+export const dynamicParams = false;
+
 export async function generateStaticParams({ params }: { params: { lang: string } }) {
   return isLang(params.lang) ? allSectionSegments(params.lang).map((section) => ({ section })) : [];
 }
@@ -76,7 +79,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/[section]"
   });
 }
 
-export default async function SectionPage({ params, searchParams }: PageProps<"/[lang]/[section]">) {
+export default async function SectionPage({ params }: PageProps<"/[lang]/[section]">) {
   const { lang, match } = await resolve(params);
   const path = alternatesFor(match)[lang]!;
   // Ads only on sections with real content; never on legal, search or empty pages.
@@ -86,7 +89,7 @@ export default async function SectionPage({ params, searchParams }: PageProps<"/
   if (match.kind === "hub" && match.key === "shop" && (await getProducts(lang, 1)).length > 0) ad = { pageType: "shop", path };
   return (
     <PageShell lang={lang} alternates={alternatesFor(match)} ad={ad}>
-      <SectionBody lang={lang} match={match} searchParams={searchParams} ad={ad} />
+      <SectionBody lang={lang} match={match} ad={ad} />
     </PageShell>
   );
 }
@@ -94,13 +97,11 @@ export default async function SectionPage({ params, searchParams }: PageProps<"/
 function SectionBody({
   lang,
   match,
-  searchParams,
   ad,
 }: {
   lang: Lang;
   ad: AdContext | null;
   match: SectionMatch;
-  searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   switch (match.kind) {
     case "category":
@@ -109,7 +110,7 @@ function SectionBody({
       return match.key === "tools" ? <ToolsHubView lang={lang} /> : <ShopHubView lang={lang} />;
     case "page":
       return match.key === "search" ? (
-        <SearchView lang={lang} searchParams={searchParams} />
+        <SearchView lang={lang} />
       ) : (
         <StaticPageView lang={lang} pageKey={match.key} />
       );

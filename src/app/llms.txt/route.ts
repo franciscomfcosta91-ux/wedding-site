@@ -4,13 +4,15 @@ import { langs } from "@/i18n/config";
 import { categoryKeys, href } from "@/i18n/routes";
 import { toolList } from "@/content/tools";
 import { getLatestArticles } from "@/lib/content/articles";
-import { getSiteSettings } from "@/lib/settings/get";
+import { getSiteSettings } from "@/config/settings";
 import { absoluteUrl } from "@/lib/seo/metadata";
 
 /**
  * Optional /llms.txt (experimental convention, not a ranking factor).
  * Lists only public, published pages. Can be disabled in admin settings.
  */
+export const dynamic = "force-static";
+
 export async function GET() {
   const s = await getSiteSettings();
   if (!s.crawlers.llmsTxt) return new Response("Not found", { status: 404 });

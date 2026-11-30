@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { siteConfig } from "@/config/site";
-import { getSiteSettings } from "@/lib/settings/get";
+import { getSiteSettings } from "@/config/settings";
 import { searchCrawlers, trainingCrawlers } from "@/lib/settings/schema";
 
 /**

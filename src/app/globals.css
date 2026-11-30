@@ -179,7 +179,7 @@
     margin-top: 1.8em;
     scroll-margin-top: 6rem;
   }
-  .prose-editorial a {
+  .prose-editorial a:not(.btn) {
     color: var(--color-olive-text);
     text-decoration: underline;
   }

@@ -1,0 +1,13 @@
+# Authors. Use only real people and real experience — never invented credentials.
+# Example:
+# editor:
+#   name: Full Name
+#   role:
+#     pt: Fundador e editor
+#     en: Founder and editor
+#   bio:
+#     pt: Experiência real em espaços de casamento, catering e organização de eventos (descrever factos verificáveis).
+#     en: Real experience in wedding venues, catering and event organisation (describe verifiable facts).
+#   sameAs:
+#     - https://www.linkedin.com/in/...
+{}

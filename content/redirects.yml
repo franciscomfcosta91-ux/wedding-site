@@ -1,0 +1,5 @@
+# Permanent redirects for removed or consolidated content (internal paths only).
+# Old article slugs are handled with `redirectFrom` in the article front matter.
+# - from: /pt/caminho-antigo
+#   to: /pt/planeamento/novo-artigo
+[]

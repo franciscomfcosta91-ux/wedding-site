@@ -1,5 +1,8 @@
 import { sitemapEntries, sitemapFiles, urlsetXml, type SitemapFile } from "@/lib/seo/sitemaps";
 
+export const dynamic = "force-static";
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return sitemapFiles.map((f) => ({ file: `${f}.xml` }));
 }

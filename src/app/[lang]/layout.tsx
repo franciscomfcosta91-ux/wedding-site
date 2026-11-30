@@ -4,8 +4,10 @@ import "../globals.css";
 import { displayFont, sansFont } from "../fonts";
 import { siteConfig } from "@/config/site";
 import { isLang, langMeta, langs } from "@/i18n/config";
-import { getSiteSettings } from "@/lib/settings/get";
+import { getSiteSettings } from "@/config/settings";
 import { PUBLISHER_ID } from "@/lib/settings/schema";
+
+export const dynamicParams = false;
 
 export function generateStaticParams() {
   return langs.map((lang) => ({ lang }));

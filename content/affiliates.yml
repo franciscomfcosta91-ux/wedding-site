@@ -1,0 +1,16 @@
+# Affiliate links library. Paste the OFFICIAL link generated in each programme.
+# Use in articles as  ::affiliate{id="example-id"}  or  [text](affiliate:example-id)
+# Example:
+# guestbook-amazon-es:
+#   provider: amazon          # amazon | booking (see src/config/site.ts)
+#   url: https://www.amazon.es/dp/XXXXXXXXXX?tag=yourtag-21
+#   name:
+#     pt: Livro de honra em linho
+#     en: Linen wedding guest book
+#   note:
+#     pt: Porque o recomendamos (pesquisa ou experiência real).
+#     en: Why we recommend it (research or real experience).
+#   market: ES
+#   lastChecked: 2026-12-01
+#   active: true
+{}

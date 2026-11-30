@@ -132,3 +132,10 @@ export function wordCount(doc: RichNode): number {
 export function readingMinutes(doc: RichNode, wordsPerMinute = 220): number {
   return Math.max(1, Math.round(wordCount(doc) / wordsPerMinute));
 }
+
+/** Commercial content detection drives the automatic affiliate disclosure. */
+export function containsAffiliateContent(doc: RichNode): boolean {
+  if (doc.type === "affiliateBlock") return true;
+  if (doc.marks?.some((m) => m.type === "link" && m.attrs?.rel === "sponsored")) return true;
+  return (doc.content ?? []).some(containsAffiliateContent);
+}
