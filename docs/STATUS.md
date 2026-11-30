@@ -29,16 +29,18 @@ A public, static, bilingual (pt-PT / en) digital magazine — **Ivory Gazette**,
 
 ## Pending (priority order)
 
-1. First evaluation deployment on Vercel (owner, `docs/DEPLOYMENT.md`).
-2. Visual review of homepage and article pages once real images exist.
-3. Integrate externally researched dossiers for the 30 launch articles (2 drafts exist; images per `docs/IMAGE-MANIFEST.md`).
-4. Technical/editorial validation, then public launch (`NEXT_PUBLIC_SITE_INDEXABLE=true`).
-5. Phase 2 tools: guest list, seating planner, cake, buffet, colour palette, vows, hashtag, invitation wording, countdown.
-6. Consent-aware analytics events (outbound affiliate/product clicks, tool usage) — no personal data.
-7. Image gallery component for inspiration articles (lightweight, static).
-8. Copy-link sharing button; Pinterest "save" links using `pins` assets.
+1. Editorial review of the eight existing bilingual drafts (done externally against `docs/EDITORIAL-STYLE-GUIDE.md`; updated files are integrated as supplied — existing texts are not edited before then).
+2. Cover photography for the existing drafts (queue in `docs/PHOTOGRAPHY-ART-DIRECTION.md`), plus corrected empire silhouette and diagram images.
+3. Seven new bilingual articles (external dossiers, integrated as drafts).
+4. First evaluation deployment on Vercel (owner, `docs/DEPLOYMENT.md`).
+5. Technical/editorial validation, owner approval and real publication dates, then public launch (`NEXT_PUBLIC_SITE_INDEXABLE=true`).
+
+Deferred until after launch (not scheduled): phase 2 tools, consent-aware analytics events, image gallery component, sharing buttons / Pinterest "save" links.
 
 ## Decisions
+
+- **Design and architecture stabilised (2026-11-30).** The homepage composition and masthead of commit `37dde61` are the reference version for launch. From now on only bug fixes and real usability problems change code or layout; no new structural design changes or features.
+- **House standards:** `docs/EDITORIAL-STYLE-GUIDE.md` and `docs/PHOTOGRAPHY-ART-DIRECTION.md` (v1.0) govern all new and updated content. All content stays `status: draft` until explicit owner approval.
 
 - Kept Cormorant Garamond + Inter (already optimised and self-hosted) instead of adding Bodoni/Playfair; wordmark in spaced capitals to avoid resembling other magazines' logos.
 - PT label "Histórias Reais" (URL `/pt/historias-reais`) to avoid ambiguity with "realeza".
