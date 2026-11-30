@@ -8,7 +8,7 @@ import { CONTENT_TAG } from "@/lib/content/articles";
 import { slugSchema } from "@/lib/admin/article-schema";
 import { richDocSchema } from "@/lib/content/rich-text";
 import { validateCheckoutUrl } from "@/lib/checkout";
-import { productCategories } from "@/lib/content/catalog";
+import { productCategories } from "@/lib/content/product-categories";
 import { toolKeys } from "@/i18n/routes";
 
 const lines = z.array(z.string().trim().min(1).max(300)).max(30);

@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Plus, Trash2 } from "lucide-react";
 import type { RichNode } from "@/lib/content/rich-text";
-import { productCategories } from "@/lib/content/catalog";
+import { productCategories } from "@/lib/content/product-categories";
 import { toolKeys } from "@/i18n/routes";
 import { getDictionary } from "@/i18n";
 import { createProductTranslation, saveProduct } from "@/app/admin/(panel)/products/actions";
