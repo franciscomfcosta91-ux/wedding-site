@@ -35,6 +35,8 @@ export interface Source {
   url?: string;
   publisher?: string;
   accessedAt?: string;
+  publishedAt?: string;
+  notes?: string;
 }
 
 export interface Faq {
@@ -59,6 +61,7 @@ export interface ArticleDetail extends ArticleSummary {
   faqs: Faq[];
   relatedToolKeys: string[];
   lastReviewedAt: string | null;
+  adsDisabled: boolean;
 }
 
 type MediaRow = {
@@ -162,7 +165,7 @@ export async function getArticle(lang: Lang, slug: string): Promise<ArticleDetai
   const { data: row, error } = await db
     .from("articles")
     .select(
-      `${SUMMARY_COLUMNS}, translation_group_id, subtitle, content, seo_title, meta_description, og_title, og_description, canonical_url, noindex, has_affiliate_links, sources, faqs, related_tool_keys, last_reviewed_at,
+      `${SUMMARY_COLUMNS}, translation_group_id, subtitle, content, seo_title, meta_description, og_title, og_description, canonical_url, noindex, has_affiliate_links, sources, faqs, related_tool_keys, last_reviewed_at, ads_disabled,
        og_image:media!articles_og_image_id_fkey(storage_path, width, height, alt_pt, alt_en, caption_pt, caption_en, credit),
        author:authors(slug, name, role_pt, role_en)`,
     )
@@ -193,6 +196,7 @@ export async function getArticle(lang: Lang, slug: string): Promise<ArticleDetai
     faqs: Array.isArray(r.faqs) ? r.faqs : [],
     relatedToolKeys: r.related_tool_keys ?? [],
     lastReviewedAt: r.last_reviewed_at,
+    adsDisabled: r.ads_disabled,
   };
 }
 

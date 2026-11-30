@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { FileText, Gauge, Image as ImageIcon, Link2, LogOut, ShoppingBag, ExternalLink } from "lucide-react";
+import { FileText, Gauge, Image as ImageIcon, Link2, LogOut, ShoppingBag, ExternalLink, Settings, BadgeEuro, Search, Repeat, ListTodo, Download, Wallet } from "lucide-react";
 import { signOut } from "@/app/admin/actions-auth";
 
 const items = [
@@ -11,6 +11,13 @@ const items = [
   { href: "/admin/media", label: "Imagens", icon: ImageIcon },
   { href: "/admin/affiliates", label: "Links de afiliados", icon: Link2 },
   { href: "/admin/products", label: "Produtos digitais", icon: ShoppingBag },
+  { href: "/admin/backlog", label: "Backlog editorial", icon: ListTodo },
+  { href: "/admin/seo", label: "Saúde SEO", icon: Search },
+  { href: "/admin/redirects", label: "Redirecionamentos", icon: Repeat },
+  { href: "/admin/monetization", label: "Prontidão AdSense", icon: BadgeEuro },
+  { href: "/admin/finance", label: "Receitas e custos", icon: Wallet },
+  { href: "/admin/export", label: "Exportar conteúdo", icon: Download },
+  { href: "/admin/settings", label: "Definições", icon: Settings },
 ];
 
 export function AdminNav() {

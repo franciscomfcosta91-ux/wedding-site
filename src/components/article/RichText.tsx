@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { ReactNode } from "react";
+import { Fragment, type ReactNode } from "react";
 import { ExternalLink, Info } from "lucide-react";
 import { getAffiliateProvider } from "@/config/site";
 import type { Lang } from "@/i18n/config";
@@ -189,7 +189,29 @@ function renderNode(node: RichNode, ctx: Ctx, key: number): ReactNode {
   }
 }
 
-export function RichText({ doc, lang }: { doc: RichNode; lang: Lang }) {
+const COMMERCIAL = new Set(["affiliateBlock", "productBlock"]);
+
+/**
+ * Optional ad insertion points: before the first H2 (after the introduction)
+ * and before the third H2 (between sections). Never directly next to an
+ * affiliate or product block.
+ */
+export function RichText({ doc, lang, ads }: { doc: RichNode; lang: Lang; ads?: { afterIntro?: ReactNode; betweenSections?: ReactNode } }) {
   const ctx: Ctx = { lang, ids: headingIds(doc) };
-  return <div className="prose-editorial">{children(doc, ctx)}</div>;
+  const nodes = doc.content ?? [];
+  const h2 = nodes.map((n, i) => (n.type === "heading" && Number(n.attrs?.level) === 2 ? i : -1)).filter((i) => i > 0);
+  const safe = (i: number) => !COMMERCIAL.has(nodes[i - 1]?.type ?? "") && !COMMERCIAL.has(nodes[i]?.type ?? "");
+  const slots = new Map<number, ReactNode>();
+  if (ads?.afterIntro && h2[0] !== undefined && safe(h2[0])) slots.set(h2[0], ads.afterIntro);
+  if (ads?.betweenSections && h2[2] !== undefined && safe(h2[2])) slots.set(h2[2], ads.betweenSections);
+  return (
+    <div className="prose-editorial">
+      {nodes.map((n, i) => (
+        <Fragment key={i}>
+          {slots.get(i)}
+          {renderNode(n, ctx, i)}
+        </Fragment>
+      ))}
+    </div>
+  );
 }

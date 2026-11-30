@@ -22,6 +22,9 @@ const optionalText = (max: number) =>
 
 export const sourceSchema = z.object({
   title: z.string().trim().min(1).max(300),
+  publishedAt: z.string().trim().max(20).optional(),
+  accessedAt: z.string().trim().max(20).optional(),
+  notes: z.string().trim().max(500).optional(),
   url: z
     .string()
     .trim()
@@ -57,6 +60,7 @@ export const articleInputSchema = z.object({
   canonicalUrl: optionalText(500).refine((u) => u === null || /^https:\/\//.test(u), "Canonical deve ser https://"),
   noindex: z.boolean(),
   isFeatured: z.boolean(),
+  adsDisabled: z.boolean(),
   needsReview: z.boolean(),
   sources: z.array(sourceSchema).max(50),
   faqs: z.array(faqSchema).max(30),
@@ -107,6 +111,7 @@ export function toArticleRow(input: ArticleInput) {
     canonical_url: input.canonicalUrl,
     noindex: input.noindex,
     is_featured: input.isFeatured,
+    ads_disabled: input.adsDisabled,
     needs_review: input.needsReview,
     sources: input.sources,
     faqs: input.faqs,

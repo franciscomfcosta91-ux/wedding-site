@@ -4,8 +4,13 @@ import { getDictionary } from "@/i18n";
 import { href, type PageKey } from "@/i18n/routes";
 import { staticPages } from "@/content/pages";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
+import { getSiteSettings } from "@/lib/settings/get";
 
-export function StaticPageView({ lang, pageKey }: { lang: Lang; pageKey: Exclude<PageKey, "search"> }) {
+const IDENTITY_PAGES = new Set(["about", "contact", "privacy", "terms", "digitalProductsInfo", "cookies"]);
+
+export async function StaticPageView({ lang, pageKey }: { lang: Lang; pageKey: Exclude<PageKey, "search"> }) {
+  const { legal } = await getSiteSettings();
+  const email = legal.email || siteConfig.contactEmail;
   const t = getDictionary(lang);
   const page = staticPages[pageKey];
   const copy = page.copy[lang];
@@ -24,10 +29,21 @@ export function StaticPageView({ lang, pageKey }: { lang: Lang; pageKey: Exclude
             {s.paragraphs.map((p, j) => <p key={j}>{p}</p>)}
           </section>
         ))}
+        {IDENTITY_PAGES.has(pageKey) && (legal.operatorName || legal.legalName) && (
+          <section>
+            <h2>{lang === "pt" ? "Identificação" : "Who we are"}</h2>
+            <p>
+              {legal.operatorName}
+              {legal.legalName && <><br />{legal.legalName}</>}
+              {legal.taxId && <><br />{lang === "pt" ? "NIF" : "Tax ID"}: {legal.taxId}</>}
+              {legal.address && <><br />{legal.address}</>}
+            </p>
+          </section>
+        )}
         {pageKey === "contact" && (
           <p>
-            {siteConfig.contactEmail ? (
-              <a href={`mailto:${siteConfig.contactEmail}`}>{siteConfig.contactEmail}</a>
+            {email ? (
+              <a href={`mailto:${email}`}>{email}</a>
             ) : (
               <span className="text-muted">{lang === "pt" ? "[Email de contacto por configurar]" : "[Contact email not configured]"}</span>
             )}

@@ -53,6 +53,7 @@ export async function loadEditorData(db: Db, id: string): Promise<EditorData> {
       canonicalUrl: row.canonical_url,
       noindex: row.noindex,
       isFeatured: row.is_featured,
+      adsDisabled: row.ads_disabled,
       needsReview: row.needs_review,
       sources: row.sources ?? [],
       faqs: row.faqs ?? [],
@@ -127,5 +128,6 @@ export async function previewDetail(db: Db, id: string): Promise<ArticleDetail> 
     faqs: row.faqs ?? [],
     relatedToolKeys: row.related_tool_keys ?? [],
     lastReviewedAt: row.last_reviewed_at,
+    adsDisabled: true,
   };
 }

@@ -51,6 +51,7 @@ export const en: Dictionary = {
     terms: "Terms of use",
     digitalProductsInfo: "Digital products information",
     toolMethodology: "Tool methodology",
+    corrections: "Corrections policy",
     search: "Search",
   },
   home: {
@@ -143,6 +144,7 @@ export const en: Dictionary = {
     sections: "Sections",
     disclaimer:
       "Some links are affiliate links or advertising, always labelled. Tools provide estimates and are not a substitute for professional advice.",
+    privacySettings: "Privacy settings",
     rights: "All rights reserved.",
   },
   notFound: {

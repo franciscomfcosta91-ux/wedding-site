@@ -81,7 +81,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
   const featuredTools = toolList().filter((tool) => tool.phase === 1);
 
   return (
-    <PageShell lang={lang} alternates={alternates}>
+    <PageShell lang={lang} alternates={alternates} ad={featured || latest.length > 0 ? { pageType: "home", path: `/${lang}` } : null}>
       <JsonLd
         data={{
           "@context": "https://schema.org",

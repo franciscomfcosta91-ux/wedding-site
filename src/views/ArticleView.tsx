@@ -12,8 +12,10 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { getRelatedArticles, type ArticleDetail } from "@/lib/content/articles";
 import { extractToc } from "@/lib/content/rich-text";
 import { absoluteUrl } from "@/lib/seo/metadata";
+import { AdSlot } from "@/components/ads/AdSlot";
+import type { AdContext } from "@/components/ads/ThirdPartyScripts";
 
-export async function ArticleView({ lang, article }: { lang: Lang; article: ArticleDetail }) {
+export async function ArticleView({ lang, article, ad = null }: { lang: Lang; article: ArticleDetail; ad?: AdContext | null }) {
   const t = getDictionary(lang);
   const url = href(lang, { kind: "article", category: article.category, slug: article.slug });
   const toc = extractToc(article.content);
@@ -104,6 +106,7 @@ export async function ArticleView({ lang, article }: { lang: Lang; article: Arti
               </ol>
             </nav>
           )}
+          <AdSlot placement="sidebar" ad={ad} lang={lang} className="mt-10 hidden lg:block" />
         </aside>
 
         <div className="min-w-0">
@@ -113,7 +116,14 @@ export async function ArticleView({ lang, article }: { lang: Lang; article: Arti
               <Link className="link" href={href(lang, { kind: "page", key: "affiliateDisclosure" })}>{t.article.affiliatePolicyLink}</Link>
             </p>
           )}
-          <RichText doc={article.content} lang={lang} />
+          <RichText
+            doc={article.content}
+            lang={lang}
+            ads={{
+              afterIntro: <AdSlot placement="afterIntro" ad={ad} lang={lang} />,
+              betweenSections: <AdSlot placement="betweenSections" ad={ad} lang={lang} />,
+            }}
+          />
 
           {article.faqs.length > 0 && (
             <section className="mt-14">
@@ -137,11 +147,16 @@ export async function ArticleView({ lang, article }: { lang: Lang; article: Arti
                   <li key={i}>
                     {s.url && /^https?:\/\//.test(s.url) ? <a className="link" href={s.url} rel="noopener" target="_blank">{s.title}</a> : s.title}
                     {s.publisher && <>, {s.publisher}</>}
+                    {s.publishedAt && <>, {formatDate(lang, s.publishedAt)}</>}
+                    {s.accessedAt && <> ({lang === "pt" ? "consultado em" : "accessed"} {formatDate(lang, s.accessedAt)})</>}
+                    {s.notes && <span className="block text-xs">{s.notes}</span>}
                   </li>
                 ))}
               </ol>
             </section>
           )}
+
+          <AdSlot placement="endOfArticle" ad={ad} lang={lang} />
 
           {relatedTools.length > 0 && (
             <section className="mt-14">
@@ -162,6 +177,7 @@ export async function ArticleView({ lang, article }: { lang: Lang; article: Arti
           <div className="mt-8 grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
             {related.map((a) => <ArticleCard key={a.id} lang={lang} article={a} />)}
           </div>
+          <AdSlot placement="betweenRelated" ad={ad} lang={lang} />
         </section>
       )}
     </article>

@@ -3,8 +3,9 @@ import { siteConfig } from "@/config/site";
 import type { Lang } from "@/i18n/config";
 import { getDictionary } from "@/i18n";
 import { categoryKeys, href, type PageKey } from "@/i18n/routes";
+import { PrivacySettingsButton } from "./PrivacySettingsButton";
 
-const aboutPages: PageKey[] = ["about", "contact", "editorialPolicy", "howWeReview", "toolMethodology"];
+const aboutPages: PageKey[] = ["about", "contact", "editorialPolicy", "corrections", "howWeReview", "toolMethodology"];
 const policyPages: PageKey[] = [
   "affiliateDisclosure",
   "advertisingDisclosure",
@@ -60,6 +61,7 @@ export function SiteFooter({ lang }: { lang: Lang }) {
               {policyPages.map((k) => (
                 <li key={k}><Link className="hover:text-olive-text" href={href(lang, { kind: "page", key: k })}>{t.pages[k]}</Link></li>
               ))}
+              <li><PrivacySettingsButton label={t.footer.privacySettings} fallbackHref={href(lang, { kind: "page", key: "cookies" })} /></li>
             </ul>
           </div>
         </nav>

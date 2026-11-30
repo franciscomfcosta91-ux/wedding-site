@@ -193,10 +193,13 @@ export function ArticleEditor({ data }: { data: EditorData }) {
           <p className="text-xs text-muted">Apenas fontes reais e verificadas. Nunca inventar citações.</p>
           <ul className="mt-3 space-y-3">
             {a.sources.map((s, i) => (
-              <li key={i} className="grid gap-2 md:grid-cols-[2fr_2fr_1fr_auto]">
+              <li key={i} className="grid gap-2 border-b border-border pb-3 md:grid-cols-[2fr_2fr_1fr_auto]">
                 <input aria-label={`Título da fonte ${i + 1}`} placeholder="Título" className="field-input" value={s.title} onChange={(e) => update("sources", a.sources.map((x, j) => (j === i ? { ...x, title: e.target.value } : x)))} />
                 <input aria-label={`URL da fonte ${i + 1}`} placeholder="https://" className="field-input" value={s.url ?? ""} onChange={(e) => update("sources", a.sources.map((x, j) => (j === i ? { ...x, url: e.target.value } : x)))} />
                 <input aria-label={`Entidade da fonte ${i + 1}`} placeholder="Entidade" className="field-input" value={s.publisher ?? ""} onChange={(e) => update("sources", a.sources.map((x, j) => (j === i ? { ...x, publisher: e.target.value } : x)))} />
+                <input aria-label={`Data de publicação da fonte ${i + 1}`} type="date" className="field-input" value={s.publishedAt ?? ""} onChange={(e) => update("sources", a.sources.map((x, j) => (j === i ? { ...x, publishedAt: e.target.value } : x)))} />
+                <input aria-label={`Data de consulta da fonte ${i + 1}`} type="date" className="field-input" value={s.accessedAt ?? ""} onChange={(e) => update("sources", a.sources.map((x, j) => (j === i ? { ...x, accessedAt: e.target.value } : x)))} />
+                <input aria-label={`Nota editorial da fonte ${i + 1}`} placeholder="Nota (opcional)" className="field-input md:col-span-2" value={s.notes ?? ""} onChange={(e) => update("sources", a.sources.map((x, j) => (j === i ? { ...x, notes: e.target.value } : x)))} />
                 <button type="button" aria-label={`Remover fonte ${i + 1}`} className="p-2 text-muted" onClick={() => update("sources", a.sources.filter((_, j) => j !== i))}><Trash2 className="size-4" /></button>
               </li>
             ))}
@@ -327,6 +330,7 @@ export function ArticleEditor({ data }: { data: EditorData }) {
             })()}
           </div>
           <label className="flex items-center gap-2"><input type="checkbox" checked={a.isFeatured} onChange={(e) => update("isFeatured", e.target.checked)} /> Artigo em destaque</label>
+          <label className="flex items-center gap-2"><input type="checkbox" checked={a.adsDisabled} onChange={(e) => update("adsDisabled", e.target.checked)} /> Sem publicidade neste artigo</label>
           <label className="flex items-center gap-2"><input type="checkbox" checked={a.needsReview} onChange={(e) => update("needsReview", e.target.checked)} /> Precisa de revisão</label>
           <p className="text-xs text-muted">Última revisão editorial: {formatDateTime(data.article.lastReviewedAt)}</p>
           <button type="button" className="text-sm underline" onClick={() => startTransition(async () => {

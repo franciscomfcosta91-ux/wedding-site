@@ -101,3 +101,39 @@ test.describe("admin access", () => {
     expect(await (await request.get("/robots.txt")).text()).toContain("Disallow: /admin");
   });
 });
+
+test.describe("monetisation and crawler files", () => {
+  test("no ad or analytics scripts load without configuration", async ({ page }) => {
+    const external: string[] = [];
+    page.on("request", (r) => {
+      if (/googlesyndication|googletagmanager|doubleclick|google-analytics/.test(r.url())) external.push(r.url());
+    });
+    await page.goto("/pt/ferramentas/calculadora-orcamento-casamento");
+    await page.waitForLoadState("networkidle");
+    expect(external).toEqual([]);
+    await expect(page.locator("ins.adsbygoogle")).toHaveCount(0);
+  });
+
+  test("ads.txt is not published without a real publisher ID", async ({ request }) => {
+    expect((await request.get("/ads.txt")).status()).toBe(404);
+  });
+
+  test("robots.txt separates search and training crawlers", async ({ request }) => {
+    const robots = await (await request.get("/robots.txt")).text();
+    expect(robots).toMatch(/User-Agent: OAI-SearchBot\nAllow: \//);
+    expect(robots).toMatch(/User-Agent: GPTBot\nDisallow: \//);
+    expect(robots).toContain("Sitemap:");
+  });
+
+  test("llms.txt lists public tools and policies", async ({ request }) => {
+    const res = await request.get("/llms.txt");
+    expect(res.status()).toBe(200);
+    expect(await res.text()).toContain("/en/tools/wedding-budget-calculator");
+  });
+
+  test("footer links to the corrections policy and privacy settings", async ({ page }) => {
+    await page.goto("/pt");
+    await expect(page.getByRole("link", { name: "Política de correções" })).toHaveAttribute("href", "/pt/politica-de-correcoes");
+    await expect(page.getByRole("button", { name: "Preferências de privacidade" })).toBeVisible();
+  });
+});

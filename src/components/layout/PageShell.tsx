@@ -4,12 +4,24 @@ import { getDictionary } from "@/i18n";
 import type { Alternates } from "@/lib/seo/metadata";
 import { SiteFooter } from "./SiteFooter";
 import { SiteHeader } from "./SiteHeader";
+import { ThirdPartyScripts, type AdContext } from "@/components/ads/ThirdPartyScripts";
 
 /**
  * Page chrome. Each page passes its own published translations so the
  * language switcher links to the equivalent page, not just the homepage.
  */
-export function PageShell({ lang, alternates, children }: { lang: Lang; alternates: Alternates; children: ReactNode }) {
+export function PageShell({
+  lang,
+  alternates,
+  children,
+  ad = null,
+}: {
+  lang: Lang;
+  alternates: Alternates;
+  children: ReactNode;
+  /** Advertising context; `null` (default) means no ads on this page. */
+  ad?: AdContext | null;
+}) {
   const t = getDictionary(lang);
   return (
     <>
@@ -21,6 +33,7 @@ export function PageShell({ lang, alternates, children }: { lang: Lang; alternat
         {children}
       </main>
       <SiteFooter lang={lang} />
+      <ThirdPartyScripts ad={ad} lang={lang} />
     </>
   );
 }

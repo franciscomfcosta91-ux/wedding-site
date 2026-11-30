@@ -169,6 +169,23 @@ export const staticPages: Record<Exclude<PageKey, "search">, StaticPage> = {
       en: { description: "How buying and receiving digital products works.", sections: [{ paragraphs: ["Digital products are sold through an external payment platform, which processes payment, invoicing and file delivery.", `Refund policy and information on cancellation rights for digital content: ${OWNER.en}`] }] },
     },
   },
+  corrections: {
+    requiresOwnerReview: true,
+    copy: {
+      pt: {
+        description: "Como corrigimos erros e assinalamos atualizações relevantes.",
+        sections: [
+          { paragraphs: ["Se encontrar um erro factual, um preço desatualizado ou uma informação legal incorreta, contacte-nos indicando o endereço do artigo.", "Corrigimos os erros confirmados assim que possível. Quando a correção altera o sentido do conteúdo, atualizamos a data de “Atualizado” e, quando relevante, descrevemos a correção no próprio artigo.", "Não removemos correções de forma silenciosa nem alteramos datas sem uma atualização real do conteúdo."] },
+        ],
+      },
+      en: {
+        description: "How we correct errors and flag meaningful updates.",
+        sections: [
+          { paragraphs: ["If you spot a factual error, an outdated price or incorrect legal information, contact us with the article's address.", "We correct confirmed errors as soon as possible. When a correction changes the meaning of the content, we update the “Updated” date and, where relevant, describe the correction in the article.", "We never silently remove corrections or change dates without a genuine content update."] },
+        ],
+      },
+    },
+  },
   toolMethodology: {
     requiresOwnerReview: false,
     copy: {

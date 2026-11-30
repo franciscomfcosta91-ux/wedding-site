@@ -53,6 +53,7 @@ export const pt = {
     terms: "Termos de utilização",
     digitalProductsInfo: "Informação sobre produtos digitais",
     toolMethodology: "Metodologia das ferramentas",
+    corrections: "Política de correções",
     search: "Pesquisa",
   },
   home: {
@@ -145,6 +146,7 @@ export const pt = {
     sections: "Secções",
     disclaimer:
       "Algumas ligações são de afiliados ou publicidade, sempre identificadas. As ferramentas fornecem estimativas e não substituem aconselhamento profissional.",
+    privacySettings: "Preferências de privacidade",
     rights: "Todos os direitos reservados.",
   },
   notFound: {

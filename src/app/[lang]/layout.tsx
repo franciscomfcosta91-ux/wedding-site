@@ -4,6 +4,8 @@ import "../globals.css";
 import { displayFont, sansFont } from "../fonts";
 import { siteConfig } from "@/config/site";
 import { isLang, langMeta, langs } from "@/i18n/config";
+import { getSiteSettings } from "@/lib/settings/get";
+import { PUBLISHER_ID } from "@/lib/settings/schema";
 
 export function generateStaticParams() {
   return langs.map((lang) => ({ lang }));
@@ -16,6 +18,11 @@ export const viewport: Viewport = {
 export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Promise<Metadata> {
   const { lang } = await params;
   if (!isLang(lang)) return {};
+  const settings = await getSiteSettings();
+  const other: Record<string, string> = {};
+  if (settings.verification.bing) other["msvalidate.01"] = settings.verification.bing;
+  if (settings.verification.pinterest) other["p:domain_verify"] = settings.verification.pinterest;
+  if (PUBLISHER_ID.test(settings.ads.publisherId)) other["google-adsense-account"] = `ca-${settings.ads.publisherId}`;
   return {
     metadataBase: new URL(siteConfig.siteUrl),
     title: { default: siteConfig.brandName, template: `%s · ${siteConfig.brandName}` },
@@ -23,8 +30,8 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
     applicationName: siteConfig.brandName,
     icons: { icon: siteConfig.favicon },
     verification: {
-      google: siteConfig.verification.google,
-      other: siteConfig.verification.bing ? { "msvalidate.01": siteConfig.verification.bing } : undefined,
+      google: settings.verification.google || undefined,
+      other: Object.keys(other).length ? other : undefined,
     },
     formatDetection: { telephone: false },
   };

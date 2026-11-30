@@ -42,6 +42,7 @@ export const pageKeys = [
   "terms",
   "digitalProductsInfo",
   "toolMethodology",
+  "corrections",
   "search",
 ] as const;
 export type PageKey = (typeof pageKeys)[number];
@@ -58,6 +59,7 @@ export const pageSlugs: Record<PageKey, SlugMap> = {
   terms: { pt: "termos-de-utilizacao", en: "terms-of-use" },
   digitalProductsInfo: { pt: "informacao-produtos-digitais", en: "digital-products-information" },
   toolMethodology: { pt: "metodologia-das-ferramentas", en: "tool-methodology" },
+  corrections: { pt: "politica-de-correcoes", en: "corrections-policy" },
   search: { pt: "pesquisa", en: "search" },
 };
 

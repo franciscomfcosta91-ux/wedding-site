@@ -14,6 +14,8 @@ import { staticPages } from "@/content/pages";
 import { PageShell } from "@/components/layout/PageShell";
 import { buildMetadata, type Alternates } from "@/lib/seo/metadata";
 import { getCategoryPage } from "@/lib/content/articles";
+import { getProducts } from "@/lib/content/catalog";
+import type { AdContext } from "@/components/ads/ThirdPartyScripts";
 import { CategoryView } from "@/views/CategoryView";
 import { StaticPageView } from "@/views/StaticPageView";
 import { ToolsHubView } from "@/views/ToolsHubView";
@@ -76,9 +78,15 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/[section]"
 
 export default async function SectionPage({ params, searchParams }: PageProps<"/[lang]/[section]">) {
   const { lang, match } = await resolve(params);
+  const path = alternatesFor(match)[lang]!;
+  // Ads only on sections with real content; never on legal, search or empty pages.
+  let ad: AdContext | null = null;
+  if (match.kind === "category" && (await getCategoryPage(lang, match.key, 1)).total > 0) ad = { pageType: "category", path };
+  if (match.kind === "hub" && match.key === "tools") ad = { pageType: "toolsHub", path };
+  if (match.kind === "hub" && match.key === "shop" && (await getProducts(lang, 1)).length > 0) ad = { pageType: "shop", path };
   return (
-    <PageShell lang={lang} alternates={alternatesFor(match)}>
-      <SectionBody lang={lang} match={match} searchParams={searchParams} />
+    <PageShell lang={lang} alternates={alternatesFor(match)} ad={ad}>
+      <SectionBody lang={lang} match={match} searchParams={searchParams} ad={ad} />
     </PageShell>
   );
 }
@@ -87,14 +95,16 @@ function SectionBody({
   lang,
   match,
   searchParams,
+  ad,
 }: {
   lang: Lang;
+  ad: AdContext | null;
   match: SectionMatch;
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   switch (match.kind) {
     case "category":
-      return <CategoryView lang={lang} category={match.key} page={1} />;
+      return <CategoryView lang={lang} category={match.key} page={1} ad={ad} />;
     case "hub":
       return match.key === "tools" ? <ToolsHubView lang={lang} /> : <ShopHubView lang={lang} />;
     case "page":

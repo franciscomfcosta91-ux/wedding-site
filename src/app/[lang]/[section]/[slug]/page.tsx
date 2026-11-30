@@ -29,6 +29,7 @@ import { CategoryView, categoryPagePath } from "@/views/CategoryView";
 import { ToolView } from "@/views/ToolView";
 import { ProductView } from "@/views/ProductView";
 import { AuthorView } from "@/views/AuthorView";
+import type { AdContext } from "@/components/ads/ThirdPartyScripts";
 
 /**
  * Prerender every tool and every published article known at build time.
@@ -192,13 +193,31 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/[section]/
   }
 }
 
+function adContext(r: Resolved): AdContext | null {
+  const path = r.kind === "categoryPage" ? categoryPagePath(r.lang, r.category, r.page) : shellAlternates(r)[r.lang];
+  if (!path) return null;
+  switch (r.kind) {
+    case "tool":
+      return { pageType: "tool", path, toolKey: r.key };
+    case "article":
+      return r.article.noindex ? null : { pageType: "article", path, articleAdsDisabled: r.article.adsDisabled };
+    case "categoryPage":
+      return { pageType: "category", path };
+    case "product":
+      return { pageType: "product", path };
+    default:
+      return null;
+  }
+}
+
 export default async function DetailPage({ params }: PageProps<"/[lang]/[section]/[slug]">) {
   const r = await resolve(params);
+  const ad = adContext(r);
   return (
-    <PageShell lang={r.lang} alternates={shellAlternates(r)}>
-      {r.kind === "tool" && <ToolView lang={r.lang} toolKey={r.key} />}
-      {r.kind === "article" && <ArticleView lang={r.lang} article={r.article} />}
-      {r.kind === "categoryPage" && <CategoryView lang={r.lang} category={r.category} page={r.page} />}
+    <PageShell lang={r.lang} alternates={shellAlternates(r)} ad={ad}>
+      {r.kind === "tool" && <ToolView lang={r.lang} toolKey={r.key} ad={ad} />}
+      {r.kind === "article" && <ArticleView lang={r.lang} article={r.article} ad={ad} />}
+      {r.kind === "categoryPage" && <CategoryView lang={r.lang} category={r.category} page={r.page} ad={ad} />}
       {r.kind === "product" && <ProductView lang={r.lang} product={r.product} />}
       {r.kind === "author" && <AuthorView lang={r.lang} author={r.author} />}
     </PageShell>
