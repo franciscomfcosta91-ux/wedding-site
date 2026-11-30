@@ -11,7 +11,7 @@ tags:
 - moda de convidados
 - dress code
 - roupa de cerimónia
-market: Portugal / Western wedding conventions
+market: Portugal / convenções de casamento ocidentais
 author: redacao
 homepage: secondary
 seo:
@@ -22,17 +22,17 @@ sources:
   url: https://emilypost.com/advice/wedding-guest-attire
   publisher: Emily Post Institute
   accessedAt: '2026-11-30'
-  notes: Traditional dress-code conventions and daytime/evening distinctions.
+  notes: Convenções tradicionais de código de vestuário e distinções entre cerimónias de dia e de noite.
 - title: Can You Wear White to a Wedding? Practical Advice to Follow
   url: https://www.theknot.com/content/wearing-white-to-wedding
   publisher: The Knot
   accessedAt: '2026-11-30'
-  notes: Couple-specific colour guidance and invitation context.
+  notes: Indicações de cor definidas pelos noivos e contexto do convite.
 - title: The Ultimate Guide to Wedding Guest Dress Codes
   url: https://www.cntraveler.com/story/guide-to-wedding-guest-dress-codes
   publisher: Condé Nast Traveler
   accessedAt: '2026-11-30'
-  notes: Modern dress-code interpretation and colour etiquette.
+  notes: Interpretação atual dos códigos de vestuário e etiqueta das cores.
 verificationNotes: Dossier prepared 2026-11-30. Publication date is provisional; replace with actual approved date. Sources consulted for etiquette conventions; outfit formulas are editorial suggestions. Hero and pin pending; do not activate image fields until files and rights exist. No affiliate IDs supplied.
 faqs:
 - question: Posso vestir preto num casamento?
@@ -77,7 +77,7 @@ Preto, vermelho e cores intensas não são universalmente proibidos. O contexto 
 
 ## Quatro fórmulas de estilo que pode adaptar
 
-- **Cerimónia de dia:** vestido midi azul-petróleo, sapatos nude e brincos simples; ou fato azul médio, camisa clara e gravata discreta.
+- **Cerimónia de dia:** vestido midi azul-petróleo, sapatos em tons neutros e brincos simples; ou fato azul médio, camisa clara e gravata discreta.
 - **Jantar formal:** vestido comprido em verde profundo, carteira pequena e acessórios metálicos; ou fato escuro com camisa branca e sapatos de pele.
 - **Jardim de verão:** vestido estampado com fundo colorido e sandálias estáveis; ou fato leve em azul ou areia, se o convite permitir.
 - **Casamento de inverno:** vestido midi em crepe com casaco estruturado; ou fato de lã com sobretudo elegante.
