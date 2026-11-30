@@ -72,7 +72,7 @@ function renderNode(node: RichNode, ctx: Ctx, key: number): ReactNode {
       return <hr key={key} className="border-border" />;
     case "table":
       return (
-        <div key={key} className="overflow-x-auto">
+        <div key={key} className="overflow-x-auto" tabIndex={0} role="region" aria-label={ctx.lang === "pt" ? "Tabela (deslize para ver mais)" : "Table (scroll to see more)"}>
           <table>
             <tbody>{children(node, ctx)}</tbody>
           </table>

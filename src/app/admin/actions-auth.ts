@@ -4,6 +4,8 @@ import { redirect } from "next/navigation";
 import { z } from "zod";
 import { createSessionClient } from "@/lib/supabase/server";
 import { isSupabaseConfigured } from "@/lib/supabase/public";
+import { headers } from "next/headers";
+import { rateLimit } from "@/lib/security/rate-limit";
 
 const credentials = z.object({
   email: z.email().max(320),
@@ -14,6 +16,13 @@ export type LoginState = { error?: string };
 
 export async function signIn(_prev: LoginState, form: FormData): Promise<LoginState> {
   if (!isSupabaseConfigured()) return { error: "O Supabase não está configurado." };
+  const h = await headers();
+  const ip = h.get("x-forwarded-for")?.split(",")[0]?.trim() || h.get("x-real-ip") || "unknown";
+  const email = String(form.get("email") ?? "").toLowerCase().slice(0, 320);
+  // 10 attempts per 15 minutes per IP and per account.
+  if (!rateLimit(`login:ip:${ip}`, 10, 15 * 60_000).ok || !rateLimit(`login:email:${email}`, 10, 15 * 60_000).ok) {
+    return { error: "Demasiadas tentativas. Tente novamente dentro de alguns minutos." };
+  }
   const parsed = credentials.safeParse({ email: form.get("email"), password: form.get("password") });
   if (!parsed.success) return { error: "Email ou palavra-passe inválidos." };
   const supabase = await createSessionClient();

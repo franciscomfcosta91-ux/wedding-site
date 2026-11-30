@@ -104,7 +104,7 @@ export default function DrinksCalculator({ lang }: { lang: Lang }) {
       {r && (
         <section aria-labelledby="drinks-results" className="space-y-6">
           <h2 id="drinks-results" className="text-display-md">{L.drinks.results}</h2>
-          <div className="overflow-x-auto border border-border bg-white">
+          <div className="overflow-x-auto border border-border bg-white" tabIndex={0} role="region" aria-label={L.drinks.results}>
             <table className="w-full min-w-[36rem] text-sm" aria-live="polite">
               <thead className="text-left">
                 <tr className="border-b border-border">

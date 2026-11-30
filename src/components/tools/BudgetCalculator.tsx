@@ -105,7 +105,7 @@ export default function BudgetCalculator({ lang }: { lang: Lang }) {
             </div>
           </div>
 
-          <div className="overflow-x-auto border border-border bg-white">
+          <div className="overflow-x-auto border border-border bg-white" tabIndex={0} role="region" aria-label={L.budget.allocation}>
             <table className="w-full min-w-[40rem] text-sm">
               <caption className="sr-only">{L.budget.allocation}</caption>
               <thead className="text-left">
