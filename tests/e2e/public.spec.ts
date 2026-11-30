@@ -137,3 +137,22 @@ test.describe("monetisation and crawler files", () => {
     await expect(page.getByRole("button", { name: "Preferências de privacidade" })).toBeVisible();
   });
 });
+
+test.describe("sitemaps and protected exports", () => {
+  test("sitemap index lists per-type sitemaps with reciprocal hreflang", async ({ request }) => {
+    const index = await (await request.get("/sitemap.xml")).text();
+    for (const f of ["pages", "tools", "categories", "articles", "products"]) expect(index).toContain(`/sitemaps/${f}.xml`);
+    const tools = await (await request.get("/sitemaps/tools.xml")).text();
+    expect(tools).toContain("/en/tools/wedding-budget-calculator");
+    expect(tools).toContain('hreflang="pt-PT" href="http://localhost:3000/pt/ferramentas/calculadora-orcamento-casamento"');
+    expect(tools).toContain('hreflang="x-default"');
+    expect((await request.get("/sitemaps/unknown.xml")).status()).toBe(404);
+  });
+
+  test("content export and admin APIs are not available anonymously", async ({ request }) => {
+    for (const path of ["/admin/export-download?format=json", "/admin/settings", "/admin/finance"]) {
+      const res = await request.get(path, { maxRedirects: 0 });
+      expect([302, 307], path).toContain(res.status());
+    }
+  });
+});

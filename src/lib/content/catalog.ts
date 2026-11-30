@@ -161,6 +161,16 @@ export async function getProductTranslations(groupId: string): Promise<Array<{ l
   return data ?? [];
 }
 
+export async function getSitemapProducts(): Promise<Array<{ lang: Lang; slug: string; translationGroupId: string; lastModified: string }>> {
+  "use cache";
+  cacheTag(CONTENT_TAG);
+  cacheLife("hours");
+  const db = createPublicClient();
+  if (!db) return [];
+  const { data } = await db.from("products").select("lang, slug, translation_group_id, updated_at").not("checkout_url", "is", null).limit(5000);
+  return (data ?? []).map((p) => ({ lang: p.lang, slug: p.slug, translationGroupId: p.translation_group_id, lastModified: p.updated_at }));
+}
+
 export interface Author {
   slug: string;
   name: string;

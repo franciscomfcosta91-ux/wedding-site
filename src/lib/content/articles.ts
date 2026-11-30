@@ -268,7 +268,7 @@ export async function getSitemapArticles(): Promise<
   if (!db) return [];
   const { data, error } = await db
     .from("articles")
-    .select("lang, slug, category, translation_group_id, updated_at, noindex")
+    .select("lang, slug, category, translation_group_id, published_at, content_updated_at, noindex")
     .order("published_at", { ascending: false })
     .limit(10000);
   if (error) throw new Error(`getSitemapArticles: ${error.message}`);
@@ -277,7 +277,8 @@ export async function getSitemapArticles(): Promise<
     slug: r.slug,
     category: r.category,
     translationGroupId: r.translation_group_id,
-    lastModified: r.updated_at,
+    // Meaningful update date, not every minor edit.
+    lastModified: r.content_updated_at && r.content_updated_at > r.published_at ? r.content_updated_at : r.published_at,
     noindex: r.noindex,
   }));
 }
