@@ -1,6 +1,6 @@
 # Project status — Ivory Gazette
 
-_Last updated: 2026-12-01. Keep this file current at the end of every working session._
+_Last updated: 2026-11-30. Keep this file current at the end of every working session._
 
 ## Scope
 
@@ -20,15 +20,23 @@ A public, static, bilingual (pt-PT / en) digital magazine — **Ivory Gazette**,
 | Discover/SEO | `max-image-preview:large`, Organization/WebSite/Article/NewsArticle/FAQ/Breadcrumb/Product JSON-LD, default OG image, sitemaps by type incl. Latest, robots with search vs training crawler rules, llms.txt |
 | Content | 6 draft products rebranded; 2 bilingual draft articles (`wedding-dress-styles`, `questions-to-ask-wedding-venue`); 250-topic backlog with launch collection of 30 |
 | Editorial docs | `EDITORIAL-WORKFLOW.md` (process + reusable requests), `MEDIA-POLICY.md`, `EDITORIAL-CALENDAR.md` (4 weeks), `SOCIAL-DISTRIBUTION.md`, `BACKLOG.md` |
+| Domain & contact | `https://ivorygazette.com` via `NEXT_PUBLIC_SITE_URL`; institutional contact `hello@ivorygazette.com` (default of `siteConfig.contactEmail`) |
+| Evaluation mode | `NEXT_PUBLIC_SITE_INDEXABLE` (off by default): noindex meta on every page, `X-Robots-Tag: noindex, nofollow` on every response, robots.txt `Disallow: /`; verified by `npm run check` |
+| Integration | Bilingual article template (`content/templates/article/`, validated by a unit test) and `docs/ARTICLE-INTEGRATION.md` for externally researched dossiers |
+| Images | `docs/IMAGE-MANIFEST.md` + `docs/image-manifest.csv` (70 images for the 30 launch articles); featured images shown at 16:9; content check warns below 1200 px or off 16:9 |
+| Deployment | `docs/DEPLOYMENT.md`: Vercel import, env vars, DNS without touching MX/SPF/DKIM/DMARC, www → apex, HTTPS checks; build command `npm run build:vercel` runs the tests before building |
 | Kept from before | Static generation with real 404s, file-based content validation, 6 tools, AdSense/consent/analytics config, affiliate and checkout URL validation, quality gate and CI |
 
 ## Pending (priority order)
 
-1. Remaining launch drafts (28 of 30) — several need web research access and licensed images (celebrity/royal, trends, costs).
-2. Phase 2 tools: guest list, seating planner, cake, buffet, colour palette, vows, hashtag, invitation wording, countdown.
-3. Consent-aware analytics events (outbound affiliate/product clicks, tool usage) — no personal data.
-4. Image gallery component for inspiration articles (lightweight, static).
-5. Copy-link sharing button; Pinterest "save" links using `pins` assets.
+1. First evaluation deployment on Vercel (owner, `docs/DEPLOYMENT.md`).
+2. Visual review of homepage and article pages once real images exist.
+3. Integrate externally researched dossiers for the 30 launch articles (2 drafts exist; images per `docs/IMAGE-MANIFEST.md`).
+4. Technical/editorial validation, then public launch (`NEXT_PUBLIC_SITE_INDEXABLE=true`).
+5. Phase 2 tools: guest list, seating planner, cake, buffet, colour palette, vows, hashtag, invitation wording, countdown.
+6. Consent-aware analytics events (outbound affiliate/product clicks, tool usage) — no personal data.
+7. Image gallery component for inspiration articles (lightweight, static).
+8. Copy-link sharing button; Pinterest "save" links using `pins` assets.
 
 ## Decisions
 
@@ -38,17 +46,16 @@ A public, static, bilingual (pt-PT / en) digital magazine — **Ivory Gazette**,
 - Subcategories are handled with tags, not separate pages (avoids thin pages and cannibalisation).
 - The previous temporary brand in the code was "Atelier Nupcial DEV" (not "The Wedding Atlas"); all references replaced.
 
-## Test status (2026-12-01, this environment)
+## Test status (2026-11-30, this environment)
 
 See the latest `npm run check -- --e2e` report in the session summary. Unit tests cover backlog allocation, content schema, redirects, routes, SEO helpers and tools; E2E covers brand, navigation, empty-section 404s, legacy redirects, NewsArticle, institutional authorship, draft exclusion and accessibility.
 
 ## Known limitations
 
-- Web research (official Google AdSense/Discover/crawler documentation, celebrity facts, trend sources) was not reachable from this environment's network.
-- Domain ivorygazette.com not confirmed; `NEXT_PUBLIC_SITE_URL` must be set at deployment.
+- No web access from this environment. Research comes from external dossiers. The official Google pages (Discover, AI features, AI optimisation, gen-AI content, AdSense CMP 13554116/7670013) and Vercel's custom-domain page could not be fetched on 2026-11-30, so they were **not** validated.
 - A future `date` publishes at the next deployment after that date.
-- If the repository is public, drafts are visible on GitHub.
+- Branch protection on a private repository is only enforced on paid GitHub plans (see `docs/SECURITY.md` → Merge gate).
 
 ## Required owner actions
 
-Domain confirmation; Vercel project; legal operator information (`src/config/settings.ts` → `legal`); review of legal pages and tool assumptions; affiliate programme approvals and links; Gumroad files; licensed images; approval of drafts before publication; decide whether to make the repository private.
+Vercel project and DNS records (`docs/DEPLOYMENT.md`); legal operator information (`src/config/settings.ts` → `legal`); review of legal pages and tool assumptions; affiliate programme approvals and links; Gumroad files; licensed images; approval of drafts before publication.

@@ -54,7 +54,8 @@ export function buildMetadata(input: PageMetaInput): Metadata {
       languages: buildLanguageAlternates(input.alternates, input.isHome),
     },
     // Large image previews allowed (Google Discover); noindex where required.
-    robots: input.noindex
+    // The whole site is noindex while it is an evaluation environment.
+    robots: input.noindex || !siteConfig.indexable
       ? { index: false, follow: true }
       : { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
     openGraph: {

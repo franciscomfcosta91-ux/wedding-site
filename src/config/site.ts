@@ -58,7 +58,7 @@ export const siteConfig = {
   } satisfies LocalizedText,
   /**
    * Canonical origin without trailing slash, from NEXT_PUBLIC_SITE_URL.
-   * Preferred production domain (not yet confirmed): https://ivorygazette.com
+   * Production: https://ivorygazette.com (set in Vercel → Environment Variables).
    */
   siteUrl: (env("NEXT_PUBLIC_SITE_URL") ?? "http://localhost:3000").replace(/\/$/, ""),
   logo: {
@@ -70,7 +70,15 @@ export const siteConfig = {
     ogImage: { src: "/brand/og-default.png", width: 1200, height: 630 },
   },
   favicon: "/favicon.ico",
-  contactEmail: env("NEXT_PUBLIC_CONTACT_EMAIL"),
+  /**
+   * Search-engine indexing switch. Until the public launch the site is an
+   * evaluation environment: every page is noindex, every response carries
+   * `X-Robots-Tag: noindex` and robots.txt disallows crawling. Set
+   * NEXT_PUBLIC_SITE_INDEXABLE=true in Vercel (Production) only at launch.
+   */
+  indexable: env("NEXT_PUBLIC_SITE_INDEXABLE") === "true",
+  /** Institutional contact (no personal address). */
+  contactEmail: env("NEXT_PUBLIC_CONTACT_EMAIL") ?? "hello@ivorygazette.com",
   /**
    * Publisher shown in structured data: the publication itself (an
    * Organization). The legal operator (company/person legally responsible)

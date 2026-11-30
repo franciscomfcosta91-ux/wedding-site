@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "build:vercel": "npm run typecheck && npm run lint && npm run test && npm run build",
     "start": "next start",
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",
@@ -12,7 +13,7 @@
     "test:watch": "vitest",
     "test:e2e": "playwright test --trace off",
     "check": "node scripts/check.mjs",
-    "build:e2e": "CONTENT_DIR=tests/fixtures/content NEXT_DIST_DIR=.next-e2e sh -c \"tsx scripts/prepare-content.ts && next build\"",
+    "build:e2e": "CONTENT_DIR=tests/fixtures/content NEXT_DIST_DIR=.next-e2e NEXT_PUBLIC_SITE_INDEXABLE=true sh -c \"tsx scripts/prepare-content.ts && next build\"",
     "content:check": "tsx scripts/prepare-content.ts && vitest run src/lib/content",
     "prebuild": "tsx scripts/prepare-content.ts"
   },

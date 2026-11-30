@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { ImageFallback } from "@/components/article/ImageFallback";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight } from "lucide-react";
@@ -52,9 +53,11 @@ function CoverStory({ lang, article }: { lang: Lang; article: ArticleSummary }) 
   const url = href(lang, { kind: "article", category: article.category, slug: article.slug });
   return (
     <article className="group grid gap-8 lg:grid-cols-12 lg:items-center">
-      <Link href={url} className="relative block aspect-[4/3] overflow-hidden bg-linen lg:col-span-7" tabIndex={-1} aria-hidden>
-        {article.image && (
+      <Link href={url} className="relative block aspect-video overflow-hidden bg-linen lg:col-span-7" tabIndex={-1} aria-hidden>
+        {article.image ? (
           <Image src={article.image.url} alt="" fill priority sizes="(min-width: 1024px) 60vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.02]" />
+        ) : (
+          <ImageFallback />
         )}
       </Link>
       <div className="lg:col-span-5">

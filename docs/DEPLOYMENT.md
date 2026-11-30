@@ -1,73 +1,115 @@
 # Deployment guide (GitHub + Vercel)
 
-No database or authentication service is needed. Nothing below has been executed against real accounts from the development environment.
+The site is fully static. It needs no database, no authentication service and no secrets. Nothing below has been run against real accounts from the development environment. The owner performs these steps in the GitHub, Vercel and domain registrar dashboards.
 
-## 0. Information only the owner can provide
+> **Not verified from the development environment.** The official Vercel and Google documentation could not be opened from there (blocked by its network policy). The steps below come from general knowledge of these products. Labels and DNS values on screen take precedence over this guide.
 
-- [x] Brand: **Ivory Gazette** (configured in `src/config/site.ts`; assets in `public/brand/`, `src/app/icon.svg`, `favicon.ico`, `apple-icon.png`)
-- [ ] Domain: preferred **ivorygazette.com** — not yet acquired/confirmed; availability and trademark not verified by us
-- [ ] Legal identity and contact email (`src/config/settings.ts` → `legal`)
-- [ ] Author entry with **real** experience (`content/authors.yml`)
-- [ ] Review of legal pages (`src/content/pages.ts`), ideally with a legal professional
-- [ ] Amazon Associates / Booking.com approvals and the exact mandatory disclosure (`src/config/site.ts`)
-- [ ] Real product files and Gumroad URLs (`content/products/*`)
-- [ ] AdSense, GA4, Search Console, Bing, Pinterest accounts
-- [ ] Review of tool assumptions (`src/lib/tools/gift.ts`, `src/lib/tools/budget.ts`)
+## 0. Confirmed configuration
 
-## 1. Repository
-`franciscomfcosta91-ux/wedding-site`. Settings → Branches → protect `main` and require the **CI / check** status.
-**Make the repository private** if drafts must stay confidential: draft Markdown is excluded from the website but visible to anyone who can read the repository.
+| Item | Value | Where |
+| --- | --- | --- |
+| Brand | Ivory Gazette | `src/config/site.ts` |
+| Domain | `https://ivorygazette.com` (apex is canonical; `www` redirects to it) | `NEXT_PUBLIC_SITE_URL` |
+| Contact | `hello@ivorygazette.com` (institutional) | `siteConfig.contactEmail` (override with `NEXT_PUBLIC_CONTACT_EMAIL`) |
+| Author | "Redação Ivory Gazette" / "Ivory Gazette Editorial" | `content/authors.yml` |
+| Taglines | "Tudo o que merece ser celebrado." / "Everything worth celebrating." | `src/config/site.ts` |
+| Indexing | **off** (evaluation environment) until launch | `NEXT_PUBLIC_SITE_INDEXABLE` |
+| Legal operator | to be provided by the owner; never invented | `src/config/settings.ts` → `legal` |
 
-## 2. Vercel project
-Vercel → Add New → Project → import the repository (framework: Next.js; build command `npm run build`). Use a plan that permits commercial use (Vercel Pro).
+## 1. Evaluation mode (non-indexable)
 
-## 3. Environment variables
-Production: `NEXT_PUBLIC_SITE_URL=https://ivorygazette.com` (once the domain is confirmed). Preview: the preview URL. Optional public contact/social variables from `.env.example`. **Never set `CONTENT_PREVIEW` in Production.** There are no secrets.
+While `NEXT_PUBLIC_SITE_INDEXABLE` is not `true`:
 
-## 4. Preview deployments
-Keep Vercel Deployment Protection on for previews so drafts and test builds are never indexed.
+- every page has `<meta name="robots" content="noindex, follow">`;
+- every response (pages, images, `sitemap.xml`, `llms.txt`…) has the header `X-Robots-Tag: noindex, nofollow`;
+- `robots.txt` is `User-agent: * / Disallow: /` and advertises no sitemap.
 
-## 5. Automatic deployments
-Every push to `main` deploys to production. Enable "Wait for checks" (Settings → Git) so a failing CI run blocks the deployment.
+`npm run check` checks that the generated homepage matches the mode. **Launch** (later, after content and legal pages are approved): set `NEXT_PUBLIC_SITE_INDEXABLE=true` in Vercel → Production, then redeploy.
 
-## 6. Automated checks
+Drafts are never published in either mode. `CONTENT_PREVIEW` must never be set in Vercel.
+
+## 2. Repository
+
+- Repository `franciscomfcosta91-ux/wedding-site`, **private** (drafts and strategy are in the repository; excluding them from the build does not hide them on GitHub).
+- `main` is protected. Changes go through a pull request, and the **CI / check** job (`npm run check -- --e2e`) must pass before merging. See `docs/SECURITY.md` → "Merge gate".
+
+## 3. Import into Vercel
+
+1. Sign in at vercel.com with GitHub and allow the Vercel GitHub app to access the `wedding-site` repository (it is private).
+2. **Add New… → Project → Import** `wedding-site`.
+3. Framework preset: **Next.js**. Root directory: `./`.
+4. **Build Command** (override): `npm run build:vercel`. This runs typecheck, lint, unit tests and content validation before building, so a broken commit cannot become a deployment even if it reaches `main`.
+5. Install command: default (`npm install`; the lockfile is used). Output directory: default.
+6. Environment variables, scope **Production** and **Preview**:
+   - `NEXT_PUBLIC_SITE_URL` = `https://ivorygazette.com`
+   - do **not** set `NEXT_PUBLIC_SITE_INDEXABLE` yet
+   - do **not** set `CONTENT_PREVIEW`
+7. **Deploy**. When it finishes, open the `*.vercel.app` URL Vercel shows.
+8. Settings → General → Node.js Version: **22.x** (the project requires Node ≥ 22.12).
+
+Plan: Vercel's Hobby plan is meant for non-commercial use. Move to **Pro** before turning on ads, affiliate links or sales. Confirm this against Vercel's current terms.
+
+## 4. Check the first deployment (vercel.app URL)
+
+- `/` shows the language selector; `/pt` and `/en` show the magazine. There are no published articles yet, so the homepage is mostly tools.
+- `/robots.txt` contains `Disallow: /`.
+- In the browser's Network tab, any page response has `x-robots-tag: noindex, nofollow`.
+- `/pt/contacto` and `/en/contact` show `hello@ivorygazette.com`.
+
+## 5. Connect ivorygazette.com (keeping DNS at the current provider)
+
+DNS stays with the current provider. **Do not change nameservers** to Vercel, because that would move the email records as well.
+
+1. Vercel → Project → Settings → **Domains** → add `ivorygazette.com`. Then add `www.ivorygazette.com` and choose **Redirect to `ivorygazette.com`** (permanent).
+2. Vercel lists the records to create. Use exactly the values shown there:
+   - **apex** `ivorygazette.com` (host `@`): an **A** record. Vercel historically used `76.76.21.21`, but it may now show a project-specific value.
+   - **www**: a **CNAME** to the target Vercel shows (historically `cname.vercel-dns.com`).
+   - Sometimes a **TXT** `_vercel` record for verification.
+3. At the DNS provider:
+   - **Add** these records.
+   - If `@` or `www` already has an **A/AAAA/CNAME record for the website** (for example registrar parking or a "coming soon" page), replace only that one.
+   - **Never** put a CNAME on the apex: it would conflict with MX.
+4. **Do not touch** the email records:
+   - **MX**;
+   - TXT `v=spf1 …`;
+   - DKIM (`<selector>._domainkey` TXT or CNAME);
+   - TXT `_dmarc`;
+   - any `autodiscover`, `mail` or provider verification records.
+5. If the domain has a **CAA** record, it must allow the certificate authority Vercel uses. Otherwise Vercel will report that issuing the certificate failed.
+6. Wait for Vercel to show both domains as **Valid Configuration**. This usually takes minutes, sometimes longer, depending on TTL.
+
+## 6. HTTPS and redirect checks
+
 ```bash
-npm run check -- --e2e --production
+curl -sI http://ivorygazette.com | head -5        # 308 → https://ivorygazette.com/
+curl -sI https://www.ivorygazette.com | head -5   # 308 → https://ivorygazette.com/
+curl -sI https://ivorygazette.com/pt | grep -iE "^HTTP|strict-transport|x-robots-tag"
+dig +short MX ivorygazette.com                     # same MX as before
+dig +short TXT _dmarc.ivorygazette.com             # unchanged
 ```
 
-## 7–9. Domain, DNS, HTTPS
-Vercel → Settings → Domains → add the domain and create the DNS records shown. HTTPS certificates are automatic; check `http://` redirects to `https://`.
+Also send a test email to and from `hello@ivorygazette.com` after the DNS change.
 
-## 10. Site settings
-Edit `src/config/settings.ts`: legal identity, verification codes, crawler preferences (search allowed, training blocked by default), consent platform. Commit → deploy.
+HSTS: the site sends `Strict-Transport-Security` with `includeSubDomains`. Every subdomain used in a browser (for example webmail) must support HTTPS. **Do not submit the domain to the HSTS preload list** until you are sure of this.
 
-## 11. Google Search Console and sitemaps
-Add the property, put the HTML-tag code in `settings.verification.google`, deploy, verify, and submit `https://your-domain/sitemap.xml`.
+## 7. Automatic deployments
 
-## 12. Bing Webmaster Tools
-Import from Search Console or use `settings.verification.bing`; submit the sitemap.
+- Merging into `main` deploys to production. Pull requests get Preview deployments; keep **Deployment Protection** on for previews.
+- With the build command from step 3, a commit whose tests fail produces a failed deployment, and the previous production deployment stays live.
 
-## 13. AdSense
-Add the site in AdSense, set `settings.ads.publisherId` (publishes `/ads.txt` and the account meta tag). Keep `ads.enabled: false` until approval. Approval is never guaranteed.
+## 8. Before public launch (later)
 
-## 14. Consent management
-AdSense → Privacy & messaging → create and publish the European regulations message (Google-certified CMP). Confirm the banner appears for an EU visitor and that the footer link "Preferências de privacidade" reopens it.
+- [ ] Reviewed articles published (`status: published`) with licensed images (`docs/IMAGE-MANIFEST.md`).
+- [ ] Legal operator data in `src/config/settings.ts` → `legal`; legal pages reviewed.
+- [ ] `npm run check -- --e2e --production` passes.
+- [ ] `NEXT_PUBLIC_SITE_INDEXABLE=true` (Production) → redeploy → `/robots.txt` lists the sitemap, and there is no `x-robots-tag`.
+- [ ] Google Search Console: HTML-tag code in `settings.verification.google`, deploy, verify, submit `https://ivorygazette.com/sitemap.xml`. Bing: same via `settings.verification.bing`.
+- [ ] Rich Results Test on an article; PageSpeed Insights (mobile) on home, an article and a tool.
 
-## 15. Analytics
-Set `settings.analytics.ga4Id` (`G-…`). GA4 loads with Consent Mode defaults (denied in EEA/UK/CH until consent).
+## 9. Monetisation (only after launch and approval)
 
-## 16. Affiliate links
-Generate official links and add them to `content/affiliates.yml`; replace the placeholder Amazon disclosure in `src/config/site.ts` with your programme's exact wording.
-
-## 17. Digital products
-Upload files to Gumroad; in `content/products/<key>/{pt,en}.md` set `price`, `currency`, `checkoutUrl`, check the texts against the real files, set `status: published`.
-
-## 18. Initial content
-Add reviewed articles (`status: published`) with licensed images. Do not launch with generic filler.
-
-## 19. Final checks
-- [ ] `npm run check -- --e2e --production` passes
-- [ ] `/robots.txt`, `/sitemap.xml`, `/ads.txt` (if AdSense), `/llms.txt` look right
-- [ ] Rich Results Test on one article, one tool, one product
-- [ ] PageSpeed Insights (mobile) on home, an article and a tool, with ads/analytics off and on
-- [ ] Keyboard test of one tool and the main navigation
+- **AdSense**: add the site, set `settings.ads.publisherId` (this generates `/ads.txt`) and keep `ads.enabled: false` until approval. Approval is never guaranteed.
+- **Consent**: for EEA/UK/CH visitors, publish a Google-certified CMP message (AdSense → Privacy & messaging) before serving ads. The Consent Mode defaults in the code do **not** replace a certified CMP where one is required.
+- **GA4**: `settings.analytics.ga4Id`.
+- **Affiliates**: official links in `content/affiliates.yml`, and the exact disclosure wording in `src/config/site.ts`.
+- **Gumroad**: `price`, `currency`, `checkoutUrl` per product, then `status: published`.

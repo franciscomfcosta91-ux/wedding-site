@@ -95,6 +95,14 @@ if (built) {
     if (/sk-(proj-|ant-)?[A-Za-z0-9_-]{20,}|-----BEGIN [A-Z ]*PRIVATE KEY-----|SERVICE_ROLE/.test(text)) { leaks++; add("critical", "bundle", `Possível segredo no bundle do browser: ${f}`); }
   }
   if (!leaks) add("info", "bundle", `Nenhum segredo nos ${files.length} ficheiros JS do cliente`);
+
+  // 6b. Indexing mode must match NEXT_PUBLIC_SITE_INDEXABLE (evaluation = noindex everywhere)
+  const indexable = process.env.NEXT_PUBLIC_SITE_INDEXABLE?.trim() === "true";
+  const home = existsSync(".next/server/app/pt.html") ? readFileSync(".next/server/app/pt.html", "utf8") : "";
+  const hasNoindex = /<meta name="robots" content="noindex/.test(home);
+  if (!home) add("high", "indexing", "Página inicial pré-gerada não encontrada (.next/server/app/pt.html)");
+  else if (indexable === hasNoindex) add("critical", "indexing", indexable ? "Site marcado como indexável mas a página inicial tem noindex" : "Modo de avaliação sem noindex na página inicial");
+  else add(indexable ? "info" : "low", "indexing", indexable ? "Site indexável (lançamento público)" : "Modo de avaliação: noindex em todas as páginas, X-Robots-Tag e robots.txt Disallow: / (definir NEXT_PUBLIC_SITE_INDEXABLE=true no lançamento)");
 }
 
 // 7. Broken internal links across every generated page of the real build

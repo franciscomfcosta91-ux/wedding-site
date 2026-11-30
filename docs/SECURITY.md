@@ -18,10 +18,24 @@ The site is static: no login, no database, no server-side code at runtime, no se
 | Severity | Finding | Status |
 | --- | --- | --- |
 | Medium | CSP requires `script-src 'unsafe-inline'` for statically generated Next.js pages. | Accepted; mitigated by never rendering stored HTML. |
-| Medium | If the GitHub repository is public, draft articles (Markdown) are readable on GitHub even though the site never publishes them. | Make the repository private if drafts are confidential. Verified by E2E tests: drafts never appear in pages, search index, sitemaps or llms.txt. |
-| Low | Anyone with write access to the repository can publish. | Protect `main`, require CI, enable 2FA on GitHub and Vercel accounts. |
+| Medium | Draft articles and editorial strategy (Markdown, docs) are readable by anyone who can read the repository; excluding them from the build does not hide them on GitHub. | Repository set to **private** (see "Repository"). E2E tests verify that drafts never appear in pages, search index, sitemaps or llms.txt. |
+| Low | Anyone with write access to the repository can publish. | Merge gate below; 2FA on GitHub and Vercel accounts. |
 | Low | Third-party scripts (AdSense, CMP, GA4) run with the page's privileges when enabled. | Only Google hosts allowed by CSP; loaded only when configured. |
-| Info | Official AdSense/consent/crawler docs not re-verified from this environment. | Verify before launch. |
+| Info | Official Google (Discover, AI features, gen-AI content, AdSense CMP) and Vercel domain documentation could not be fetched from the development environment (network policy). | Not validated; verify before launch. |
+
+## Repository
+
+- No secrets are needed or stored. `npm run check` scans every tracked file and the client bundle. A scan of the full git history (2026-11-30: all branches, 15 commits) found no keys, tokens, private keys or passwords. The only email in commit metadata is a `noreply` address.
+- `.env*` files are git-ignored. `.env.example` contains only public, empty or institutional values.
+- Fixture `tests/fixtures/content/articles/draft-secret` is a test marker (`SEGREDO-RASCUNHO`), not a secret.
+
+## Merge gate
+
+Two independent layers:
+
+1. **GitHub branch protection on `main`**: pull request required, status check **check** (workflow `CI`, `npm run check -- --e2e`) required and up to date, applies to administrators, no force pushes or deletion. A failing critical test therefore blocks the merge.
+   GitHub only enforces branch protection on **private** repositories for paid plans (GitHub Pro/Team). On GitHub Free with a private repository, the rule is stored but not enforced. See `docs/STATUS.md` for the current state.
+2. **Vercel build command `npm run build:vercel`**: typecheck, lint, unit tests and content validation run before `next build`. If anything fails, the deployment fails and the previous production version stays online, even if a bad commit reached `main`. E2E tests run only in CI (layer 1).
 
 ## Account security (owner)
 

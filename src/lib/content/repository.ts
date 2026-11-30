@@ -164,6 +164,9 @@ export function loadLibrary(options: { dir?: string; now?: Date; preview?: boole
     for (const p of fm.products) if (!findProduct(p, a.lang)) bucket.push(`${a.file}: product "${p}" does not exist or is not published in ${a.lang}`);
     checkImage(a.file, fm.image);
     checkImage(a.file, fm.seo.ogImage);
+    // Discover/social guideline: large featured images, ideally 16:9.
+    if (fm.image && fm.image.width < 1200) warnings.push(`${a.file}: featured image is ${fm.image.width}px wide (recommended ≥ 1200px, ideally 1920×1080)`);
+    else if (fm.image && Math.abs(fm.image.width / fm.image.height - 16 / 9) > 0.02) warnings.push(`${a.file}: featured image is not 16:9 (${fm.image.width}×${fm.image.height}); the article page crops it to 16:9`);
     if (!a.draft && !fm.seo.description) warnings.push(`${a.file}: no seo.description (the excerpt is used instead)`);
   }
   for (const p of products) {

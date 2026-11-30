@@ -43,6 +43,11 @@ const securityHeaders = [
   { key: "X-Frame-Options", value: "SAMEORIGIN" },
   { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), interest-cohort=()" },
   { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains; preload" },
+  // Evaluation environment (before launch): keep every URL, including images,
+  // feeds and text files, out of search indexes. See siteConfig.indexable.
+  ...(process.env.NEXT_PUBLIC_SITE_INDEXABLE?.trim() === "true"
+    ? []
+    : [{ key: "X-Robots-Tag", value: "noindex, nofollow" }]),
 ];
 
 const nextConfig: NextConfig = {

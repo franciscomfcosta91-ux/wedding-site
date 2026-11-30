@@ -73,7 +73,7 @@ export async function ArticleView({ lang, article, ad = null }: { lang: Lang; ar
 
       {article.image && (
         <figure className="mx-auto mt-10 max-w-page md:px-8">
-          <div className="relative aspect-[3/2] bg-sand">
+          <div className="relative aspect-video bg-sand">
             <Image src={article.image.url} alt={article.image.alt} fill priority sizes="(min-width: 1280px) 1200px, 100vw" className="object-cover" />
           </div>
           {(article.image.caption || article.image.credit || article.image.kind === "ai") && (
