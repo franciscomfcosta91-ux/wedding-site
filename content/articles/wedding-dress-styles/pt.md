@@ -21,6 +21,26 @@ verificationNotes: >-
   Conteúdo baseado em terminologia de moda nupcial estável; sem preços nem dados de mercado.
   Antes de publicar - escolher imagens licenciadas ou ilustrações (uma por silhueta), rever termos
   com um ateliê se desejado, acrescentar links internos quando existirem artigos de tecidos, decotes e véus.
+image:
+  src: /images/articles/wedding-dress-styles/hero.jpg
+  alt: 'Ilustração esquemática de oito silhuetas: linha A, princesa, sereia, trompete, coluna, império, slip e midi'
+  width: 1920
+  height: 1080
+  license: Original Ivory Gazette editorial illustration
+  credit: Ivory Gazette
+  kind: illustration
+  caption: 'Ilustração conceptual. Ordem de leitura: da esquerda para a direita, de cima para baixo.'
+pins:
+- title: 8 silhuetas de vestido de noiva
+  description: Compare oito cortes de vestido de noiva.
+  image:
+    src: /images/articles/wedding-dress-styles/pin-1.jpg
+    alt: 'Ilustração esquemática de oito silhuetas: linha A, princesa, sereia, trompete, coluna, império, slip e midi'
+    width: 1000
+    height: 1500
+    license: Original Ivory Gazette editorial illustration
+    credit: Ivory Gazette
+    kind: illustration
 ---
 
 Escolher o vestido começa quase sempre pela **silhueta** — a forma geral que o vestido desenha do decote à bainha. O tecido, a cor e os detalhes vêm depois. Conhecer as silhuetas principais ajuda a chegar à primeira prova com uma ideia clara e a aproveitar melhor o tempo no ateliê.

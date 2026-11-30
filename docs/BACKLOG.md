@@ -41,19 +41,24 @@
 
 | Status | Folder | English title | Note |
 |---|---|---|---|
-| draft | `wedding-dress-styles` | Wedding Dress Styles: A Complete Guide | Images pending |
-| draft | `questions-to-ask-wedding-venue` | Questions to Ask Your Wedding Venue | Owner review pending |
-| draft | `wedding-guest-what-to-wear` | What to Wear to a Wedding as a Guest | Dossier 01; provisional date 2026-12-10; images and affiliate links pending |
+| draft | `wedding-dress-styles` | Wedding Dress Styles: A Complete Guide | Batch 02: hero + pin illustrations added; inline silhouettes delivered, not yet placed |
+| draft | `questions-to-ask-wedding-venue` | Questions to Ask Your Wedding Venue | Owner review; authorised venue photograph pending |
+| draft | `wedding-guest-what-to-wear` | What to Wear to a Wedding as a Guest | Dossier 01; AI hero (labelled) added in batch 02; pin and affiliate links pending |
+| draft | `wedding-colour-palettes` | Elegant Wedding Colour Palettes | Dossier 002; hero, pin and 6 palette illustrations included |
+| draft | `groom-suit-or-tuxedo` | Groom Style Guide: Suit or Tuxedo? | Dossier 003; hero and pin pending |
+| draft | `royal-wedding-dresses-history` | The Most Iconic Royal Wedding Dresses in History | Dossier 004; licensed images or labelled alternative pending |
+| draft | `wedding-trends-2027` | Wedding Trends for 2027 | Dossier 005; proposed homepage lead; hero and pin pending |
+| draft | `romantic-destinations-europe` | Romantic Destinations in Europe | Dossier 006; licensed location photos pending; Booking links when approved |
 
 ### All topics
 
 | ★ | Status | P | Section | English title | Portuguese title | Type | Intent | Lifecycle | Market | Tools | Monetisation |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| ★ | planned | 1 | celebrity | The Most Iconic Royal Wedding Dresses in History | Os vestidos de noiva reais mais icónicos da história | celebrity | informational | evergreen | International |  | adsense |
+| ★ | draft | 1 | celebrity | The Most Iconic Royal Wedding Dresses in History | Os vestidos de noiva reais mais icónicos da história | celebrity | informational | evergreen | International |  | adsense |
 | ★ | planned | 1 | celebrity | Celebrity Wedding Style: How to Recreate a Luxury Wedding Aesthetic | Estilo de casamento de celebridades: como recriar a estética | feature | inspirational | evergreen | International | budget | adsense, amazon |
 | ★ | planned | 1 | celebrity | Iconic Celebrity Wedding Venues Around the World | Espaços icónicos de casamentos de celebridades | celebrity | destination | evergreen | International |  | adsense, booking |
 | ★ | planned | 1 | inspiration | 25 Affordable Wedding Decoration Ideas | 25 ideias de decoração de casamento económicas | inspiration | inspirational | evergreen | International | budget | amazon, adsense |
-| ★ | planned | 1 | inspiration | Elegant Wedding Colour Palettes | Paletas de cores elegantes para casamento | inspiration | inspirational | evergreen | International |  | adsense, amazon |
+| ★ | draft | 1 | inspiration | Elegant Wedding Colour Palettes | Paletas de cores elegantes para casamento | inspiration | inspirational | evergreen | International |  | adsense, amazon |
 | ★ | planned | 1 | inspiration | Wedding Table Decoration Ideas | Ideias de decoração de mesa para casamento | inspiration | inspirational | evergreen | International |  | amazon, adsense |
 | ★ | planned | 1 | inspiration | Wedding Lighting Ideas | Ideias de iluminação para casamento | inspiration | inspirational | evergreen | International |  | amazon, adsense |
 | ★ | planned | 1 | inspiration | Minimalist Wedding Inspiration | Inspiração para um casamento minimalista | inspiration | inspirational | evergreen | International |  | adsense |
@@ -70,14 +75,14 @@
 | ★ | planned | 1 | planning | How Much Alcohol to Buy for a Wedding | Quantas bebidas comprar para um casamento | guide | planning | evergreen | Portugal (PT version); state the market in EN | drinks | tool, adsense |
 | ★ | draft | 1 | style | Wedding Dress Styles: A Complete Guide | Estilos de vestido de noiva: o guia completo | style | fashion | evergreen | International |  | adsense |
 | ★ | draft | 1 | style | What to Wear to a Wedding as a Guest | O que vestir num casamento como convidada ou convidado | style | fashion | evergreen | International |  | adsense, amazon |
-| ★ | planned | 1 | style | Groom Style Guide: Suit or Tuxedo? | Guia de estilo do noivo: fato ou smoking? | style | fashion | evergreen | International |  | adsense, amazon |
+| ★ | draft | 1 | style | Groom Style Guide: Suit or Tuxedo? | Guia de estilo do noivo: fato ou smoking? | style | fashion | evergreen | International |  | adsense, amazon |
 | ★ | planned | 1 | style | Wedding Guest Fashion by Season | O que vestir num casamento em cada estação | style | fashion | evergreen | International |  | adsense, amazon |
 | ★ | planned | 1 | style | Timeless Bridal Accessories | Acessórios de noiva intemporais | roundup | commercial | evergreen | International |  | amazon, adsense |
 | ★ | planned | 1 | travel | Getting Married in Portugal: A Complete Guide | Casar em Portugal: o guia completo | travel | destination | evergreen | International couples | checklist, budget | booking, adsense |
 | ★ | planned | 1 | travel | Best Honeymoon Destinations by Month | Melhores destinos de lua de mel por mês | travel | destination | evergreen | International |  | booking, adsense |
-| ★ | planned | 1 | travel | Romantic Destinations in Europe | Destinos românticos na Europa | travel | destination | evergreen | International |  | booking, adsense |
+| ★ | draft | 1 | travel | Romantic Destinations in Europe | Destinos românticos na Europa | travel | destination | evergreen | International |  | booking, adsense |
 | ★ | planned | 1 | travel | How to Plan an Affordable Honeymoon | Como planear uma lua de mel económica | guide | planning | evergreen | International | budget | booking, adsense |
-| ★ | planned | 1 | trends | Wedding Trends for 2027 | Tendências de casamento para 2027 | trend | inspirational | trending | International |  | adsense |
+| ★ | draft | 1 | trends | Wedding Trends for 2027 | Tendências de casamento para 2027 | trend | inspirational | trending | International |  | adsense |
 | ★ | planned | 1 | trends | Bridal Fashion Trends for 2027 | Tendências de moda nupcial para 2027 | trend | fashion | trending | International |  | adsense |
 |  | planned | 2 | celebrity | Royal Wedding Traditions Explained | Tradições dos casamentos reais explicadas | reference | informational | evergreen | International |  | adsense |
 |  | planned | 2 | celebrity | Iconic Celebrity Wedding Dresses | Vestidos de noiva icónicos de celebridades | celebrity | fashion | evergreen | International |  | adsense |

@@ -39,6 +39,15 @@ faqs:
   answer: Em muitos casamentos ocidentais, sim, se o código e o contexto cultural o permitirem. Confirme as indicações dos noivos.
 - question: O que vestir se o convite não indicar dress code?
   answer: Um vestido midi elegante ou um fato bem ajustado é um ponto de partida. Confirme a formalidade com os anfitriões se tiver dúvidas.
+image:
+  src: /images/articles/wedding-guest-what-to-wear/hero.jpg
+  alt: Três convidados com vestidos em azul-petróleo e rosa e fato azul-marinho num jardim conceptual
+  width: 1600
+  height: 900
+  license: Original AI-generated conceptual image prepared for Ivory Gazette; use subject to applicable service terms
+  credit: Ivory Gazette
+  kind: ai
+  caption: Imagem conceptual gerada por IA; não representa um casamento real.
 ---
 
 Um convite de casamento não exige necessariamente um vestido comprido ou um fato escuro. A escolha depende sobretudo do código de vestuário indicado pelos noivos, da formalidade da celebração e das condições do espaço. Quando não há indicação, um vestido midi elegante ou um fato bem ajustado são pontos de partida versáteis para muitos casamentos portugueses.

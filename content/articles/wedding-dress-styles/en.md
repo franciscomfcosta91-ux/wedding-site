@@ -20,6 +20,26 @@ tools: [checklist, budget]
 verificationNotes: >-
   Based on stable bridal terminology; no prices or market data. Before publishing - add licensed images or
   illustrations (one per silhouette); add internal links once fabric, neckline and veil guides exist.
+image:
+  src: /images/articles/wedding-dress-styles/hero.jpg
+  alt: 'Schematic illustration of eight silhouettes: A-line, ball gown, mermaid, trumpet, column, empire, slip and midi'
+  width: 1920
+  height: 1080
+  license: Original Ivory Gazette editorial illustration
+  credit: Ivory Gazette
+  kind: illustration
+  caption: Conceptual illustration. Read from left to right, top to bottom.
+pins:
+- title: 8 wedding dress silhouettes
+  description: Compare eight bridal gown shapes.
+  image:
+    src: /images/articles/wedding-dress-styles/pin-1.jpg
+    alt: 'Schematic illustration of eight silhouettes: A-line, ball gown, mermaid, trumpet, column, empire, slip and midi'
+    width: 1000
+    height: 1500
+    license: Original Ivory Gazette editorial illustration
+    credit: Ivory Gazette
+    kind: illustration
 ---
 
 Choosing a wedding dress usually starts with the **silhouette** — the overall shape from neckline to hem. Fabric, colour and details come later. Knowing the main silhouettes helps you arrive at your first appointment with a clear idea and make the most of your time.

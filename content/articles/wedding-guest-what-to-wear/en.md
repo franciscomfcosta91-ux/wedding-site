@@ -39,6 +39,15 @@ faqs:
   answer: At many Western weddings, yes, if the dress code and cultural context permit it. Follow the couple’s guidance.
 - question: What if the wedding invitation has no dress code?
   answer: A polished midi dress or tailored suit is a useful starting point. Ask the hosts about formality if unsure.
+image:
+  src: /images/articles/wedding-guest-what-to-wear/hero.jpg
+  alt: Three wedding guests in teal and rose dresses and a navy suit in a conceptual garden setting
+  width: 1600
+  height: 900
+  license: Original AI-generated conceptual image prepared for Ivory Gazette; use subject to applicable service terms
+  credit: Ivory Gazette
+  kind: ai
+  caption: AI-generated conceptual image; not a real wedding.
 ---
 
 A wedding invitation does not automatically call for a floor-length gown or a dark suit. Start with the couple’s dress code, then consider the venue, time of day and practical conditions. When no dress code is given, a polished midi dress or well-tailored suit can be a useful starting point for many Western-style weddings.
