@@ -6,7 +6,7 @@ type: inspiration
 status: draft
 date: '2026-12-15'
 excerpt: Six editorial colour schemes, with HEX references and practical ideas for flowers, stationery and table styling.
-subtitle: Six editorial colour schemes, with HEX references and practical ideas for flowers, stationery and table styling.
+subtitle: 'A base, a supporting shade and an accent: original proposals that connect the room, the light and the materials.'
 tags:
 - wedding colours
 - wedding decor
@@ -28,7 +28,7 @@ faqs:
   answer: Three main shades are a useful starting point, with variations in texture and intensity.
 - question: Can I order flowers using HEX codes?
   answer: Use codes for visual direction, then confirm natural colour variation and availability with your florist.
-verificationNotes: Prepared 2026-11-30. Publication date provisional. Images and affiliate links pending. Editorial recommendations are not market statistics.
+verificationNotes: 'Prepared 2026-11-30. Publication date provisional. Images integrated (batch 02): hero 1920×1080, pin 1000×1500 and six palette illustrations 1600×1067, all original editorial illustrations (kind illustration); HEX codes in the images checked against the text. Generic "Ivory Gazette" heading in the images to be replaced by corrected versions. Affiliate links pending. Editorial recommendations are not market statistics.'
 tools:
 - budget
 homepage: secondary

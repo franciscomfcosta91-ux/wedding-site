@@ -117,8 +117,12 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
     );
   };
 
+  // When the white tools band is the last block, absorb the footer's top
+  // margin (mt-24 in SiteFooter) so no empty ivory strip separates them.
+  const toolsIsLast =
+    !(["travel", "lifestyle"] as const).some((k) => rails.get(k)?.length) && picks.length === 0 && publishedProducts.length === 0;
   const tools = (
-    <section aria-labelledby="tools" className="mt-20 bg-white py-16">
+    <section aria-labelledby="tools" className={`mt-20 bg-white py-16${toolsIsLast ? " -mb-24" : ""}`}>
       <div className="mx-auto max-w-page px-5 md:px-8">
         <SectionHeader id="tools" title={t.home.featuredTools} link={href(lang, { kind: "hub", key: "tools" })} linkLabel={t.home.seeAll} />
         <p className="mt-3 max-w-2xl text-muted">{t.home.featuredToolsText}</p>

@@ -6,7 +6,7 @@ type: style
 status: draft
 date: '2026-12-15'
 excerpt: A practical guide to choosing the right suit or tuxedo, with advice on fit, fabrics and accessories.
-subtitle: A practical guide to choosing the right suit or tuxedo, with advice on fit, fabrics and accessories.
+subtitle: 'The difference is not simply colour: it lies in construction, finishing and the language of accessories.'
 tags:
 - groom style
 - suit

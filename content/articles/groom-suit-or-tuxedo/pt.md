@@ -6,7 +6,7 @@ type: style
 status: draft
 date: '2026-12-15'
 excerpt: Como escolher entre fato e smoking, da formalidade da cerimónia ao corte, tecidos e acessórios.
-subtitle: Como escolher entre fato e smoking, da formalidade da cerimónia ao corte, tecidos e acessórios.
+subtitle: 'A diferença não se resume à cor: está na construção, nos acabamentos e na linguagem dos acessórios.'
 tags:
 - noivo
 - fato

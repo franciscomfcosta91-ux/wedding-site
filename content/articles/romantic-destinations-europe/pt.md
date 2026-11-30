@@ -6,7 +6,7 @@ type: travel
 status: draft
 date: '2026-12-15'
 excerpt: Do Porto a Liubliana, cinco cidades para um fim de semana romântico, com ideias de passeios e conselhos de alojamento.
-subtitle: Do Porto a Liubliana, cinco cidades para um fim de semana romântico, com ideias de passeios e conselhos de alojamento.
+subtitle: 'Uma viagem romântica não precisa de ser longa: o essencial é escolher um lugar que se adapte ao ritmo do casal.'
 tags:
 - viagens românticas
 - Europa

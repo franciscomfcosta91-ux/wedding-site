@@ -6,7 +6,7 @@ type: feature
 status: draft
 date: '2026-12-15'
 excerpt: Da rainha Vitória à duquesa de Sussex, cinco vestidos históricos e as ideias de estilo que continuam a inspirar.
-subtitle: Da rainha Vitória à duquesa de Sussex, cinco vestidos históricos e as ideias de estilo que continuam a inspirar.
+subtitle: 'Uma seleção editorial de cinco exemplos britânicos, entre tradição, ofício e gosto pessoal.'
 tags:
 - realeza
 - vestidos de noiva

@@ -33,7 +33,7 @@ sources:
   publisher: Condé Nast Traveler
   accessedAt: '2026-11-30'
   notes: Modern dress-code interpretation and colour etiquette.
-verificationNotes: Dossier prepared 2026-11-30. Publication date is provisional; replace with actual approved date. Sources consulted for etiquette conventions; outfit formulas are editorial suggestions. Hero and pin pending; do not activate image fields until files and rights exist. No affiliate IDs supplied.
+verificationNotes: 'Dossier prepared 2026-11-30. Publication date is provisional; replace with actual approved date. Sources consulted for etiquette conventions; outfit formulas are editorial suggestions. Hero integrated (batch 02): original AI-generated conceptual image, 1600×900, kind ai, labelled automatically on the page; no stock or agency licence claimed. Pin pending. No affiliate IDs supplied.'
 faqs:
 - question: Can I wear black to a wedding?
   answer: At many Western weddings, yes, if the dress code and cultural context permit it. Follow the couple’s guidance.
@@ -47,7 +47,6 @@ image:
   license: Original AI-generated conceptual image prepared for Ivory Gazette; use subject to applicable service terms
   credit: Ivory Gazette
   kind: ai
-  caption: AI-generated conceptual image; not a real wedding.
 ---
 
 A wedding invitation does not automatically call for a floor-length gown or a dark suit. Start with the couple’s dress code, then consider the venue, time of day and practical conditions. When no dress code is given, a polished midi dress or well-tailored suit can be a useful starting point for many Western-style weddings.

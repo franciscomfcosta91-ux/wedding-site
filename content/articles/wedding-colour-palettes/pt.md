@@ -6,7 +6,7 @@ type: inspiration
 status: draft
 date: '2026-12-15'
 excerpt: Do marfim e verde-salva ao azul e prata, seis combinações com códigos de cor e ideias para mesas, flores e papelaria.
-subtitle: Do marfim e verde-salva ao azul e prata, seis combinações com códigos de cor e ideias para mesas, flores e papelaria.
+subtitle: 'Uma base, uma cor de apoio e um destaque: propostas originais para ligar o espaço, a luz e os materiais.'
 tags:
 - paletas de cores
 - decoração de casamento
@@ -28,7 +28,7 @@ faqs:
   answer: Três cores principais são um ponto de partida; pode acrescentar variações de intensidade e textura.
 - question: Posso usar códigos HEX para encomendar flores?
   answer: Use-os como referência visual, mas confirme sempre as tonalidades naturais e a disponibilidade com o florista.
-verificationNotes: Paletas e códigos originais; não são tendências medidas. Imagens pendentes; gerar ou usar ilustrações originais. Data provisória.
+verificationNotes: 'Paletas e códigos originais; não são tendências medidas. Imagens integradas (lote 02): hero 1920×1080, pin 1000×1500 e seis ilustrações de paleta 1600×1067, todas ilustrações editoriais originais (kind illustration); HEX das imagens verificados face ao texto. Título genérico "Ivory Gazette" nas imagens a substituir por versões corrigidas. Data provisória.'
 tools:
 - budget
 homepage: secondary

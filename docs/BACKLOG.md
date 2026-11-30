@@ -41,9 +41,9 @@
 
 | Status | Folder | English title | Note |
 |---|---|---|---|
-| draft | `wedding-dress-styles` | Wedding Dress Styles: A Complete Guide | Batch 02: hero + pin illustrations added; inline silhouettes delivered, not yet placed |
+| draft | `wedding-dress-styles` | Wedding Dress Styles: A Complete Guide | Hero, pin and 7 inline silhouettes integrated; empire illustration and image headings awaiting corrected versions |
 | draft | `questions-to-ask-wedding-venue` | Questions to Ask Your Wedding Venue | Owner review; authorised venue photograph pending |
-| draft | `wedding-guest-what-to-wear` | What to Wear to a Wedding as a Guest | Dossier 01; AI hero (labelled) added in batch 02; pin and affiliate links pending |
+| draft | `wedding-guest-what-to-wear` | What to Wear to a Wedding as a Guest | Dossier 01; AI hero (automatic AI label) integrated; pin and affiliate links pending |
 | draft | `wedding-colour-palettes` | Elegant Wedding Colour Palettes | Dossier 002; hero, pin and 6 palette illustrations included |
 | draft | `groom-suit-or-tuxedo` | Groom Style Guide: Suit or Tuxedo? | Dossier 003; hero and pin pending |
 | draft | `royal-wedding-dresses-history` | The Most Iconic Royal Wedding Dresses in History | Dossier 004; licensed images or labelled alternative pending |

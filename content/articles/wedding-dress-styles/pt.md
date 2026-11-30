@@ -19,8 +19,10 @@ faqs:
 tools: [checklist, budget]
 verificationNotes: >-
   Conteúdo baseado em terminologia de moda nupcial estável; sem preços nem dados de mercado.
-  Antes de publicar - escolher imagens licenciadas ou ilustrações (uma por silhueta), rever termos
-  com um ateliê se desejado, acrescentar links internos quando existirem artigos de tecidos, decotes e véus.
+  Imagens integradas (lote 02): hero 1920×1080 e pin 1000×1500, ilustrações esquemáticas originais;
+  sete ilustrações individuais nas secções (linha A, princesa, sereia, trompete, coluna, slip, midi).
+  Pendente: ilustração do império (não mostra cintura elevada; aguarda versão corrigida, tal como o
+  título genérico "Ivory Gazette" nas imagens). Antes de publicar - rever termos com um ateliê se desejado, acrescentar links internos quando existirem artigos de tecidos, decotes e véus.
 image:
   src: /images/articles/wedding-dress-styles/hero.jpg
   alt: 'Ilustração esquemática de oito silhuetas: linha A, princesa, sereia, trompete, coluna, império, slip e midi'
@@ -60,21 +62,35 @@ Escolher o vestido começa quase sempre pela **silhueta** — a forma geral que 
 
 ## Linha A: a mais versátil
 
+![Ilustração de vestido de noiva com corpete ajustado e saia que alarga progressivamente.](/images/articles/wedding-dress-styles/silhouette-a-line.jpg)
+
 A linha A marca a cintura e abre sem exagero. Funciona com quase todos os tecidos — do crepe ao tule — e adapta-se a cerimónias religiosas, civis ou ao ar livre. É uma boa primeira silhueta para experimentar, porque serve de referência para comparar as restantes.
 
 ## Princesa: para uma entrada inesquecível
+
+![Ilustração de vestido de noiva com corpete ajustado e saia volumosa.](/images/articles/wedding-dress-styles/silhouette-ball-gown.jpg)
 
 A saia ampla cria impacto e combina com espaços grandes, cerimónias formais e escadarias. Antes de decidir, pense no dia completo: viagens de carro, casas de banho, a pista de dança. Muitas noivas que escolhem esta silhueta optam por um segundo look mais leve para a festa.
 
 ## Sereia e trompete: valorizar a linha do corpo
 
+![Ilustração de vestido de noiva ajustado até aos joelhos, com saia aberta na parte inferior.](/images/articles/wedding-dress-styles/silhouette-mermaid.jpg)
+
+![Ilustração de vestido de noiva ajustado ao corpo, com saia que abre a partir da coxa.](/images/articles/wedding-dress-styles/silhouette-trumpet.jpg)
+
 Ambas acompanham o corpo e abrem na parte inferior. A diferença está na altura em que a saia abre: na sereia, perto dos joelhos; no trompete, mais acima. Na prova, sente-se, suba um degrau e experimente alguns passos de dança — o conforto decide.
 
 ## Coluna, império e slip dress: linhas depuradas
 
+![Ilustração de vestido de noiva com silhueta reta e saia de pouco volume.](/images/articles/wedding-dress-styles/silhouette-column.jpg)
+
+![Ilustração de vestido de noiva fluido, de alças finas e corte enviesado.](/images/articles/wedding-dress-styles/silhouette-slip.jpg)
+
 São as silhuetas mais leves. A **coluna** e o **slip dress** pedem tecidos de boa caída e um ajuste muito preciso; o **império**, com a cintura subida, é confortável em dias quentes e em casamentos ao ar livre.
 
 ## Vestidos curtos e midi
+
+![Ilustração de vestido de noiva de comprimento abaixo do joelho.](/images/articles/wedding-dress-styles/silhouette-midi.jpg)
 
 Ganharam espaço em casamentos civis, celebrações intimistas e segundos looks. Permitem destacar sapatos e acessórios e são práticos para cerimónias de dia.
 

@@ -33,7 +33,7 @@ sources:
   publisher: Condé Nast Traveler
   accessedAt: '2026-11-30'
   notes: Interpretação atual dos códigos de vestuário e etiqueta das cores.
-verificationNotes: Dossier prepared 2026-11-30. Publication date is provisional; replace with actual approved date. Sources consulted for etiquette conventions; outfit formulas are editorial suggestions. Hero and pin pending; do not activate image fields until files and rights exist. No affiliate IDs supplied.
+verificationNotes: 'Dossier prepared 2026-11-30. Publication date is provisional; replace with actual approved date. Sources consulted for etiquette conventions; outfit formulas are editorial suggestions. Hero integrated (batch 02): original AI-generated conceptual image, 1600×900, kind ai, labelled automatically on the page; no stock or agency licence claimed. Pin pending. No affiliate IDs supplied.'
 faqs:
 - question: Posso vestir preto num casamento?
   answer: Em muitos casamentos ocidentais, sim, se o código e o contexto cultural o permitirem. Confirme as indicações dos noivos.
@@ -47,7 +47,6 @@ image:
   license: Original AI-generated conceptual image prepared for Ivory Gazette; use subject to applicable service terms
   credit: Ivory Gazette
   kind: ai
-  caption: Imagem conceptual gerada por IA; não representa um casamento real.
 ---
 
 Um convite de casamento não exige necessariamente um vestido comprido ou um fato escuro. A escolha depende sobretudo do código de vestuário indicado pelos noivos, da formalidade da celebração e das condições do espaço. Quando não há indicação, um vestido midi elegante ou um fato bem ajustado são pontos de partida versáteis para muitos casamentos portugueses.

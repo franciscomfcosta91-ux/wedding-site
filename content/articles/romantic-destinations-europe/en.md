@@ -6,7 +6,7 @@ type: travel
 status: draft
 date: '2026-12-15'
 excerpt: From Porto to Ljubljana, five cities for a romantic break, with ideas for walks and choosing where to stay.
-subtitle: From Porto to Ljubljana, five cities for a romantic break, with ideas for walks and choosing where to stay.
+subtitle: 'A romantic trip need not be long or packed: what matters is a place that suits the pace you enjoy together.'
 tags:
 - romantic travel
 - Europe

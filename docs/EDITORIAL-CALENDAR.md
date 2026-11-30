@@ -8,7 +8,7 @@ _Updated 2026-11-30 after editorial batch 02: 8 bilingual drafts, all awaiting o
 
 | Week | Topic | Section | Status | Needs from owner |
 |---|---|---|---|---|
-| 1 | Wedding Dress Styles: A Complete Guide | Style | draft (`wedding-dress-styles`), owner review; hero + pin illustrations added (batch 02) | Check diagram accuracy; decide on inline silhouettes (8 files delivered) |
+| 1 | Wedding Dress Styles: A Complete Guide | Style | draft (`wedding-dress-styles`), owner review; hero, pin and 7 inline silhouettes integrated | Corrected empire illustration; images without the generic "Ivory Gazette" heading |
 | 1 | Questions to Ask Your Wedding Venue | Planning | draft (`questions-to-ask-wedding-venue`), owner review | Review with operational experience |
 | 1 | What to Wear to a Wedding as a Guest | Style | draft (`wedding-guest-what-to-wear`, dossier 01), owner review; provisional date 2026-12-10; AI hero (labelled) added | Pin 1000×1500; official Amazon links (optional) |
 | 1 | Elegant Wedding Colour Palettes | Inspiration | draft (`wedding-colour-palettes`, dossier 002), owner review; provisional date 2026-12-15; hero, pin, 6 palettes | Official Amazon links (optional) |

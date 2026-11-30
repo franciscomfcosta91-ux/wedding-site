@@ -18,8 +18,11 @@ faqs:
     answer: It depends on the boutique and whether the dress is made to order. Ask at your first appointment about production time and how many alteration fittings are included, then plan backwards.
 tools: [checklist, budget]
 verificationNotes: >-
-  Based on stable bridal terminology; no prices or market data. Before publishing - add licensed images or
-  illustrations (one per silhouette); add internal links once fabric, neckline and veil guides exist.
+  Based on stable bridal terminology; no prices or market data. Images integrated (batch 02): hero
+  1920×1080 and pin 1000×1500, original schematic illustrations; seven individual illustrations in the
+  sections (A-line, ball gown, mermaid, trumpet, column, slip, midi). Pending: empire illustration (no
+  raised waistline shown; awaiting a corrected version, as is the generic "Ivory Gazette" heading in the
+  images). Before publishing - add internal links once fabric, neckline and veil guides exist.
 image:
   src: /images/articles/wedding-dress-styles/hero.jpg
   alt: 'Schematic illustration of eight silhouettes: A-line, ball gown, mermaid, trumpet, column, empire, slip and midi'
@@ -59,21 +62,35 @@ Choosing a wedding dress usually starts with the **silhouette** — the overall 
 
 ## A-line: the most versatile
 
+![Illustration of a wedding dress with a fitted bodice and gradually flared skirt.](/images/articles/wedding-dress-styles/silhouette-a-line.jpg)
+
 The A-line defines the waist without exaggeration. It works with almost any fabric, from crepe to tulle, and suits religious, civil and outdoor ceremonies alike. It is a good first silhouette to try because it becomes your reference point for the others.
 
 ## Ball gown: for a memorable entrance
+
+![Illustration of a wedding dress with a fitted bodice and voluminous skirt.](/images/articles/wedding-dress-styles/silhouette-ball-gown.jpg)
 
 A full skirt creates impact and suits large venues, formal ceremonies and grand staircases. Before deciding, picture the whole day: car journeys, bathroom breaks, the dance floor. Many brides who choose this silhouette add a lighter second look for the party.
 
 ## Mermaid and trumpet: following the body's line
 
+![Illustration of a fitted wedding dress flaring below the knees.](/images/articles/wedding-dress-styles/silhouette-mermaid.jpg)
+
+![Illustration of a fitted wedding dress flaring from the thigh.](/images/articles/wedding-dress-styles/silhouette-trumpet.jpg)
+
 Both follow the body and flare at the bottom. The difference is where the skirt opens: near the knee for a mermaid, higher for a trumpet. At the fitting, sit down, climb a step and try a few dance moves — comfort decides.
 
 ## Column, empire and slip: clean lines
 
+![Illustration of a wedding dress with a straight silhouette and minimal skirt volume.](/images/articles/wedding-dress-styles/silhouette-column.jpg)
+
+![Illustration of a flowing, bias-cut wedding dress with thin straps.](/images/articles/wedding-dress-styles/silhouette-slip.jpg)
+
 These are the lightest silhouettes. A **column** or **slip dress** needs fabric with good drape and a precise fit; the high-waisted **empire** is comfortable in hot weather and at outdoor weddings.
 
 ## Short and midi dresses
+
+![Illustration of a wedding dress with a below-the-knee hemline.](/images/articles/wedding-dress-styles/silhouette-midi.jpg)
 
 They have become popular for civil ceremonies, intimate celebrations and second looks. They show off shoes and accessories and are practical for daytime ceremonies.
 

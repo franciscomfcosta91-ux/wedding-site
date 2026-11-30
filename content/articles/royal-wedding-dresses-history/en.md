@@ -6,7 +6,7 @@ type: feature
 status: draft
 date: '2026-12-15'
 excerpt: From Queen Victoria to the Duchess of Sussex, five historic gowns and the design ideas they inspire today.
-subtitle: From Queen Victoria to the Duchess of Sussex, five historic gowns and the design ideas they inspire today.
+subtitle: 'An editorial selection of five British examples, between tradition, craftsmanship and personal taste.'
 tags:
 - royal weddings
 - wedding dresses

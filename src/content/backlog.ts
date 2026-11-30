@@ -405,9 +405,9 @@ export interface BacklogTopic {
  * Not automatic: update this map when a draft is added or published.
  */
 export const EDITORIAL_STATUS: Record<string, { key: string; status: "draft" | "published"; note?: string }> = {
-  "Wedding Dress Styles: A Complete Guide": { key: "wedding-dress-styles", status: "draft", note: "Batch 02: hero + pin illustrations added; inline silhouettes delivered, not yet placed" },
+  "Wedding Dress Styles: A Complete Guide": { key: "wedding-dress-styles", status: "draft", note: "Hero, pin and 7 inline silhouettes integrated; empire illustration and image headings awaiting corrected versions" },
   "Questions to Ask Your Wedding Venue": { key: "questions-to-ask-wedding-venue", status: "draft", note: "Owner review; authorised venue photograph pending" },
-  "What to Wear to a Wedding as a Guest": { key: "wedding-guest-what-to-wear", status: "draft", note: "Dossier 01; AI hero (labelled) added in batch 02; pin and affiliate links pending" },
+  "What to Wear to a Wedding as a Guest": { key: "wedding-guest-what-to-wear", status: "draft", note: "Dossier 01; AI hero (automatic AI label) integrated; pin and affiliate links pending" },
   "Elegant Wedding Colour Palettes": { key: "wedding-colour-palettes", status: "draft", note: "Dossier 002; hero, pin and 6 palette illustrations included" },
   "Groom Style Guide: Suit or Tuxedo?": { key: "groom-suit-or-tuxedo", status: "draft", note: "Dossier 003; hero and pin pending" },
   "The Most Iconic Royal Wedding Dresses in History": { key: "royal-wedding-dresses-history", status: "draft", note: "Dossier 004; licensed images or labelled alternative pending" },

@@ -6,7 +6,7 @@ type: trend
 status: draft
 date: '2026-12-15'
 excerpt: O que os relatórios publicados em 2026 sugerem para 2027 e como adaptar essas ideias a um casamento realista.
-subtitle: O que os relatórios publicados em 2026 sugerem para 2027 e como adaptar essas ideias a um casamento realista.
+subtitle: 'Uma leitura editorial dos relatórios de 2026: o que é sinal, o que é previsão e como filtrar cada ideia antes de a adotar.'
 tags:
 - tendências de casamento
 - '2027'

@@ -6,7 +6,7 @@ type: trend
 status: draft
 date: '2026-12-15'
 excerpt: What reports published in 2026 suggest about 2027, and how to adapt the ideas to a real wedding.
-subtitle: What reports published in 2026 suggest about 2027, and how to adapt the ideas to a real wedding.
+subtitle: 'An editorial reading of 2026 reports: what is a signal, what is a forecast and how to filter each idea before adopting it.'
 tags:
 - wedding trends
 - '2027'
