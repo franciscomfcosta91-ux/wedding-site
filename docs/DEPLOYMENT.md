@@ -4,8 +4,8 @@ No database or authentication service is needed. Nothing below has been executed
 
 ## 0. Information only the owner can provide
 
-- [ ] Final brand name, tagline and logo (`src/config/site.ts`, `public/brand/logo.svg`, `src/app/favicon.ico`)
-- [ ] Domain (availability/trademark not verified by us)
+- [x] Brand: **Ivory Gazette** (configured in `src/config/site.ts`; assets in `public/brand/`, `src/app/icon.svg`, `favicon.ico`, `apple-icon.png`)
+- [ ] Domain: preferred **ivorygazette.com** — not yet acquired/confirmed; availability and trademark not verified by us
 - [ ] Legal identity and contact email (`src/config/settings.ts` → `legal`)
 - [ ] Author entry with **real** experience (`content/authors.yml`)
 - [ ] Review of legal pages (`src/content/pages.ts`), ideally with a legal professional
@@ -16,12 +16,13 @@ No database or authentication service is needed. Nothing below has been executed
 
 ## 1. Repository
 `franciscomfcosta91-ux/wedding-site`. Settings → Branches → protect `main` and require the **CI / check** status.
+**Make the repository private** if drafts must stay confidential: draft Markdown is excluded from the website but visible to anyone who can read the repository.
 
 ## 2. Vercel project
 Vercel → Add New → Project → import the repository (framework: Next.js; build command `npm run build`). Use a plan that permits commercial use (Vercel Pro).
 
 ## 3. Environment variables
-Production: `NEXT_PUBLIC_SITE_URL=https://your-domain`. Preview: the preview URL. Optional public contact/social variables from `.env.example`. **Never set `CONTENT_PREVIEW` in Production.** There are no secrets.
+Production: `NEXT_PUBLIC_SITE_URL=https://ivorygazette.com` (once the domain is confirmed). Preview: the preview URL. Optional public contact/social variables from `.env.example`. **Never set `CONTENT_PREVIEW` in Production.** There are no secrets.
 
 ## 4. Preview deployments
 Keep Vercel Deployment Protection on for previews so drafts and test builds are never indexed.

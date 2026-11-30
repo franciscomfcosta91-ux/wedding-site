@@ -1,8 +1,10 @@
-# Wedding editorial & tools platform
+# Ivory Gazette
 
-Bilingual (pt-PT / en) wedding magazine with free planning tools — a **static, file-based** Next.js 16 site (TypeScript strict, Tailwind CSS 4). No database, no login. Content lives in `content/` as Markdown/YAML; a push to `main` deploys on Vercel.
+*Everything worth celebrating. · Tudo o que merece ser celebrado.*
 
-> The brand is a **temporary development brand** (`src/config/site.ts`). Rebrand there only.
+International bilingual (pt-PT / en) digital magazine on weddings, bridal fashion, celebrity celebrations, design, travel and romance, with free planning tools — a **static, file-based** Next.js 16 site (TypeScript strict, Tailwind CSS 4). No database, no login. Content lives in `content/` as Markdown/YAML; a push to `main` deploys on Vercel.
+
+> Brand configuration: `src/config/site.ts` (name, taglines, descriptors, logo assets, institutional author). Preferred production domain: ivorygazette.com (set `NEXT_PUBLIC_SITE_URL`; not hardcoded).
 
 ## Documentation
 
@@ -12,7 +14,11 @@ Bilingual (pt-PT / en) wedding magazine with free planning tools — a **static,
 - `docs/SECURITY.md` — security controls, findings, residual risks
 - `docs/BACKUP.md` — backups, recovery, portability
 - `docs/GUIA-PUBLICACAO.md` — guia de publicação (PT)
-- `docs/BACKLOG.md` — editorial backlog (142 topic versions)
+- `docs/BACKLOG.md` — editorial backlog (250 topics, PT + EN titles)
+- `docs/EDITORIAL-WORKFLOW.md` — how to research, draft and publish with Claude
+- `docs/EDITORIAL-CALENDAR.md` — rolling four-week plan
+- `docs/MEDIA-POLICY.md` — image rights and AI imagery rules
+- `docs/SOCIAL-DISTRIBUTION.md` — Pinterest/social templates and brand assets
 - `content/README.md` — content format reference
 
 ## Getting started

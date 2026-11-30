@@ -2,11 +2,11 @@ import Link from "next/link";
 import { siteConfig } from "@/config/site";
 import type { Lang } from "@/i18n/config";
 import { getDictionary, interpolate } from "@/i18n";
-import { categoryKeys, href, type CategoryKey } from "@/i18n/routes";
+import { href, type CategoryKey } from "@/i18n/routes";
 import { toolList } from "@/content/tools";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { ArticleCard } from "@/components/article/ArticleCard";
-import { ARTICLES_PER_PAGE, getCategoryPage, getFeaturedArticle } from "@/lib/content/articles";
+import { ARTICLES_PER_PAGE, activeCategories, getCategoryPage, getFeaturedArticle } from "@/lib/content/articles";
 import { AdSlot } from "@/components/ads/AdSlot";
 import type { AdContext } from "@/components/ads/ThirdPartyScripts";
 import { Fragment } from "react";
@@ -82,7 +82,7 @@ export async function CategoryView({ lang, category, page, ad = null }: { lang: 
       <section className="mt-16">
         <h2 className="eyebrow">{t.category.relatedCategories}</h2>
         <ul className="mt-4 flex flex-wrap gap-2">
-          {categoryKeys.filter((k) => k !== category).map((k) => (
+          {activeCategories(lang).filter((k) => k !== category).map((k) => (
             <li key={k}>
               <Link className="inline-block border border-border px-4 py-2 text-sm hover:border-charcoal" href={href(lang, { kind: "category", key: k })}>{t.nav[k]}</Link>
             </li>

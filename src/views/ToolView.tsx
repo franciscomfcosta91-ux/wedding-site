@@ -10,6 +10,7 @@ import { ToolApp } from "@/components/tools/ToolApp";
 import { absoluteUrl } from "@/lib/seo/metadata";
 import { AdSlot } from "@/components/ads/AdSlot";
 import { getProductsForTool } from "@/lib/content/catalog";
+import { activeCategories } from "@/lib/content/articles";
 
 /** Contextual, clearly optional product suggestion. Never gates the free tool. */
 async function ToolProductRecommendation({ lang, toolKey }: { lang: Lang; toolKey: ToolKey }) {
@@ -94,7 +95,7 @@ export function ToolView({ lang, toolKey, ad = null }: { lang: Lang; toolKey: To
       <section className="no-print mt-16">
         <h2 className="eyebrow">{t.tools.relatedReading}</h2>
         <ul className="mt-4 flex flex-wrap gap-2">
-          {tool.relatedCategories.map((k) => (
+          {tool.relatedCategories.filter((k) => activeCategories(lang).includes(k)).map((k) => (
             <li key={k}><Link className="inline-block border border-border px-4 py-2 text-sm hover:border-charcoal" href={href(lang, { kind: "category", key: k })}>{t.nav[k]}</Link></li>
           ))}
           <li><Link className="inline-block border border-border px-4 py-2 text-sm hover:border-charcoal" href={href(lang, { kind: "hub", key: "tools" })}>{t.nav.tools}</Link></li>

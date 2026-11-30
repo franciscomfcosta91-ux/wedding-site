@@ -1,4 +1,4 @@
-# Guia de publicação
+# Guia de publicação — Ivory Gazette
 
 O site não tem painel nem login. Tudo o que aparece no site está em ficheiros na pasta `content/` do repositório GitHub. Quando uma alteração entra no ramo `main`, o Vercel publica-a automaticamente em 1–2 minutos. Se algum ficheiro tiver um erro (campo em falta, link partido, imagem inexistente), a publicação é recusada e o site continua como estava.
 
@@ -7,7 +7,9 @@ Pode fazer tudo de três formas: pedir ao Claude ("cria um rascunho sobre X", "p
 ## 1. Criar um artigo
 1. Crie uma pasta em `content/articles/` com um nome curto em inglês ou português, sem acentos (ex.: `custo-casamento-portugal`).
 2. Dentro dela, crie `pt.md` e, se quiser a versão inglesa, `en.md`. A pasta é o que liga as duas traduções.
-3. Copie o modelo de `content/README.md` e preencha: `title`, `slug` (o endereço), `category`, `date`, `excerpt`.
+3. Copie o modelo de `content/README.md` e preencha: `title`, `slug` (o endereço), `category`, `type`, `date`, `excerpt`.
+   Secções: `celebrity` (Celebridades e Realeza), `style` (Moda e Beleza), `trends` (Tendências), `inspiration` (Inspiração e Decoração), `realWeddings` (Histórias Reais), `planning` (Planeamento e Orçamento), `lifestyle` (Amor e Lifestyle), `travel` (Viagens e Lua de Mel). Uma secção só aparece no site quando tem pelo menos um artigo publicado.
+   Autoria: não é preciso indicar autor — todos os artigos são assinados pela "Redação Ivory Gazette" / "Ivory Gazette Editorial".
 4. Deixe `status: draft` enquanto escreve.
 
 ## 2. Escrever
@@ -22,7 +24,13 @@ Pode fazer tudo de três formas: pedir ao Claude ("cria um rascunho sobre X", "p
 1. Coloque o ficheiro em `public/images/` (JPEG, PNG, WebP ou AVIF).
 2. No texto: `![Descrição do que se vê](/images/pasta/ficheiro.jpg "Legenda opcional")`
 3. Na imagem de destaque (`image:`) indique sempre `alt`, `width`, `height`, `credit` e `license` (ex.: "foto própria", "licença Unsplash", "autorização escrita de …").
-Use só fotografias suas, licenciadas ou autorizadas. Imagens geradas por IA levam `aiGenerated: true` e não podem ser apresentadas como casamentos reais.
+Use só fotografias suas, licenciadas ou autorizadas. Imagens geradas por IA levam `kind: ai` (aparece um aviso no site) e não podem representar pessoas, casamentos ou produtos reais. Regras completas em `docs/MEDIA-POLICY.md`.
+
+## 3b. Homepage e destaques
+- `homepage: lead` → história de capa (só uma); `homepage: secondary` → histórias de apoio.
+- `editorsPick: true` → "Escolhas da redação".
+- Notícias: `type: news`, `eventDate` (data do acontecimento) e `timeSensitive: true`.
+- `verificationNotes`: notas internas sobre o que foi verificado (nunca aparecem no site).
 
 ## 4. Fontes e perguntas frequentes
 No cabeçalho do ficheiro, em `sources:` (título, url, entidade, data de consulta) e `faqs:` (pergunta e resposta). Use só fontes reais. As perguntas frequentes geram dados estruturados para o Google.
@@ -61,7 +69,10 @@ Em `src/config/settings.ts`:
 Os resultados (receitas, tráfego, cliques) consultam-se nos painéis da Google, Amazon, Booking.com e Gumroad.
 
 ## 11. Marca e logótipo
-`src/config/site.ts` (nome, tagline, email) e `public/brand/logo.svg`, `src/app/favicon.ico`.
+Configuração em `src/config/site.ts`; logótipos em `public/brand/` (para regenerar: `scripts/brand/generate_logo.py`). O domínio é definido pela variável `NEXT_PUBLIC_SITE_URL` no Vercel.
+
+## 11b. Pedir artigos ao Claude
+Use os pedidos prontos de `docs/EDITORIAL-WORKFLOW.md` (por exemplo: "Cria um artigo bilingue original da Ivory Gazette sobre … e deixa-o em rascunho"). O plano das próximas semanas está em `docs/EDITORIAL-CALENDAR.md` e as ideias em `docs/BACKLOG.md`.
 
 ## 12. Verificações e atualizações
 Antes de publicar alterações ao código, o GitHub corre automaticamente `npm run check` e mostra ✓ ou ✕ no pull request. Com ✕, não junte ao `main`. O relatório classifica os problemas como CRÍTICO, ALTO, MÉDIO e BAIXO.
@@ -70,4 +81,4 @@ Antes de publicar alterações ao código, o GitHub corre automaticamente `npm r
 O próprio GitHub guarda todo o histórico. Veja `docs/BACKUP.md` para uma cópia mensal extra e para recuperar versões antigas.
 
 ## 14. Ideias de artigos
-`docs/BACKLOG.md` tem 142 temas propostos (PT e EN), por prioridade.
+`docs/BACKLOG.md` tem 250 temas propostos (com título PT e EN), por prioridade; ★ marca os 30 do lançamento.
