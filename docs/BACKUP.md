@@ -1,42 +1,23 @@
 # Backups, portability and recovery
 
-The editorial library is the main business asset. Do not assume a free or entry plan includes recoverable backups — check your Supabase plan (daily backups / point-in-time recovery are plan-dependent).
+All content and configuration are files in Git, so the repository **is** the backup of articles, products, affiliate links, redirects, settings and history (every commit is a revision).
 
-## What to back up
+## Recommended routine
 
-| Asset | Where | How |
-| --- | --- | --- |
-| Database | Supabase PostgreSQL | Plan backups + monthly `pg_dump` kept off-platform |
-| Images | Supabase Storage bucket `media` | Monthly download of the bucket |
-| Content (portable) | Admin → Exportar conteúdo | Monthly JSON + Markdown export |
-| Source code | GitHub | Already versioned; optionally mirror |
-| Configuration | Vercel env vars, Admin → Definições | Keep a private, encrypted copy of env var **names and where to obtain values** (never commit values) |
-
-## Monthly routine (≈15 minutes)
-
-```bash
-# 1. Database dump (connection string from Supabase → Settings → Database)
-pg_dump "$SUPABASE_DB_URL" --no-owner --no-privileges -Fc -f backup-$(date +%F).dump
-
-# 2. Images (Supabase CLI; check `npx supabase storage --help` as the syntax may change)
-npx supabase storage cp -r ss:///media ./media-backup-$(date +%F) --experimental
-```
-If the CLI command fails, download the bucket from the Supabase dashboard (Storage → media).
-3. Admin → Exportar conteúdo → download JSON and Markdown.
-4. Store everything in two places (e.g. encrypted external disk + a different cloud provider).
+- GitHub keeps the full history. Once a month, also keep an off-platform copy:
+  ```bash
+  git clone --mirror https://github.com/franciscomfcosta91-ux/wedding-site.git
+  ```
+- Images in `public/images/` are in the repository too. Keep your original high-resolution photos separately.
+- Write down (privately) which accounts hold the external configuration: Vercel, domain registrar, AdSense, Analytics, Search Console, Amazon, Booking.com, Gumroad.
 
 ## Recovery
 
-1. **Database**: create a new Supabase project (EU region), then
-   `pg_restore --no-owner --no-privileges -d "$NEW_DB_URL" backup-YYYY-MM-DD.dump`
-   (or run the migrations on an empty project and import the JSON export).
-2. **Images**: recreate the `media` bucket (first migration does it) and upload the backup folder with the same paths.
-3. **Application**: in Vercel, update `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY` and redeploy.
-4. **Domain**: if the Vercel project was lost, import the repo again and re-add the domain (DNS records as shown by Vercel).
-5. **Environment variables**: restore from your private record; generate a new `CRON_SECRET`.
-6. **Administrator access**: create the user in Auth and re-insert the UUID into `admin_users`; enrol MFA again.
+1. **Site down or Vercel project lost**: import the repository into Vercel again, set `NEXT_PUBLIC_SITE_URL`, re-add the domain, redeploy.
+2. **Bad change published**: Vercel → Deployments → "Promote" the previous deployment (instant rollback), then revert the commit in Git.
+3. **Deleted content**: restore the file from Git history (`git log -- content/...` then `git checkout <commit> -- <file>`).
+4. **Domain**: point DNS back to Vercel using the records Vercel shows.
 
-## Moving away from Vercel or Supabase
+## Moving elsewhere
 
-- The app is a standard Next.js project: it can run on any Node.js host (`npm run build && npm start`) or a container. Replace `vercel.json` cron with any scheduler calling `/api/cron/publish` with the `Authorization: Bearer $CRON_SECRET` header.
-- The database is plain PostgreSQL. RLS policies use `auth.uid()`/`auth.jwt()`; on another platform you would replace Supabase Auth or keep it standalone. The JSON/Markdown exports are platform-independent.
+Any static host or Node.js host works (`npm run build`, then `npm start`, or deploy the build output). Content is plain Markdown/YAML and portable to any CMS.

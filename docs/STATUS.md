@@ -1,84 +1,66 @@
 # Project status
 
-_Last updated: 2026-11-30. Keep this file current at the end of every working session._
+_Last updated: 2026-12-01. Keep this file current at the end of every working session._
 
-## Current phase
+## Scope (after the 2026-12-01 scope correction)
 
-Phases 1–4 implemented; Phase 5 (SEO/AI discoverability) largely implemented; Phase 6 (AI assistant, analytics events) and parts of Phase 3 (Phase 2 tools) and Phase 7 (integration tests against a real Supabase) pending. **Not yet deployed** — no Supabase project, Vercel project or domain has been connected from this environment.
+A **public, static, bilingual editorial website**. No login of any kind, no database, no admin dashboard, no backend services. Content lives in Markdown/YAML files in the repository; a commit to `main` triggers a Vercel deployment. Monetisation: AdSense, affiliate links (Amazon, Booking.com) and external Gumroad checkout links.
+
+Removed in the correction: Supabase (DB, Auth, Storage), admin panel, MFA, editor, media library, revenue/finance, SEO and backlog dashboards, scheduled-publish cron, proxy, rate limiting. Their useful logic was kept as build-time checks (content validation, redirect rules, SEO link checks).
 
 ## Completed functionality
 
 | Area | Status |
 | --- | --- |
-| Foundation | Next.js 16 (App Router, Cache Components), TypeScript strict, Tailwind 4, design tokens with contrast tests, self-hosted fonts |
-| i18n | `/pt` (pt-PT) and `/en`, localized slugs, root language selector (no auto-redirect), reciprocal hreflang only for published equivalents, x-default |
-| Public site | Homepage, 7 categories (pagination, featured, related tools), articles (TOC, sources with dates, FAQ, disclosures, related content), tools hub, shop, product pages, author pages, 13 static/legal pages incl. corrections policy, search, 404 |
-| Routing integrity | Proxy decides real 404s and 308 redirects before streaming (old slugs, wrong category, manual redirects) |
-| Phase 1 tools | Budget, cost per guest, drinks, gift, checklist (local, versioned storage), day timeline (overlap detection) — logic unit-tested, CSV/print |
-| CMS | MFA-only admin; dashboard (real counts); articles (TipTap editor, autosave, optimistic concurrency, revisions/restore, preview, publish/unpublish/schedule/archive, duplicate, translations, publish both); media library; affiliate library; digital products; redirects; SEO health; backlog; finance; export; settings; AdSense readiness |
-| Monetisation | Admin-configurable AdSense (global/auto/manual placements/page types/tools/articles/excluded paths), consent mode v2 defaults, Google CMP integration point, privacy-settings link, ads.txt, GA4 optional, verification metas |
-| Products | Full storefront model (category, price+currency, preview images, features, files, benefits, compatibility, instructions, FAQ, languages, order, related articles/tools/products), Product/Offer JSON-LD only with real price, cannot publish without checkout URL; 6 bilingual draft products (`supabase/seed/products.sql`) |
-| SEO | Per-type sitemaps + index with accurate lastmod, robots.txt with separate search vs training crawler rules, llms.txt (optional), structured data (Article, BreadcrumbList, FAQPage, WebSite, WebApplication, Person, Product/Offer) |
-| Security | RLS on every table (tested), `is_admin()` requires aal2, CSP + security headers, rate-limited login, rich text rendered from an allowlist (no stored HTML), URL validation (affiliate, checkout, redirects, links), upload type/size checks |
-| Quality gate | `npm run check` (env, secrets, typecheck, lint, unit, DB/RLS, npm audit, build, bundle secret scan, E2E + axe accessibility) and GitHub Actions |
+| Foundation | Next.js 16 (App Router), TypeScript strict, Tailwind 4, design tokens with contrast tests, self-hosted fonts |
+| Rendering | Every page statically generated at build time; unknown URLs are real 404s (`dynamicParams = false`); no server code at runtime |
+| Content | `content/articles/<key>/{pt,en}.md`, `content/products/<key>/{pt,en}.md`, `authors.yml`, `affiliates.yml`, `redirects.yml`; Markdown + directives converted to an allowlisted document (raw HTML dropped); build fails on invalid content |
+| i18n | `/pt` (pt-PT) and `/en`, localized slugs, reciprocal hreflang only for published equivalents, x-default, root language selector |
+| Public site | Home, 7 categories (pagination), articles (TOC, sources, FAQ, disclosures, related content/tools/products), tools hub, shop, product pages, authors, 13 static/legal pages, client-side search, 404 |
+| Tools (Phase 1) | Budget, cost per guest, drinks, gift, checklist (local storage), day timeline — tested logic, CSV/print/reset, data never leaves the browser |
+| Monetisation | AdSense (auto + manual placements, per page type/tool/article/path), Consent Mode v2 defaults + Google CMP hook, privacy-settings link, ads.txt; affiliate library; Gumroad products (publishable only with a checkout URL); all configured in files |
+| SEO / AEO / GEO | Per-type sitemaps + index, robots.txt with separate search vs training crawler rules, optional llms.txt, structured data (Article, BreadcrumbList, FAQPage, WebSite, WebApplication, Person, Product/Offer only with real price), canonical, Open Graph, redirects from `redirectFrom` and `redirects.yml` |
+| Quality gate | `npm run check` (env, secrets, typecheck, lint, unit, content validation, npm audit, build, bundle secrets, broken internal links, E2E + axe accessibility on fixture content) in GitHub Actions |
 
-## Pending functionality (in priority order)
+## Pending (priority order)
 
-1. **AI editorial assistant** (§11, §20): provider abstraction (OpenAI/Anthropic), cost/token/rate limits, usage log (`ai_requests` table exists), draft-only output, unverified labelling.
-2. **Initial article drafts** (§18): ~30 topics × PT/EN as drafts. Backlog of 142 topic/language entries (75 topics) exists (`src/content/backlog.ts`). Drafts require the owner's real experience; generic filler is explicitly not wanted.
-3. **Phase 2 tools** (§9, §33): guest list, seating planner, cake, buffet, colour palette, vows, hashtag, invitation wording, countdown. Budget calculator: custom categories and allocated-vs-actual comparison.
-4. **Analytics events** (§23): tool start/complete/download, affiliate and product outbound clicks, language change — consent-aware, without personal data.
-5. **Brand/logo and legal page text editable in admin** (§4, §24). Today: brand in `src/config/site.ts`; legal copy in `src/content/pages.ts`; legal identity already in admin settings.
-6. **Pinterest/social** (§22): vertical image variants, pin title/description suggestions, copy-link sharing.
-7. **Internal linking suggestions** in the editor (§15); category intros/subtopics editable in admin.
-8. **Integration tests against a real Supabase** (§34): article CRUD, publication, cache invalidation, uploads.
-9. Inline content images through `next/image`; private media bucket; upload/AI rate limits; audit-log viewer.
+1. **Initial article drafts** (~30 topics × PT/EN) from `docs/BACKLOG.md`, with the owner's real experience; added as `status: draft`.
+2. **Phase 2 tools**: guest list, seating planner, cake, buffet, colour palette, vows, hashtag, invitation wording, countdown; budget calculator custom categories and allocated-vs-actual.
+3. **Analytics events** (consent-aware, no personal data): tool start/complete/export, affiliate and product outbound clicks, language change.
+4. **Pinterest/social**: vertical image variants, pin title/description in front matter, copy-link sharing.
+5. Brand name/logo final values; legal page texts reviewed (owner).
+6. Inline Markdown images through `next/image` with dimensions (currently `<img loading="lazy">`).
 
 ## Architecture decisions
 
-- **Own lightweight i18n** instead of next-intl: the official `[lang]` + dictionaries pattern works natively with Cache Components; fewer dependencies.
-- **Cache Components**: public data via `'use cache'` + tags (`content`, `settings`), invalidated by `updateTag` on admin writes and by the scheduled-publish cron.
-- **Proxy for 404/redirects**: required because streamed responses fix the status at 200 (see `node_modules/next/dist/docs/01-app/03-api-reference/03-file-conventions/loading.md`).
-- **Rich text as JSON** with a render allowlist rather than sanitised HTML.
-- **Settings in one public row** (`site_settings`): only public-by-nature values; secrets stay in env vars.
-- **Admin UI in European Portuguese**; code, DB and technical docs in English.
+- File-based content instead of a CMS/database: zero runtime cost, Git history = revisions, simple backups.
+- Content validated by `scripts/prepare-content.ts` (npm `prebuild`) and by unit tests; published items must be error-free, drafts only warn.
+- Static generation without Cache Components: simplest model, real 404 status codes, no runtime rendering.
+- Search: static JSON index + client-side matching (no search server).
+- Settings (ads, consent, analytics, verification, crawlers, legal identity) in `src/config/settings.ts`, validated by a schema; public values only.
+- Drafts preview: `CONTENT_PREVIEW=1` locally (never in production) shows drafts with noindex and a banner.
 
-## Database changes (migrations)
+## Test status (2026-12-01, this environment)
 
-1. `20261128000000_initial_schema.sql` — content, media, affiliates, products, redirects, RLS, storage bucket.
-2. `20261130000000_admin_mfa.sql` — aal2 requirement, revision pruning.
-3. `20261201000000_monetization_reporting.sql` — settings, product storefront fields/relations, redirect chain prevention, revenue/costs, backlog, audit log, media deletion protection.
-
-Seeds: `supabase/seed/products.sql` (draft products). Backlog import via admin button.
-
-## Test status (last run 2026-11-30, this environment)
-
-- Unit (Vitest): 84 passed.
-- Database/RLS (`scripts/verify-db.sh` on PostgreSQL 16 with a Supabase stub): passed.
-- E2E + accessibility (Playwright desktop + Pixel 7, axe WCAG 2.2 AA serious/critical): 68 passed (×2 repeat).
-- `npm run check -- --e2e`: no critical/high findings after fixes.
-- **Not executed:** tests against a real Supabase project, real login/MFA, uploads, real AdSense/GA scripts, Google Rich Results validation, Lighthouse/field Core Web Vitals.
-
-## Security findings
-
-See `docs/SECURITY.md` (severity-classified, with residual risks).
+- Unit (Vitest): 86 passed.
+- E2E + accessibility (Playwright desktop + Pixel 7, axe WCAG 2.2 AA serious/critical) on fixture content: 80 passed.
+- `npm run check -- --e2e`: no critical/high findings; 63 generated pages link-checked.
+- Not executed: real Vercel deployment, real AdSense/GA/CMP scripts, Google Rich Results Test, field Core Web Vitals.
 
 ## Known limitations
 
-- Official Google AdSense/Consent Mode and AI-crawler documentation could not be fetched from this environment (network policy). Implementation follows previously known formats: **verify ads.txt line, AdSense tag, consent-mode defaults and crawler user-agent names against current official docs before launch.**
-- Paginated category pages beyond the last page return a noindex soft 404 (proxy does not know page counts).
-- Auto Ads must also be switched on/off in the AdSense account; the site toggle only controls whether the script loads.
-- Rate limiting is per server instance (in memory) on top of Supabase Auth limits.
-- `script-src 'unsafe-inline'` is required for prerendered Next.js pages.
+- Official AdSense/Consent Mode and AI-crawler documentation could not be fetched from this environment (network policy): verify ads.txt line, AdSense tag, consent defaults and crawler names before launch.
+- Scheduled publication = a future `date`; the article appears at the next deployment after that date (redeploy, or add a Vercel Deploy Hook on a schedule if needed).
+- `script-src 'unsafe-inline'` in the CSP is needed for statically generated Next.js pages.
+- Auto Ads must also be switched on in the AdSense account.
 - Gift ranges and budget templates are editorial starting points that the owner must review.
 
-## Required administrator actions
+## Required owner actions
 
-See the checklist in `docs/DEPLOYMENT.md` (step 0) — domain, brand, Supabase, Vercel, legal identity, affiliate IDs, real products, AdSense, GA4, Search Console, author biography and real professional experience, review of legal texts and tool assumptions.
+See `docs/DEPLOYMENT.md` step 0.
 
 ## Next implementation steps
 
-1. Connect a real Supabase + Vercel preview and run the manual admin flow (login, MFA, article, upload, publish).
-2. AI editorial assistant (server-only, optional).
-3. Initial article drafts together with the owner's knowledge.
-4. Phase 2 tools, then analytics events.
+1. Connect the repository to Vercel and deploy a preview.
+2. Write the first articles with the owner (drafts → review → publish).
+3. Phase 2 tools, then analytics events.
